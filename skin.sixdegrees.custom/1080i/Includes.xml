@@ -32,4 +32,5 @@
 	<include file="Includes_Night.xml"/>
 	<include file="Includes_PovGrid.xml"/>
 	<include file="Includes_Route.xml"/>
+	<include file="Includes_HomeLines.xml"/>
 </includes>

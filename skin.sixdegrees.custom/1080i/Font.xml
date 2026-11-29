@@ -38,6 +38,8 @@
 		<font><name>reg_20</name><filename>SixDegreesText-Regular.ttf</filename><size>20</size></font>
 		<font><name>caps_22</name><filename>SixDegreesCaps-SemiBold.ttf</filename><size>22</size><style>uppercase</style></font>
 		<font><name>caps_21</name><filename>SixDegreesCaps-SemiBold.ttf</filename><size>21</size><style>uppercase</style></font>
+		<font><name>caps_18</name><filename>SixDegreesCaps-SemiBold.ttf</filename><size>18</size><style>uppercase</style></font>
+		<font><name>capsxb_18</name><filename>SixDegreesCapsXB-ExtraBold.ttf</filename><size>18</size></font>
 		<font><name>caps_20</name><filename>SixDegreesCaps-SemiBold.ttf</filename><size>20</size><style>uppercase</style></font>
 		<font><name>capsxb_22</name><filename>SixDegreesCapsXB-ExtraBold.ttf</filename><size>22</size></font>
 		<font><name>capsxb_21</name><filename>SixDegreesCapsXB-ExtraBold.ttf</filename><size>21</size></font>
@@ -92,6 +94,8 @@
 		<font><name>reg_20</name><filename>arial.ttf</filename><size>20</size></font>
 		<font><name>caps_22</name><filename>arial.ttf</filename><size>22</size><style>uppercase</style></font>
 		<font><name>caps_21</name><filename>arial.ttf</filename><size>21</size><style>uppercase</style></font>
+		<font><name>caps_18</name><filename>arial.ttf</filename><size>18</size><style>uppercase</style></font>
+		<font><name>capsxb_18</name><filename>arial.ttf</filename><size>18</size></font>
 		<font><name>caps_20</name><filename>arial.ttf</filename><size>20</size><style>uppercase</style></font>
 		<font><name>capsxb_22</name><filename>arial.ttf</filename><size>22</size></font>
 		<font><name>capsxb_21</name><filename>arial.ttf</filename><size>21</size></font>

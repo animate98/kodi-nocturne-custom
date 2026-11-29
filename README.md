@@ -15,11 +15,15 @@ from POV; Music is hidden. OK opens Kodi's info page, its Play runs POV, Back st
 `skin.sixdegrees.custom/` is Six Degrees 0.9.22 by KarmaMole with POV in place of the Kodi library. The map's four
 lines come from TMDb through the grid helper (`plugin.video.ppgrid`, modes `sd_station` / `sd_line`): Up the
 director's films, Right the lead actor's, Left the second star's, Down the same year and genre - most popular
-first, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start together). Home's start
-line is Continue / Trending / Popular / Tonight's surprise; Index lists POV's film lists, each opening a 2 x 10
-grid; Search searches POV. The station page's Play runs POV and turns into the loading view, then POV's source
-picker in the skin's look (`tools/make_sd_sources.py`). Night mode: Skin settings, first row
-(`tools/night_colors.py skin.sixdegrees.custom`). Films only for now: Series and Music are hidden.
+first, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start together). Home has three
+tabs: Home (a placeholder for now), Movies (where Kodi starts) and Series. Movies and Series thread every POV list
+on a vertical spine (`tools/make_sd_home.py`): Up / Down change lines, Left / Right browse, OK boards the map,
+Play/Pause or Info opens the station page, and resting 5 s on a title previews its four lines. Series board a
+series map (Up: the creator). Index lists POV's film lists, each opening a 2 x 10 grid; Search searches POV. The
+station page's Play runs POV and turns into the loading view, then POV's source picker in the skin's look
+(`tools/make_sd_sources.py`); on a series it opens the seasons. Night mode: Skin settings, first row
+(`tools/night_colors.py skin.sixdegrees.custom`). Music is hidden. Shapes are drawn for the 4K GUI by
+`tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy).
 
 ## Layout
 

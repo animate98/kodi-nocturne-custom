@@ -5,7 +5,7 @@
 	<!-- ============================================================ data sources -->
 	<variable name="Map_DetailsPath">
 		<!-- custom (POV): the centre film from TMDb through the grid helper (director / cast / genre with ids) -->
-		<value condition="!String.IsEmpty(Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;media=$INFO[Window(Home).Property(sixdegrees.media)]</value>
 	</variable>
 	<variable name="Map_TMDbPath">
 		<value></value>
@@ -143,16 +143,16 @@
 	<variable name="Map_PathDown_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(sixdegrees.c.year)]%22%5D%7D$VAR[Map_ExclAlbum]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
 	<variable name="Map_PathLeft_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_DirQ]%5D%7D%2C%7B%22field%22%3A%22albumartist%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$VAR[Map_DirQ]%5D%7D$VAR[Map_ExclAlbum]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
 	<variable name="Map_PathUp">
-		<value condition="$EXP[Map_DetailsMatch]">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=dir&amp;id=$INFO[Container(9001).ListItem.Property(director.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=up</value>
+		<value condition="$EXP[Map_DetailsMatch]">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.media)]&amp;kind=dir&amp;id=$INFO[Container(9001).ListItem.Property(director.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=up</value>
 	</variable>
 	<variable name="Map_PathRight">
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sd.loaded.up),Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9001).ListItem.Property(cast.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=right</value>
+		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sd.loaded.up),Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.media)]&amp;kind=cast&amp;id=$INFO[Container(9001).ListItem.Property(cast.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=right</value>
 	</variable>
 	<variable name="Map_PathDown">
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sd.loaded.right),Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=yg&amp;year=$INFO[Container(9001).ListItem.Property(year)]&amp;genre=$INFO[Container(9001).ListItem.Property(genre.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=down</value>
+		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sd.loaded.right),Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.media)]&amp;kind=yg&amp;year=$INFO[Container(9001).ListItem.Property(year)]&amp;genre=$INFO[Container(9001).ListItem.Property(genre.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=down</value>
 	</variable>
 	<variable name="Map_PathLeft">
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sd.loaded.down),Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9001).ListItem.Property(cast.1.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=left</value>
+		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sd.loaded.down),Window(Home).Property(sixdegrees.c.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.media)]&amp;kind=cast&amp;id=$INFO[Container(9001).ListItem.Property(cast.1.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=left</value>
 	</variable>
 	<variable name="Map_PathProbe1">
 		<value></value>
@@ -1817,6 +1817,8 @@
 		<value>$INFO[Window(Home).Property(sixdegrees.c.poster)]</value>
 	</variable>
 	<variable name="Map_CentreMeta">
+		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.media),tvshows) + Integer.IsEqual(Container(9001).ListItem.Property(totalseasons),1)">$INFO[Container(9001).ListItem.Year]$INFO[Container(9001).ListItem.Property(director.0), · ,] · 1 season</value>
+		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.media),tvshows)">$INFO[Container(9001).ListItem.Year]$INFO[Container(9001).ListItem.Property(director.0), · ,]$INFO[Container(9001).ListItem.Property(totalseasons), · , seasons]</value>
 		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows) + Integer.IsEqual(Container(9001).ListItem.Property(totalseasons),1)">$INFO[Container(9001).ListItem.Year,, · ]$INFO[Container(9001).ListItem.Property(studio.0),, · ]1 season</value>
 		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">$INFO[Container(9001).ListItem.Year,, · ]$INFO[Container(9001).ListItem.Property(studio.0),, · ]$INFO[Container(9001).ListItem.Property(totalseasons),, seasons]</value>
 		<value condition="$EXP[Map_DetailsMatch] + Integer.IsGreater(Container(9001).ListItem.Duration(h),0)">$INFO[Container(9001).ListItem.Year,, · ]$INFO[Container(9001).ListItem.Property(director.0),, · ]$INFO[Container(9001).ListItem.Duration(h),, h ]$INFO[Container(9001).ListItem.Duration(mm)]</value>
@@ -1897,6 +1899,7 @@
 	<variable name="Map_KeyUp">
 		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Artist</value>
 		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">Network</value>
+		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.media),tvshows)">Creator</value>
 		<value>Director</value>
 	</variable>
 	<variable name="Map_HintOK">
@@ -2080,7 +2083,7 @@
 		<control type="image"><left>635</left><top>180</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(611).ListItemPosition(0).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>631</left><top>176</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_dir]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_dir]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2175,7 +2178,7 @@
 		<control type="image"><left>385</left><top>180</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(611).ListItemPosition(1).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>381</left><top>176</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_dir]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_dir]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2270,7 +2273,7 @@
 		<control type="image"><left>135</left><top>180</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(611).ListItemPosition(2).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>131</left><top>176</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_dir]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_dir]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2443,7 +2446,7 @@
 		<control type="image"><left>1181</left><top>816</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(613).ListItemPosition(0).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>1177</left><top>812</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_yg]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2538,7 +2541,7 @@
 		<control type="image"><left>1385</left><top>816</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(613).ListItemPosition(1).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>1381</left><top>812</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_yg]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2633,7 +2636,7 @@
 		<control type="image"><left>1589</left><top>816</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(613).ListItemPosition(2).Art(gridposter)]</texture></control>
 		<control type="image">
 			<left>1585</left><top>812</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_yg]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/frame_o4_118x173_2x.png</texture>
 		</control>
 		</control>
 		<control type="grouplist">
@@ -2813,7 +2816,7 @@
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.right),f) + Container(612).Position(3) + !String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sd.from.right))]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.right),f) + Container(612).Position(3) + false]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<control type="image"><left>1019</left><top>396</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(612).ListItem(-4).Art(gridposter)]</texture></control>
-			<control type="image"><left>1015</left><top>392</top><width>118</width><height>173</height><texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture></control>
+			<control type="image"><left>1015</left><top>392</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_118x173_2x.png</texture></control>
 		</control>
 		<control type="group">
 			<description>right: the card leaving at the end (only while the line slides; fades as it leaves)</description>
@@ -2821,7 +2824,7 @@
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.right),b) + Container(612).Position(0) + !String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sd.from.right))]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.right),b) + Container(612).Position(0) + false]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<control type="image"><left>1719</left><top>396</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(612).ListItem(4).Art(gridposter)]</texture></control>
-			<control type="image"><left>1715</left><top>392</top><width>118</width><height>173</height><texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture></control>
+			<control type="image"><left>1715</left><top>392</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_118x173_2x.png</texture></control>
 		</control>
 		<control type="group">
 			<description>right station 0</description>
@@ -2870,17 +2873,17 @@
 		<control type="image"><left>1159</left><top>396</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(612).ListItemPosition(0).Art(gridposter)]</texture><visible>[String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>1155</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1145</left><top>409</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1155</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -2938,11 +2941,11 @@
 		</control>
 		<control type="image">
 			<left>1157</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1157</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1170</left><top>355</top><width>164</width><height>246</height>
@@ -2958,11 +2961,11 @@
 		</control>
 		<control type="image">
 			<left>1149</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1149</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>1162</left><top>388</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(612).ListItemPosition(0).Art(thumb)]</texture></control>
 		</control>
@@ -3029,17 +3032,17 @@
 		<control type="image"><left>1299</left><top>396</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(612).ListItemPosition(1).Art(gridposter)]</texture><visible>[String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>1295</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1285</left><top>409</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1295</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -3097,11 +3100,11 @@
 		</control>
 		<control type="image">
 			<left>1297</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1297</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1310</left><top>355</top><width>164</width><height>246</height>
@@ -3117,11 +3120,11 @@
 		</control>
 		<control type="image">
 			<left>1289</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1289</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>1302</left><top>388</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(612).ListItemPosition(1).Art(thumb)]</texture></control>
 		</control>
@@ -3188,17 +3191,17 @@
 		<control type="image"><left>1439</left><top>396</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(612).ListItemPosition(2).Art(gridposter)]</texture><visible>[String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>1435</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1425</left><top>409</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1435</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -3256,11 +3259,11 @@
 		</control>
 		<control type="image">
 			<left>1437</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1437</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1450</left><top>355</top><width>164</width><height>246</height>
@@ -3276,11 +3279,11 @@
 		</control>
 		<control type="image">
 			<left>1429</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1429</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>1442</left><top>388</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(612).ListItemPosition(2).Art(thumb)]</texture></control>
 		</control>
@@ -3350,17 +3353,17 @@
 		<control type="image"><left>1579</left><top>396</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(612).ListItemPosition(3).Art(gridposter)]</texture><visible>[String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>1575</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1565</left><top>409</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_lead]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>1575</left><top>392</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(612).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -3418,11 +3421,11 @@
 		</control>
 		<control type="image">
 			<left>1577</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1577</left><top>342</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1590</left><top>355</top><width>164</width><height>246</height>
@@ -3438,11 +3441,11 @@
 		</control>
 		<control type="image">
 			<left>1569</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>1569</left><top>375</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>1582</left><top>388</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(612).ListItemPosition(3).Art(thumb)]</texture></control>
 		</control>
@@ -3603,7 +3606,7 @@
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.left),f) + Container(614).Position(3) + !String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sd.from.left))]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.left),f) + Container(614).Position(3) + false]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<control type="image"><left>723</left><top>548</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(614).ListItem(-4).Art(gridposter)]</texture></control>
-			<control type="image"><left>719</left><top>544</top><width>118</width><height>173</height><texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture></control>
+			<control type="image"><left>719</left><top>544</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_118x173_2x.png</texture></control>
 		</control>
 		<control type="group">
 			<description>left: the card leaving at the end (only while the line slides; fades as it leaves)</description>
@@ -3611,7 +3614,7 @@
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.left),b) + Container(614).Position(0) + !String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sd.from.left))]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<animation type="Conditional" reversible="false" condition="[String.IsEqual(Window(Home).Property(sd.grow.left),b) + Container(614).Position(0) + false]"><effect type="fade" start="100" end="0" time="380" tween="sine" easing="inout"/></animation>
 			<control type="image"><left>13</left><top>548</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png">$INFO[Container(614).ListItem(4).Art(gridposter)]</texture></control>
-			<control type="image"><left>9</left><top>544</top><width>118</width><height>173</height><texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture></control>
+			<control type="image"><left>9</left><top>544</top><width>118</width><height>173</height><texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_118x173_2x.png</texture></control>
 		</control>
 		<control type="group">
 			<description>left station 0</description>
@@ -3660,17 +3663,17 @@
 		<control type="image"><left>581</left><top>548</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(614).ListItemPosition(0).Art(gridposter)]</texture><visible>[String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>577</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>567</left><top>561</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>577</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(0).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -3728,11 +3731,11 @@
 		</control>
 		<control type="image">
 			<left>503</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>503</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>516</left><top>507</top><width>164</width><height>246</height>
@@ -3748,11 +3751,11 @@
 		</control>
 		<control type="image">
 			<left>495</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>495</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>508</left><top>540</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(614).ListItemPosition(0).Art(thumb)]</texture></control>
 		</control>
@@ -3802,17 +3805,17 @@
 		<control type="image"><left>439</left><top>548</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(614).ListItemPosition(1).Art(gridposter)]</texture><visible>[String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>435</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>425</left><top>561</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>435</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(1).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -3870,11 +3873,11 @@
 		</control>
 		<control type="image">
 			<left>361</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>361</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>374</left><top>507</top><width>164</width><height>246</height>
@@ -3890,11 +3893,11 @@
 		</control>
 		<control type="image">
 			<left>353</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>353</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>366</left><top>540</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(614).ListItemPosition(1).Art(thumb)]</texture></control>
 		</control>
@@ -3944,17 +3947,17 @@
 		<control type="image"><left>297</left><top>548</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(614).ListItemPosition(2).Art(gridposter)]</texture><visible>[String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>293</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>283</left><top>561</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>293</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(2).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -4012,11 +4015,11 @@
 		</control>
 		<control type="image">
 			<left>219</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>219</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>232</left><top>507</top><width>164</width><height>246</height>
@@ -4032,11 +4035,11 @@
 		</control>
 		<control type="image">
 			<left>211</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>211</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>224</left><top>540</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(614).ListItemPosition(2).Art(thumb)]</texture></control>
 		</control>
@@ -4089,17 +4092,17 @@
 		<control type="image"><left>155</left><top>548</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_110x165.png" colordiffuse="61ffffff">$INFO[Container(614).ListItemPosition(3).Art(gridposter)]</texture><visible>[String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible></control>
 		<control type="image">
 			<left>151</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>![String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))] + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>141</left><top>561</top><width>138</width><height>138</height>
-			<texture border="14" colordiffuse="$VAR[C_l_co]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/frame_o4_138x138_2x.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		</control>
 		<control type="image">
 			<left>151</left><top>544</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_hair_strong]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_hair_strong]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>[String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r1.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r2.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r3.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r4.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r5.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r6.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r7.tmdb)) | String.IsEqual(Container(614).ListItemPosition(3).UniqueID(tmdb),Window(Home).Property(sixdegrees.r8.tmdb))]</visible>
 		</control>
 		<control type="group">
@@ -4157,11 +4160,11 @@
 		</control>
 		<control type="image">
 			<left>77</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>77</left><top>494</top><width>190</width><height>272</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_190x272_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>90</left><top>507</top><width>164</width><height>246</height>
@@ -4177,11 +4180,11 @@
 		</control>
 		<control type="image">
 			<left>69</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_206x206_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>69</left><top>527</top><width>206</width><height>206</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_206x206_2x.png</texture>
 		</control>
 		<control type="image"><left>82</left><top>540</top><width>180</width><height>180</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_180x180.png">$INFO[Container(614).ListItemPosition(3).Art(thumb)]</texture></control>
 		</control>
@@ -4222,11 +4225,11 @@
 		</control>
 		<control type="image">
 			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>810</left><top>340</top><width>300</width><height>450</height>
@@ -4258,11 +4261,11 @@
 		</control>
 		<control type="image">
 			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x322_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x322_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>810</left><top>415</top><width>300</width><height>300</height>
@@ -4289,11 +4292,11 @@
 		</control>
 		<control type="image">
 			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>810</left><top>340</top><width>300</width><height>450</height>
@@ -4325,11 +4328,11 @@
 		</control>
 		<control type="image">
 			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x322_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x322_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>810</left><top>415</top><width>300</width><height>300</height>
@@ -4340,13 +4343,13 @@
 		</control>
 		<control type="image">
 			<left>795</left><top>400</top><width>330</width><height>330</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_focus.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_focus_330x330_2x.png</texture>
 			<visible>Control.HasFocus(700) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/></animation>
 		</control>
 		<control type="image">
 			<left>795</left><top>325</top><width>330</width><height>480</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_focus.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_focus_330x480_2x.png</texture>
 			<visible>Control.HasFocus(700) + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
 		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/><effect type="zoom" start="97" end="100" center="960,565" time="160"/></animation>
 		</control>
@@ -5304,6 +5307,7 @@
 			<onclick condition="$PARAM[is_album]">SetProperty(sixdegrees.c.poster,$ESCINFO[$PARAM[src].Art(thumb)],home)</onclick>
 			<onclick condition="$PARAM[is_album]">SetProperty(sixdegrees.c.dir,$ESCINFO[$PARAM[src].Artist],home)</onclick>
 			<onclick>SetProperty(sixdegrees.kind,$PARAM[kind],home)</onclick>
+			<onclick>SetProperty(sixdegrees.media,movies,home)</onclick>
 			<onclick>SetProperty(sixdegrees.from,start,home)</onclick>
 			<onclick>SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
 			<onclick>Dialog.Close(all,true)</onclick>

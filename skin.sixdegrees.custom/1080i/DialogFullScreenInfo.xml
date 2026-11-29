@@ -24,7 +24,7 @@
 </control>
 <control type="image">
 	<left>64</left><top>640</top><width>1792</width><height>400</height>
-	<texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture>
+	<texture colordiffuse="$VAR[C_card]">sd/rr20_1792x400_2x.png</texture>
 <animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
 </control>
 <control type="label">
@@ -186,11 +186,11 @@
 	<visible>!String.IsEmpty(VideoPlayer.Cover) | !String.IsEmpty(Player.Art(poster)) | !String.IsEmpty(Player.Art(tvshow.poster))</visible>
 <control type="image">
 	<left>1449</left><top>129</top><width>322</width><height>472</height>
-	<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+	<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture>
 </control>
 <control type="image">
 	<left>1449</left><top>129</top><width>322</width><height>472</height>
-	<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+	<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
 </control>
 <control type="image"><left>1460</left><top>140</top><width>300</width><height>450</height><aspectratio>scale</aspectratio><texture background="true" diffuse="sd/mask_300x450.png">$VAR[OSDInfo_Poster]</texture></control>
 </control>

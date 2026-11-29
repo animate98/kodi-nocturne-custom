@@ -234,11 +234,11 @@
 		</control>
 		<control type="image">
 			<left>67</left><top>165</top><width>352</width><height>517</height>
-			<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_352x517_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>67</left><top>165</top><width>352</width><height>517</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_352x517_2x.png</texture>
 		</control>
 		<control type="image">
 			<left>78</left><top>176</top><width>330</width><height>495</height>
@@ -311,15 +311,27 @@
 		</control>
 		<control type="grouplist"><left>1144</left><top>378</top><width>500</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31329] </label></control><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[St_Arrives]</label></control></control>
 		</control>
+		<!-- custom: a synopsis that doesn't fit is focusable (button 9206, Up from the buttons); OK opens the full story -->
+		<control type="group"><visible>Control.HasFocus(9206)</visible>
+			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="140"/></animation>
+			<control type="image"><left>456</left><top>424</top><width>808</width><height>188</height><texture colordiffuse="$VAR[C_card]">sd/card_fill_808x188_2x.png</texture></control>
+			<control type="image"><left>456</left><top>424</top><width>808</width><height>188</height><texture colordiffuse="$VAR[C_ink]">sd/card_o3_808x188_2x.png</texture></control>
+		</control>
+		<control type="button" id="9206"><left>456</left><top>424</top><width>808</width><height>188</height><texturefocus /><texturenofocus /><label></label>
+			<visible allowhiddenfocus="false">Integer.IsGreater(Container(9010).NumPages,1)</visible>
+			<onclick condition="Integer.IsGreater(Container(9200).NumPages,1)">SetFocus(61)</onclick>
+			<onclick condition="!Integer.IsGreater(Container(9200).NumPages,1)">SetFocus(9203)</onclick>
+			<ondown>9000</ondown><onup>noop</onup><onleft>noop</onleft><onright>noop</onright>
+		</control>
 		<control type="textbox" id="9010"><left>480</left><top>440</top><width>760</width><height>156</height><font>reg_26</font><textcolor>$VAR[C_body]</textcolor><label>$INFO[ListItem.Plot]</label></control>
 		<control type="image">
 			<left>1090</left><top>557</top><width>150</width><height>39</height>
-			<texture colordiffuse="$VAR[C_ground]">common/gradient_right.png</texture>
+			<texture colordiffuse="$VAR[St_PlotBg]">common/gradient_right.png</texture>
 			<visible>Integer.IsGreater(Container(9010).NumPages,1)</visible>
 		</control>
 		<control type="image">
 			<left>1200</left><top>557</top><width>40</width><height>39</height>
-			<texture colordiffuse="$VAR[C_ground]">common/white.png</texture>
+			<texture colordiffuse="$VAR[St_PlotBg]">common/white.png</texture>
 			<visible>Integer.IsGreater(Container(9010).NumPages,1)</visible>
 		</control>
 		<control type="label">
@@ -2697,14 +2709,16 @@
 		<control type="button" id="9001"><left>9</left><top>9</top><width>183</width><height>64</height><label></label>
 		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
 		<texturenofocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturenofocus>
-		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/)">SetProperty(pp.play,1,home)</onclick>
-		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/)">RunPlugin($ESCINFO[ListItem.FileNameAndPath])</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">Dialog.Close(all,true)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">ActivateWindow(Videos,$ESCINFO[ListItem.FileNameAndPath],return)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEqual(ListItem.DBType,tvshow)">SetProperty(pp.play,1,home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEqual(ListItem.DBType,tvshow)">RunPlugin($ESCINFO[ListItem.FileNameAndPath])</onclick>
 		<onclick condition="!String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,movie) + ListItem.IsFolder + !String.IsEmpty(ListItem.Property(file))">PlayMedia($ESCINFO[ListItem.Property(file)],resume)</onclick>
 		<onclick condition="!String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !ListItem.IsFolder + Control.IsEnabled(9)">SendClick(9)</onclick>
 		<onclick condition="!String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + [[ListItem.IsFolder + !String.IsEqual(ListItem.DBType,movie)] | [!ListItem.IsFolder + !Control.IsEnabled(9)]]">SendClick(8)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
-		<onup>noop</onup>
+		<onup condition="Integer.IsGreater(Container(9010).NumPages,1)">9206</onup>
 		<onright condition="Control.IsVisible(9102)">9002</onright>
 		<onright condition="Control.IsVisible(9103)">9003</onright>
 		<onright condition="Control.IsVisible(9104)">9004</onright>
@@ -2733,7 +2747,7 @@
 		<onclick>SendClick(8)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
-		<onup>noop</onup>
+		<onup condition="Integer.IsGreater(Container(9010).NumPages,1)">9206</onup>
 		<onright condition="Control.IsVisible(9103)">9003</onright>
 		<onright condition="Control.IsVisible(9104)">9004</onright>
 		<onright condition="Control.IsVisible(9105)">9005</onright>
@@ -2764,7 +2778,7 @@
 		<onclick>SendClick(11)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
-		<onup>noop</onup>
+		<onup condition="Integer.IsGreater(Container(9010).NumPages,1)">9206</onup>
 		<onright condition="Control.IsVisible(9104)">9004</onright>
 		<onright condition="Control.IsVisible(9105)">9005</onright>
 		<onleft condition="Control.IsVisible(9102)">9002</onleft>
@@ -2961,15 +2975,15 @@
 		<onclick condition="!Window.IsVisible(1160)">SetProperty(sixdegrees.c.dir,$ESCINFO[ListItem.Director],home)</onclick>
 		<onclick condition="!Window.IsVisible(1160)">SetProperty(sixdegrees.c.col,route,home)</onclick>
 		<onclick condition="!Window.IsVisible(1160)">SetProperty(sixdegrees.kind,movies,home)</onclick>
-		<onclick condition="!Window.IsVisible(1160) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sixdegrees.kind,tvshows,home)</onclick>
-		<onclick condition="!Window.IsVisible(1160) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sixdegrees.c.dir,$ESCINFO[ListItem.Studio],home)</onclick>
+		<onclick condition="!Window.IsVisible(1160)">SetProperty(sixdegrees.media,movies,home)</onclick>
+		<onclick condition="!Window.IsVisible(1160) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sixdegrees.media,tvshows,home)</onclick>
 		<onclick condition="!Window.IsVisible(1160)">SetProperty(sixdegrees.from,start,home)</onclick>
 		<onclick condition="!Window.IsVisible(1160)">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
 		<onclick condition="!Window.IsVisible(1160)">Dialog.Close(all,true)</onclick>
 		<onclick condition="!Window.IsVisible(1160)">ActivateWindow(1160)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
-		<onup>noop</onup>
+		<onup condition="Integer.IsGreater(Container(9010).NumPages,1)">9206</onup>
 		<onright condition="Control.IsVisible(9105)">9005</onright>
 		<onleft condition="Control.IsVisible(9103)">9003</onleft>
 		<onleft condition="Control.IsVisible(9102)">9002</onleft>
@@ -2993,7 +3007,7 @@
 			<visible>Control.HasFocus(9004)</visible>
 		</control>
 		</control>
-		<control type="group" id="9105"><width>142</width><height>82</height><visible>true</visible>
+		<control type="group" id="9105"><width>142</width><height>82</height><visible>false</visible>
 		<control type="button" id="9005"><left>9</left><top>9</top><width>124</width><height>64</height><label></label>
 		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
 		<texturenofocus border="32" colordiffuse="$VAR[C_hair]">sd/pill_64_o3.png</texturenofocus>
@@ -3028,7 +3042,7 @@
 		<control type="grouplist" id="9100"><left>480</left><top>626</top><width>1376</width><height>48</height>
 		<orientation>horizontal</orientation><itemgap>12</itemgap>
 		<onup>9005</onup><ondown>9005</ondown><onback>9005</onback>
-		<visible allowhiddenfocus="true">ControlGroup(9100).HasFocus()</visible>
+		<visible>false</visible>
 		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/></animation>
 		<control type="button" id="443"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31274]</label><visible>!String.IsEmpty(ListItem.SetID)</visible><onclick>Dialog.Close(all,true)</onclick><onclick>ActivateWindow(Videos,videodb://movies/sets/$INFO[ListItem.SetId]/?setid=$INFO[ListItem.SetId],return)</onclick></control>
 		<control type="button" id="9202"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31272]</label><visible>!Skin.HasSetting(sixdegrees.hidetrailer) + !String.IsEmpty(ListItem.Trailer) + Control.IsEnabled(9) + !ListItem.IsFolder</visible><onclick>SendClick(11)</onclick></control>
@@ -3053,17 +3067,17 @@
 			<texture diffuse="sd/mask_110x165.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
 		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
 			<left>16</left><top>26</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_ink]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control></itemlayout><focusedlayout width="150" height="230"><control type="image">
 			<left>20</left><top>30</top><width>110</width><height>165</height>
 			<texture diffuse="sd/mask_110x165.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
 		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
 			<left>7</left><top>17</top><width>136</width><height>191</height>
-			<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_136x191_2x.png</texture>
 			<visible>Control.HasFocus(50)</visible>
 		</control><control type="image">
 			<left>16</left><top>26</top><width>118</width><height>173</height>
-			<texture border="14" colordiffuse="$VAR[C_ink]">sd/frame_o4.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 			<visible>!Control.HasFocus(50)</visible>
 		</control><control type="label">
 			<left>-60</left><top>200</top><width>270</width><height>30</height>
@@ -3072,6 +3086,7 @@
 			<visible>Control.HasFocus(50)</visible>
 		</control></focusedlayout></control>
 	</include>
+	<variable name="St_PlotBg"><value condition="Control.HasFocus(9206)">$VAR[C_card]</value><value>$VAR[C_ground]</value></variable>
 	<include name="St_FullStory">
 		<control type="group">
 			<description>full story</description>
@@ -3087,7 +3102,7 @@
 		</control>
 		<control type="image">
 			<left>320</left><top>140</top><width>1280</width><height>800</height>
-			<texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture>
+			<texture colordiffuse="$VAR[C_card]">sd/rr20_1280x800_2x.png</texture>
 		</control>
 		<control type="label">
 			<left>384</left><top>180</top><width>1100</width><height>30</height>
@@ -3100,8 +3115,8 @@
 			<label>$INFO[ListItem.Title]</label>
 		</control>
 		<control type="textbox" id="9200"><left>384</left><top>310</top><width>1100</width><height>585</height><font>reg_26</font><textcolor>$VAR[C_body]</textcolor><label>$INFO[ListItem.Plot]</label><pagecontrol>61</pagecontrol></control>
-		<control type="scrollbar" id="61"><left>1520</left><top>310</top><width>6</width><height>585</height><orientation>vertical</orientation><onleft>9201</onleft><onback>9201</onback></control>
-		<control type="button" id="9203"><left>320</left><top>140</top><width>1280</width><height>800</height><texturefocus /><texturenofocus /><label></label><onup>noop</onup><ondown>noop</ondown><onleft>9201</onleft><onright>noop</onright><onback>9201</onback></control>
+		<control type="scrollbar" id="61"><left>1520</left><top>310</top><width>6</width><height>585</height><orientation>vertical</orientation><onleft>9206</onleft><onback>9206</onback></control>
+		<control type="button" id="9203"><left>320</left><top>140</top><width>1280</width><height>800</height><texturefocus /><texturenofocus /><label></label><onup>noop</onup><ondown>noop</ondown><onleft>9206</onleft><onright>noop</onright><onback>9206</onback></control>
 		</control>
 	</include>
 	<!-- free text of the line paths, URL-encoded into two slots (Encoder in _src/make_map.py) -->

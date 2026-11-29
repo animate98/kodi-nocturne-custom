@@ -851,8 +851,8 @@
 				<control type="group">
 					<visible>!ListItem.IsParentFolder</visible>
 					<control type="image"><left>-8</left><top>112</top><width>502</width><height>667</height><texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture></control>
-					<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture></control>
-					<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture></control>
+					<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_352x517_2x.png</texture></control>
+					<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture colordiffuse="$VAR[C_ink]">sd/ring_card_352x517_2x.png</texture></control>
 					<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><texture diffuse="sd/mask_330x495.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>98</left><top>196</top><width>290</width><height>160</height><font>xb_28</font><textcolor>$VAR[C_ink2]</textcolor><aligny>top</aligny><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
 					<control type="image">
@@ -936,8 +936,8 @@
 					<focusedlayout width="180" height="300">
 						<control type="image"><left>0</left><top>116</top><width>140</width><height>8</height><texture colordiffuse="$VAR[C_l_route]">common/white.png</texture></control>
 						<control type="image"><left>-28</left><top>-19</top><width>236</width><height>315</height><texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture><visible>Control.HasFocus($PARAM[id])</visible></control>
-						<control type="image"><left>2</left><top>-3</top><width>176</width><height>251</height><texture border="20" colordiffuse="$VAR[C_ground]">sd/ringf_fill.png</texture></control>
-						<control type="image"><left>2</left><top>-3</top><width>176</width><height>251</height><texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture><visible>Control.HasFocus($PARAM[id])</visible></control>
+						<control type="image"><left>2</left><top>-3</top><width>176</width><height>251</height><texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_176x251_2x.png</texture></control>
+						<control type="image"><left>2</left><top>-3</top><width>176</width><height>251</height><texture colordiffuse="$VAR[C_ink]">sd/ringf_6_176x251_2x.png</texture><visible>Control.HasFocus($PARAM[id])</visible></control>
 						<control type="image"><left>15</left><top>10</top><width>150</width><height>225</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 						<control type="label"><left>23</left><top>18</top><width>134</width><height>80</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><aligny>top</aligny><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
 						<control type="image"><left>15</left><top>10</top><width>150</width><height>225</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>

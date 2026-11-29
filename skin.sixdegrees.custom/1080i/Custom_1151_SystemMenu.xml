@@ -234,7 +234,7 @@
 					<top>0</top>
 					<width>960</width>
 					<height>320</height>
-					<texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture>
+					<texture colordiffuse="$VAR[C_card]">sd/rr20_960x320_2x.png</texture>
 				</control>
 				<control type="label">
 					<left>40</left>
@@ -318,7 +318,7 @@
 					<top>0</top>
 					<width>1120</width>
 					<height>320</height>
-					<texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture>
+					<texture colordiffuse="$VAR[C_card]">sd/rr20_1120x320_2x.png</texture>
 				</control>
 				<control type="label">
 					<left>40</left>

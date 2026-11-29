@@ -633,7 +633,7 @@ msgid "Refresh"
 msgstr ""
 
 msgctxt "#31282"
-msgid "The full story"
+msgid "Synopsis"
 msgstr ""
 
 msgctxt "#31283"

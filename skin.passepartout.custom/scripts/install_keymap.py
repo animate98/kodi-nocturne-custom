@@ -7,7 +7,16 @@ import xbmcvfs
 SRC = "special://skin/keymaps/"
 DST = "special://profile/keymaps/"
 
+# another skin's keymaps (Six Degrees Custom's Play-opens-info on Home): only the active skin's stay; that skin's
+# own installer puts them back when it is active again
+OTHERS = ("sixdegrees_home.xml",)
+
 changed = False
+for name in OTHERS:
+    if xbmcvfs.exists(DST + name):
+        xbmcvfs.delete(DST + name)
+        changed = True
+        xbmc.log(f"Nocturne Custom: removed another skin's keymap {name}", xbmc.LOGINFO)
 _, files = xbmcvfs.listdir(SRC)
 if not xbmcvfs.exists(DST):
     xbmcvfs.mkdirs(DST)

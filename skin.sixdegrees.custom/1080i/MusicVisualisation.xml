@@ -28,11 +28,11 @@
 </control>
 <control type="image">
 	<left>119</left><top>209</top><width>522</width><height>522</height>
-	<texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture>
+	<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_522x522_2x.png</texture>
 </control>
 <control type="image">
 	<left>119</left><top>209</top><width>522</width><height>522</height>
-	<texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture>
+	<texture colordiffuse="$VAR[C_ink]">sd/ring_card_522x522_2x.png</texture>
 </control>
 <control type="image">
 	<left>130</left><top>220</top><width>500</width><height>500</height>
@@ -717,7 +717,7 @@
 <include>Anim_FadeVisible</include>
 <control type="image">
 	<left>64</left><top>984</top><width>213</width><height>48</height>
-	<texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture>
+	<texture colordiffuse="$VAR[C_card]">sd/rr20_213x48_2x.png</texture>
 </control>
 <control type="label">
 	<left>88</left><top>984</top><width>165</width><height>48</height>

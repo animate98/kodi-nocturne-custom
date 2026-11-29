@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Six Degrees Custom: installed to userdata/keymaps by scripts/install_keymap.py (Timers.xml, once a session).
+     Play / Pause on Home opens the focused film's station page (Info) instead of starting it: Home's films board the
+     map with OK, and the station page has Play. -->
+<keymap>
+	<home>
+		<keyboard>
+			<play_pause>Info</play_pause>
+			<play>Info</play>
+		</keyboard>
+		<remote>
+			<play>Info</play>
+			<pause>Info</pause>
+		</remote>
+	</home>
+</keymap>

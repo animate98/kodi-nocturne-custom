@@ -415,7 +415,7 @@
 			<left>1264</left>
 			<top>176</top>
 			<control type="image"><left>-60</left><top>-46</top><width>712</width><height>560</height><texture border="90" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture></control>
-			<control type="image"><left>0</left><top>0</top><width>592</width><height>440</height><texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>592</width><height>440</height><texture colordiffuse="$VAR[C_card]">sd/rr20_592x440_2x.png</texture></control>
 			<control type="group">
 				<left>36</left>
 				<top>0</top>

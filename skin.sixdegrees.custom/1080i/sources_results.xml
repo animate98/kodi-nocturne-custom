@@ -11,8 +11,8 @@
 		<include>SD_BrandAndClock</include>
 		<include>SD_RouteBar</include>
 		<control type="image"><left>-8</left><top>112</top><width>502</width><height>667</height><texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture></control>
-		<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture></control>
-		<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture></control>
+		<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_352x517_2x.png</texture></control>
+		<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture colordiffuse="$VAR[C_ink]">sd/ring_card_352x517_2x.png</texture></control>
 		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><texture diffuse="sd/mask_330x495.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 		<control type="label"><left>98</left><top>196</top><width>290</width><height>160</height><font>xb_28</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>top</aligny><label>$INFO[Window.Property(tikiskins.title)]</label><wrapmultiline>true</wrapmultiline></control>
 		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_330x495.png">$INFO[Window.Property(tikiskins.poster)]</texture></control>

@@ -18,7 +18,7 @@
 </control>
 <control type="image">
 	<left>64</left><top>880</top><width>1792</width><height>136</height>
-	<texture border="20" colordiffuse="$VAR[C_card]">sd/rr20.png</texture>
+	<texture colordiffuse="$VAR[C_card]">sd/rr20_1792x136_2x.png</texture>
 <animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
 </control>
 		<control type="button" id="87"><description>seek stepper</description><include>SD_Hidden</include><onup>200</onup><ondown>200</ondown><onleft>StepBack</onleft><onright>StepForward</onright></control>

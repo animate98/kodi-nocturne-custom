@@ -76,8 +76,8 @@
 				<control type="group">
 					<visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))</visible>
 					<control type="image"><left>-86</left><top>-64</top><width>472</width><height>622</height><texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture></control>
-					<control type="image"><left>-11</left><top>-11</top><width>322</width><height>472</height><texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture></control>
-					<control type="image"><left>-11</left><top>-11</top><width>322</width><height>472</height><texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture></control>
+					<control type="image"><left>-11</left><top>-11</top><width>322</width><height>472</height><texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture></control>
+					<control type="image"><left>-11</left><top>-11</top><width>322</width><height>472</height><texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture></control>
 					<control type="image"><left>0</left><top>0</top><width>300</width><height>450</height><texture diffuse="sd/mask_300x450.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="image">
 						<left>0</left><top>0</top><width>300</width><height>450</height>

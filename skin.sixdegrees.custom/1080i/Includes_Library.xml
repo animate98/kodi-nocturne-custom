@@ -474,7 +474,7 @@
 				<top>10</top>
 				<width>316</width>
 				<height>190</height>
-				<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+				<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_316x190_2x.png</texture>
 				<visible>Control.HasFocus(9851)</visible>
 			</control>
 			<control type="label">

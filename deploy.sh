@@ -20,5 +20,11 @@ fi
 rsync -a --delete "$TMP/$SKIN/" "root@$HOST:/storage/.kodi/addons/$SKIN/"
 rm -rf "$TMP"
 [ -d "$SKIN/keymaps" ] && rsync -a "$SKIN/keymaps/" "root@$HOST:/storage/.kodi/userdata/keymaps/"
+# only the deployed skin's keymaps (as its scripts/install_keymap.py keeps them): Passe-partout's OK router opens its
+# window 1160, which in Six Degrees is the map
+case "$SKIN" in
+  skin.sixdegrees.custom) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/nocturne_ok.xml' ;;
+  skin.passepartout.custom) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/sixdegrees_home.xml' ;;
+esac
 ssh -o BatchMode=yes "root@$HOST" 'systemctl restart kodi'
 echo "Deployed $SKIN to $HOST and restarted Kodi."

@@ -15,6 +15,9 @@ Six Degrees Custom's map (skin.sixdegrees.custom) also comes from here, as POV-b
                                            sets Window(Home).Property(sd.loaded.<tag>) = exclude, so the skin can
                                            load the next line only then (Kodi 22 RC: one Python at a time)
     ?mode=sd_surprise                      a few random films from a random Trending / Popular page
+
+Every sd_ route takes media=tvshows for series instead (the creator in place of the director, TV credits, first-air
+year + genre); Home's lines and the See all station carry kind=movies|tvshows.
 """
 import re
 import sys
@@ -34,15 +37,60 @@ sys.path.insert(0, xbmcvfs.translatePath(f"special://home/addons/{POV}/resources
 from urllib.parse import parse_qsl  # noqa: E402
 from modules import kodi_utils  # noqa: E402
 
+PARAMS = {}   # this call's parameters (add_items reads home= / seeall=)
+CREATORS = {}  # tmdb id -> "created by" names (POV's series items carry no creator; patch_tv() collects them)
 SMALL = re.compile(r"(image\.tmdb\.org/t/p/)[^/]+/")
 
 
+def is_tv():
+    return PARAMS.get("media") in ("tv", "tvshows") or PARAMS.get("mode") == "build_tvshow_list"
+
+
+def patch_tv():
+    """note each series' creators as POV builds its meta, for Home's "dir" (the map's up line is the creator)"""
+    import menus.tvshows as tv
+    meta = tv.tvshow_meta
+
+    def tvshow_meta(*a, **k):
+        m = meta(*a, **k)
+        try:
+            if m and m.get("created_by") not in (None, "", "N/A"):
+                CREATORS[str(m.get("tmdb_id"))] = m["created_by"]
+        except Exception:
+            pass
+        return m
+    tv.tvshow_meta = tvshow_meta
+
+
 def add_items(handle, item_list):
-    for _url, listitem, _folder in item_list:
+    home = PARAMS.get("home") == "1"
+    kind = "tvshows" if is_tv() else "movies"
+    for url, listitem, _folder in item_list:
         poster = listitem.getArt("poster")
         if poster and "image.tmdb.org/t/p/" in poster:
             listitem.setArt({"gridposter": SMALL.sub(r"\1w342/", poster)})
+        if home:
+            # Six Degrees Custom's Home lines: the properties its start line, preview and boarding read
+            tag = listitem.getVideoInfoTag()
+            rating = tag.getRating()
+            tmdb = listitem.getUniqueID("tmdb") or tag.getUniqueID("tmdb")
+            directors = CREATORS.get(str(tmdb), "") if kind == "tvshows" else ", ".join(d for d in tag.getDirectors() if d)
+            listitem.setProperties({
+                "tmdb": tmdb,
+                "year": str(tag.getYear() or ""),
+                "dir": directors,
+                "genre": ", ".join(tag.getGenres()),
+                "file": url,
+                "kind": kind,
+                "why": f"★ {rating:.1f}" if rating else "",
+            })
+            listitem.setArt({"icon": listitem.getArt("gridposter") or poster})
     xbmcplugin.addDirectoryItems(handle, item_list)
+    if home and PARAMS.get("seeall") == "1" and item_list:
+        import xbmcgui
+        more = xbmcgui.ListItem("See all")
+        more.setProperties({"terminus": "yes", "kind": kind})
+        xbmcplugin.addDirectoryItem(handle, "plugin://plugin.video.ppgrid/?mode=noop", more, False)
 
 
 def add_dir(handle, url_params, *args, **kwargs):
@@ -60,9 +108,13 @@ LINE_MAX = 30
 
 
 def build_ids(handle, ids, extra=None):
-    """POV's own film items for these TMDb ids, in this order"""
-    from menus.movies import Menu
-    items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": ids}).build_movies_results()
+    """POV's own film (or series) items for these TMDb ids, in this order"""
+    if is_tv():
+        from menus.tvshows import Menu
+        items = Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": ids}).worker()
+    else:
+        from menus.movies import Menu
+        items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": ids}).build_movies_results()
     if extra:
         for _u, li, _f in items:
             extra(li)
@@ -70,7 +122,7 @@ def build_ids(handle, ids, extra=None):
 
 
 def end(handle):
-    xbmcplugin.setContent(handle, "movies")
+    xbmcplugin.setContent(handle, "tvshows" if is_tv() else "movies")
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
@@ -80,12 +132,17 @@ def sd_station(handle, params):
     tmdb_id = params.get("tmdb_id")
     lang = settings.get_language()
     from caches.main_cache import cache_object
-    data = cache_object(tmdb_api.movie_details, f"sd_station_{tmdb_id}_{lang}", [tmdb_id, lang], expiration=168) or {}
-    crew = data.get("credits", {}).get("crew", [])
+    if is_tv():
+        data = cache_object(tmdb_api.tvshow_details, f"sd_station_tv_{tmdb_id}_{lang}", [tmdb_id, lang], expiration=168) or {}
+        directors = [c for c in data.get("created_by", []) if c.get("name")]
+        year = (data.get("first_air_date") or "")[:4]
+    else:
+        data = cache_object(tmdb_api.movie_details, f"sd_station_{tmdb_id}_{lang}", [tmdb_id, lang], expiration=168) or {}
+        directors = [c for c in data.get("credits", {}).get("crew", []) if c.get("job") == "Director"]
+        year = (data.get("release_date") or "")[:4]
     cast = [c for c in data.get("credits", {}).get("cast", []) if c.get("name")]
-    directors = [c for c in crew if c.get("job") == "Director"]
     genres = data.get("genres", [])
-    props = {"sd.tmdb": str(tmdb_id), "year": (data.get("release_date") or "")[:4]}
+    props = {"sd.tmdb": str(tmdb_id), "year": year}
     if directors:
         props.update({"director.0": directors[0]["name"], "director.0.id": str(directors[0]["id"])})
     for n, c in enumerate(cast[:4]):
@@ -102,23 +159,34 @@ def sd_station(handle, params):
 def sd_line(handle, params):
     from indexers import tmdb_api
     kind, exclude = params.get("kind"), str(params.get("exclude", ""))
+    media = "tv" if is_tv() else "movie"
     ids = []
     if kind in ("dir", "cast") and params.get("id"):
         person = tmdb_api.tmdb_people_full_info(params["id"]) or {}
         credits = person.get("combined_credits", {})
         if kind == "dir":
-            pool = [c for c in credits.get("crew", []) if c.get("job") == "Director"]
+            jobs = ("Creator", "Executive Producer") if media == "tv" else ("Director",)
+            pool = [c for c in credits.get("crew", []) if c.get("job") in jobs]
+            if media == "tv" and any(c.get("job") == "Creator" and c.get("media_type") == "tv" for c in pool):
+                pool = [c for c in pool if c.get("job") == "Creator"]
         else:
+            # no documentaries, talk shows, news or reality; no appearances as themselves
+            skip = {99, 10763, 10764, 10767}
             pool = [c for c in credits.get("cast", [])
-                    if 99 not in c.get("genre_ids", []) and "self" not in (c.get("character") or "").lower()]
-        pool = [c for c in pool if c.get("media_type") == "movie" and c.get("poster_path")]
+                    if not skip & set(c.get("genre_ids", [])) and "self" not in (c.get("character") or "").lower()
+                    and (c.get("episode_count") or 2) > 1]
+        pool = [c for c in pool if c.get("media_type") == media and c.get("poster_path")]
         pool.sort(key=lambda c: c.get("popularity") or 0, reverse=True)
         for c in pool:
             if str(c["id"]) != exclude and c["id"] not in ids:
                 ids.append(c["id"])
     elif kind == "yg" and params.get("year") and params.get("genre"):
-        query = (f"discover/movie?primary_release_year={params['year']}&with_genres={params['genre']}"
-                 "&sort_by=popularity.desc&include_adult=false&page=%s")
+        if media == "tv":
+            query = (f"discover/tv?first_air_date_year={params['year']}&with_genres={params['genre']}"
+                     "&sort_by=popularity.desc&include_adult=false&page=%s")
+        else:
+            query = (f"discover/movie?primary_release_year={params['year']}&with_genres={params['genre']}"
+                     "&sort_by=popularity.desc&include_adult=false&page=%s")
         data = tmdb_api.tmdb_media_discover(query, 1) or {}
         ids = [r["id"] for r in data.get("results", []) if str(r["id"]) != exclude and r.get("poster_path")]
     if ids:
@@ -132,7 +200,10 @@ def sd_line(handle, params):
 def sd_surprise(handle, params):
     import random
     from indexers import tmdb_api
-    fn = random.choice([tmdb_api.tmdb_movies_trending, tmdb_api.tmdb_movies_popular])
+    if is_tv():
+        fn = random.choice([tmdb_api.tmdb_tv_trending, tmdb_api.tmdb_tv_popular])
+    else:
+        fn = random.choice([tmdb_api.tmdb_movies_trending, tmdb_api.tmdb_movies_popular])
     data = fn(random.randint(1, 5)) or {}
     ids = [r["id"] for r in data.get("results", []) if r.get("poster_path")]
     random.shuffle(ids)
@@ -151,6 +222,9 @@ ROUTES = {
 }
 
 params = dict(parse_qsl(sys.argv[2][1:]))
+PARAMS.update(params)
+if is_tv():
+    patch_tv()
 if params.get("query"):   # Six Degrees Custom's search passes its URL-encoded query in JSON quotes
     params["query"] = params["query"].strip().strip('"')
 route = ROUTES.get(params.get("mode"))

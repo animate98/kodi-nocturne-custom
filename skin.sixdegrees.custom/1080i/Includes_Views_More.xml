@@ -207,7 +207,7 @@
 						<top>-5</top>
 						<width>426</width>
 						<height>251</height>
-						<texture border="20" colordiffuse="$VAR[C_ink]">sd/ringf_6.png</texture>
+						<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_426x251_2x.png</texture>
 						<visible>Control.HasFocus(506)</visible>
 					</control>
 					<control type="image">
@@ -334,8 +334,8 @@
 				<top>$PARAM[top]</top>
 				<visible>!ListItem.IsParentFolder + Integer.IsGreater(Container.NumItems,0)</visible>
 				<control type="image"><left>-72</left><top>-50</top><width>1184</width><height>729</height><texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture></control>
-				<control type="image"><left>-11</left><top>-11</top><width>1062</width><height>607</height><texture border="22" colordiffuse="$VAR[C_ground]">sd/ring_card_fill.png</texture></control>
-				<control type="image"><left>-11</left><top>-11</top><width>1062</width><height>607</height><texture border="22" colordiffuse="$VAR[C_ink]">sd/ring_card.png</texture></control>
+				<control type="image"><left>-11</left><top>-11</top><width>1062</width><height>607</height><texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_1062x607_2x.png</texture></control>
+				<control type="image"><left>-11</left><top>-11</top><width>1062</width><height>607</height><texture colordiffuse="$VAR[C_ink]">sd/ring_card_1062x607_2x.png</texture></control>
 				<control type="group">
 					<left>0</left>
 					<top>0</top>
