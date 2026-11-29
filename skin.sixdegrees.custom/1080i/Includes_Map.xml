@@ -1915,10 +1915,12 @@
 	<expression name="Map_DetailsMatch">!String.IsEmpty(Window(Home).Property(sixdegrees.c.tmdb)) + String.IsEqual(Container(9001).ListItem.Property(sd.tmdb),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_TMDbMatch">false</expression>
 	<expression name="Map_Ready">$EXP[Map_DetailsMatch] | String.IsEmpty(Window(Home).Property(sixdegrees.c.tmdb))</expression>
-	<expression name="Map_LineOn_up">$EXP[Map_Ready] + Integer.IsGreater(Container(611).NumItems,0) + !Container(611).IsUpdating</expression>
-	<expression name="Map_LineOn_right">$EXP[Map_Ready] + Integer.IsGreater(Container(612).NumItems,0) + !Container(612).IsUpdating</expression>
-	<expression name="Map_LineOn_down">$EXP[Map_Ready] + Integer.IsGreater(Container(613).NumItems,0) + !Container(613).IsUpdating</expression>
-	<expression name="Map_LineOn_left">$EXP[Map_Ready] + Integer.IsGreater(Container(614).NumItems,0) + !Container(614).IsUpdating</expression>
+	<!-- custom: a line shows once its own films for this station have loaded (the helper sets sd.loaded.<line>);
+	     the list still holds the previous station's films for a moment after boarding -->
+	<expression name="Map_LineOn_up">$EXP[Map_Ready] + Integer.IsGreater(Container(611).NumItems,0) + !Container(611).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.up),Window(Home).Property(sixdegrees.c.tmdb))</expression>
+	<expression name="Map_LineOn_right">$EXP[Map_Ready] + Integer.IsGreater(Container(612).NumItems,0) + !Container(612).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.right),Window(Home).Property(sixdegrees.c.tmdb))</expression>
+	<expression name="Map_LineOn_down">$EXP[Map_Ready] + Integer.IsGreater(Container(613).NumItems,0) + !Container(613).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.down),Window(Home).Property(sixdegrees.c.tmdb))</expression>
+	<expression name="Map_LineOn_left">$EXP[Map_Ready] + Integer.IsGreater(Container(614).NumItems,0) + !Container(614).IsUpdating + String.IsEqual(Window(Home).Property(sd.loaded.left),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_NS_HasRating">[Control.HasFocus(701) + !String.IsEmpty(Container(611).ListItem.Rating)] | [Control.HasFocus(702) + !String.IsEmpty(Container(612).ListItem.Rating)] | [Control.HasFocus(703) + !String.IsEmpty(Container(613).ListItem.Rating)] | [Control.HasFocus(704) + !String.IsEmpty(Container(614).ListItem.Rating)] | [!Control.HasFocus(701) + !Control.HasFocus(702) + !Control.HasFocus(703) + !Control.HasFocus(704) + $EXP[Map_DetailsMatch] + !String.IsEmpty(Container(9001).ListItem.Rating)]</expression>
 	<expression name="Map_SF_up0">Control.HasFocus(701) + Container(611).Position(0)</expression>
 	<expression name="Map_SF_up1">Control.HasFocus(701) + Container(611).Position(1)</expression>

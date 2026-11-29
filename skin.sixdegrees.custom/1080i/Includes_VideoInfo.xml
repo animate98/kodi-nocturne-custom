@@ -177,10 +177,10 @@
 		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
 		<value>$INFO[ListItem.Art(tvshow.fanart)]</value>
 	</variable>
-	<expression name="St_Row_up">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9611).NumItems,0) + !Container(9611).IsUpdating + $EXP[St_Match]</expression>
-	<expression name="St_Row_right">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9612).NumItems,0) + !Container(9612).IsUpdating + $EXP[St_Match]</expression>
-	<expression name="St_Row_down">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9613).NumItems,0) + !Container(9613).IsUpdating + $EXP[St_Match]</expression>
-	<expression name="St_Row_left">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9614).NumItems,0) + !Container(9614).IsUpdating + $EXP[St_Match]</expression>
+	<expression name="St_Row_up">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9611).NumItems,0) + !Container(9611).IsUpdating + $EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stup),ListItem.UniqueID(tmdb))</expression>
+	<expression name="St_Row_right">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9612).NumItems,0) + !Container(9612).IsUpdating + $EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stright),ListItem.UniqueID(tmdb))</expression>
+	<expression name="St_Row_down">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9613).NumItems,0) + !Container(9613).IsUpdating + $EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stdown),ListItem.UniqueID(tmdb))</expression>
+	<expression name="St_Row_left">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9614).NumItems,0) + !Container(9614).IsUpdating + $EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stleft),ListItem.UniqueID(tmdb))</expression>
 	<include name="St_Data">
 		<control type="list" id="9601"><left>0</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Details]</content></control>
 		<control type="list" id="9611"><left>11</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_up]</content></control>
