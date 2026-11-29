@@ -116,7 +116,7 @@
 	<variable name="Home_PvDetails">
 		<value condition="!String.IsEmpty(Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Window(Home).Property(sd.loaded.home4),Window(Home).Property(sixdegrees.reload))">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;tag=pv</value>
 	</variable>
-	<expression name="Home_PvMatch">String.IsEqual(Container(9201).ListItem.Property(sd.tmdb),Window(Home).Property(sixdegrees.pv.tmdb))</expression>
+	<expression name="Home_PvMatch">!String.IsEmpty(Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9201).ListItem.Property(sd.tmdb),Window(Home).Property(sixdegrees.pv.tmdb))</expression>
 	<variable name="Home_PvUp">
 		<value condition="$EXP[Home_PvMatch] + String.IsEqual(Window(Home).Property(sixdegrees.pv.kind),tvshows)">$INFO[Container(9201).ListItem.Property(studio.0)]</value>
 		<value condition="$EXP[Home_PvMatch]">$INFO[Container(9201).ListItem.Property(director.0)]</value>

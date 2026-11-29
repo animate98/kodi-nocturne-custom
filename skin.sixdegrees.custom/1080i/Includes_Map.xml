@@ -1912,7 +1912,7 @@
 		<value condition="Control.HasFocus(704)">$INFO[Container(614).ListItem.Rating]</value>
 		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Rating]</value>
 	</variable>
-	<expression name="Map_DetailsMatch">String.IsEqual(Container(9001).ListItem.Property(sd.tmdb),Window(Home).Property(sixdegrees.c.tmdb))</expression>
+	<expression name="Map_DetailsMatch">!String.IsEmpty(Window(Home).Property(sixdegrees.c.tmdb)) + String.IsEqual(Container(9001).ListItem.Property(sd.tmdb),Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_TMDbMatch">false</expression>
 	<expression name="Map_Ready">$EXP[Map_DetailsMatch] | String.IsEmpty(Window(Home).Property(sixdegrees.c.tmdb))</expression>
 	<expression name="Map_LineOn_up">$EXP[Map_Ready] + Integer.IsGreater(Container(611).NumItems,0) + !Container(611).IsUpdating</expression>
