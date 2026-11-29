@@ -31,4 +31,5 @@
 	<include file="Includes_PovSources.xml"/>
 	<include file="Includes_Night.xml"/>
 	<include file="Includes_PovGrid.xml"/>
+	<include file="Includes_Route.xml"/>
 </includes>

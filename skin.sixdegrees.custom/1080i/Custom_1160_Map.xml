@@ -20,8 +20,7 @@
 		<include>Map_NextStop</include>
 		<include>Map_Hints</include>
 		<include>Map_Compass</include>
-		<include>SD_BrandAndClock</include>
-		<include>SD_RouteBar</include>
+		<include>Map_Route</include>
 		<include>Map_Buttons</include>
 		<include content="Lib_Panel">
 			<param name="is_video" value="false"/>
