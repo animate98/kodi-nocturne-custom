@@ -19,6 +19,6 @@ if [ -n "$PUB" ]; then
 fi
 rsync -a --delete "$TMP/$SKIN/" "root@$HOST:/storage/.kodi/addons/$SKIN/"
 rm -rf "$TMP"
-rsync -a "$SKIN/keymaps/" "root@$HOST:/storage/.kodi/userdata/keymaps/"
+[ -d "$SKIN/keymaps" ] && rsync -a "$SKIN/keymaps/" "root@$HOST:/storage/.kodi/userdata/keymaps/"
 ssh -o BatchMode=yes "root@$HOST" 'systemctl restart kodi'
 echo "Deployed $SKIN to $HOST and restarted Kodi."
