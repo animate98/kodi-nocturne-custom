@@ -10,6 +10,17 @@ Licensed under GPL-2.0-or-later, same as the original (see `skin.nocturne.custom
 exhibition / Continue watching / the rest of the room, the Films and Series words (POV menus) and Search all come
 from POV; Music is hidden. OK opens Kodi's info page, its Play runs POV, Back stops playback (same pieces as below).
 
+## Six Degrees Custom
+
+`skin.sixdegrees.custom/` is Six Degrees 0.9.22 by KarmaMole with POV in place of the Kodi library. The map's four
+lines come from TMDb through the grid helper (`plugin.video.ppgrid`, modes `sd_station` / `sd_line`): Up the
+director's films, Right the lead actor's, Left the second star's, Down the same year and genre - most popular
+first, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start together). Home's start
+line is Continue / Trending / Popular / Tonight's surprise; Index lists POV's film lists, each opening a 2 x 10
+grid; Search searches POV. The station page's Play runs POV and turns into the loading view, then POV's source
+picker in the skin's look (`tools/make_sd_sources.py`). Night mode: Skin settings, first row
+(`tools/night_colors.py skin.sixdegrees.custom`). Films only for now: Series and Music are hidden.
+
 ## Layout
 
 - `skin.nocturne.custom/` – the skin add-on itself (installed to `/storage/.kodi/addons/` on the box)

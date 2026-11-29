@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Night mode colour switch, written by tools/night_colors.py -->
+<includes>
+	<variable name="C_ground">
+		<value condition="Skin.HasSetting(sd.night)">n_ground</value>
+		<value>ground</value>
+	</variable>
+	<variable name="C_card">
+		<value condition="Skin.HasSetting(sd.night)">n_card</value>
+		<value>card</value>
+	</variable>
+	<variable name="C_wash">
+		<value condition="Skin.HasSetting(sd.night)">n_wash</value>
+		<value>wash</value>
+	</variable>
+	<variable name="C_wash_strong">
+		<value condition="Skin.HasSetting(sd.night)">n_wash_strong</value>
+		<value>wash_strong</value>
+	</variable>
+	<variable name="C_ink">
+		<value condition="Skin.HasSetting(sd.night)">n_ink</value>
+		<value>ink</value>
+	</variable>
+	<variable name="C_body">
+		<value condition="Skin.HasSetting(sd.night)">n_body</value>
+		<value>body</value>
+	</variable>
+	<variable name="C_ink2">
+		<value condition="Skin.HasSetting(sd.night)">n_ink2</value>
+		<value>ink2</value>
+	</variable>
+	<variable name="C_ink3">
+		<value condition="Skin.HasSetting(sd.night)">n_ink3</value>
+		<value>ink3</value>
+	</variable>
+	<variable name="C_on_ink">
+		<value condition="Skin.HasSetting(sd.night)">n_on_ink</value>
+		<value>on_ink</value>
+	</variable>
+	<variable name="C_hair">
+		<value condition="Skin.HasSetting(sd.night)">n_hair</value>
+		<value>hair</value>
+	</variable>
+	<variable name="C_hair_strong">
+		<value condition="Skin.HasSetting(sd.night)">n_hair_strong</value>
+		<value>hair_strong</value>
+	</variable>
+	<variable name="C_l_dir">
+		<value condition="Skin.HasSetting(sd.night)">n_l_dir</value>
+		<value>l_dir</value>
+	</variable>
+	<variable name="C_l_lead">
+		<value condition="Skin.HasSetting(sd.night)">n_l_lead</value>
+		<value>l_lead</value>
+	</variable>
+	<variable name="C_l_co">
+		<value condition="Skin.HasSetting(sd.night)">n_l_co</value>
+		<value>l_co</value>
+	</variable>
+	<variable name="C_l_yg">
+		<value condition="Skin.HasSetting(sd.night)">n_l_yg</value>
+		<value>l_yg</value>
+	</variable>
+	<variable name="C_l_route">
+		<value condition="Skin.HasSetting(sd.night)">n_l_route</value>
+		<value>l_route</value>
+	</variable>
+	<variable name="C_l_own">
+		<value condition="Skin.HasSetting(sd.night)">n_l_own</value>
+		<value>l_own</value>
+	</variable>
+	<variable name="C_veil">
+		<value condition="Skin.HasSetting(sd.night)">n_veil</value>
+		<value>veil</value>
+	</variable>
+	<variable name="C_video_dim">
+		<value condition="Skin.HasSetting(sd.night)">n_video_dim</value>
+		<value>video_dim</value>
+	</variable>
+	<variable name="C_track_on_art">
+		<value condition="Skin.HasSetting(sd.night)">n_track_on_art</value>
+		<value>track_on_art</value>
+	</variable>
+	<variable name="C_shadow">
+		<value condition="Skin.HasSetting(sd.night)">n_shadow</value>
+		<value>shadow</value>
+	</variable>
+</includes>
