@@ -12,7 +12,7 @@
 <window type="window" id="1150">
 	<defaultcontrol always="true">9099</defaultcontrol>
 	<onunload>ClearProperty(SixDegrees.Search.Encoded,home)</onunload>
-	<backgroundcolor>ground</backgroundcolor>
+	<backgroundcolor>$VAR[C_ground]</backgroundcolor>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<!-- Opens the keyboard on arrival: the window starts focused on this invisible button, whose

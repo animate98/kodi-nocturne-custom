@@ -10,7 +10,7 @@
 -->
 <window>
 	<defaultcontrol always="true">9900</defaultcontrol>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<include>PP_PlayerPaperOnload</include>
 	<include>Anim_WindowOpenClose</include>
 	<controls>

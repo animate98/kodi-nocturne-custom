@@ -13,7 +13,7 @@
 	<onload>SetProperty(passepartout.monthyear,$INFO[System.Date(MMMM YYYY)],home)</onload>
 	<onload condition="!Skin.HasSetting(HideMenu.Movies)">SetFocus(9001)</onload>
 	<menucontrol>9000</menucontrol>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<onload condition="String.IsEqual(Window(Home).Property(passepartout.section),series) + !Skin.HasSetting(HideMenu.TVShows)">SetFocus(9002)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(passepartout.section),music) + !true">SetFocus(9003)</onload>
 	<!-- 0.9.14: the remembered section (or Films, the default) is hidden in Skin settings (HideMenu.*): focus the first

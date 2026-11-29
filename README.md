@@ -23,7 +23,10 @@ series map (Up: the creator). Index lists POV's film lists, each opening a 2 x 1
 station page's Play runs POV and turns into the loading view, then POV's source picker in the skin's look
 (`tools/make_sd_sources.py`); on a series it opens the seasons. Night mode: Skin settings, first row
 (`tools/night_colors.py skin.sixdegrees.custom`). Music is hidden. Shapes are drawn for the 4K GUI by
-`tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy).
+`tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy). The OSD's Player stats page
+(`tools/make_sd_stats.py`) shows live numbers that `scripts/stats.py` reads from the box while it is open: the
+decoder's bitrate over the last minute, frames and drops, the HDMI output and what the TV supports, Wi-Fi and the
+system.
 
 ## Layout
 

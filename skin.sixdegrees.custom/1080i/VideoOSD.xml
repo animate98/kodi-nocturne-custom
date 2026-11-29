@@ -36,7 +36,7 @@
 	<texture border="4,0,4,0" colordiffuse="$VAR[C_l_route]">sd/line_h8.png</texture>
 </control>
 <control type="progress"><left>108</left><top>852</top><width>1704</width><height>8</height><texturebg border="4,0,4,0" colordiffuse="clear">sd/line_h8.png</texturebg><midtexture border="4,0,4,0" colordiffuse="$VAR[C_ink]">sd/line_h8.png</midtexture><info>Player.SeekBar</info></control>
-<control type="ranges"><left>112</left><top>845</top><width>1696</width><height>22</height><texturebg colordiffuse="clear">common/white.png</texturebg><lefttexture /><midtexture /><righttexture>sd/osd_stop.png</righttexture><info>Player.Chapters</info><visible>$EXP[OSD_HasChapters]</visible></control>
+<control type="ranges"><left>112</left><top>845</top><width>1696</width><height>22</height><texturebg colordiffuse="clear">sd/clear22.png</texturebg><lefttexture /><midtexture /><righttexture>sd/osd_stop.png</righttexture><info>Player.Chapters</info><visible>$EXP[OSD_HasChapters]</visible></control>
 <control type="image">
 	<left>97</left><top>841</top><width>30</width><height>30</height>
 	<texture colordiffuse="$VAR[C_card]">sd/disc_24.png</texture>
@@ -249,7 +249,7 @@
 </control></control>
 </control>
 <control type="grouplist">
-<left>94</left><top>927</top><width>1732</width><height>82</height>
+<left>94</left><top>927</top><width>1746</width><height>82</height>
 <orientation>horizontal</orientation><align>right</align><itemgap>5</itemgap><usecontrolcoords>true</usecontrolcoords>
 <control type="group"><left>9</left><top>9</top><width>300</width><height>64</height><visible>Player.HasVideo</visible><control type="button" id="70046"><left>0</left><top>0</top><width>300</width><height>64</height><label></label><texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus><texturenofocus border="32" colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3.png</texturenofocus><onclick>ActivateWindow(osdsubtitlesettings)</onclick><onleft>70044</onleft><onright>70049</onright><onup>87</onup><ondown>noop</ondown></control><control type="grouplist"><left>26</left><top>0</top><width>248</width><height>64</height><orientation>horizontal</orientation><itemgap>10</itemgap><usecontrolcoords>true</usecontrolcoords><control type="label"><width>auto</width><height>64</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31127]</label><visible>!Control.HasFocus(70046)</visible></control><control type="label"><width>auto</width><height>64</height><font>caps_20</font><textcolor>$VAR[C_on_ink]</textcolor><label>$LOCALIZE[31127]</label><visible>Control.HasFocus(70046)</visible></control><control type="label"><width max="240">auto</width><height>64</height><font>semi_22</font><label>$VAR[OSD_SubtitleValue]</label><visible>!Control.HasFocus(70046)</visible></control><control type="label"><width max="240">auto</width><height>64</height><font>semi_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>$VAR[OSD_SubtitleValue]</label><visible>Control.HasFocus(70046)</visible></control></control><control type="image">
 	<left>-9</left><top>-9</top><width>318</width><height>82</height>
@@ -276,6 +276,7 @@
 	<texture border="41" colordiffuse="$VAR[C_ink]">sd/pill_82_ring.png</texture>
 	<visible>Control.HasFocus(70051)</visible>
 </control></control>
+<control type="image"><description>room for the last focus ring</description><width>9</width><height>82</height><texture /></control>
 </control>
 </control>
 		</control>

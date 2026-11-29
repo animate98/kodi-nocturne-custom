@@ -11,7 +11,7 @@
 	<defaultcontrol always="true">50</defaultcontrol>
 	<menucontrol>9000</menucontrol>
 	<onload condition="Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating">SetFocus(9000)</onload>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<views>504,50,505,508</views>
 	<include>PP_PaperInit</include>
 	<onload>SetProperty(TMDbHelper.Colors.SourceImage,Art(thumb)|Art(album.thumb)|Art(fanart),home)</onload>

@@ -18,7 +18,7 @@
 	<menucontrol>9000</menucontrol>
 	<!-- an empty folder has nothing focusable in the view: put focus on the header tabs -->
 	<onload condition="Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating">SetFocus(9000)</onload>
-	<backgroundcolor>ground</backgroundcolor>
+	<backgroundcolor>$VAR[C_ground]</backgroundcolor>
 	<views>50,504,505,507</views>
 	<include>Music_BlurSourceOnload</include>
 	<include>Anim_WindowOpenClose</include>

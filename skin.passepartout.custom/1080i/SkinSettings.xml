@@ -4,7 +4,7 @@
 	(rows 9101-9107 per category). Settings: docs/skin.passepartout/SETTINGS.md -->
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>PP_Background</include>

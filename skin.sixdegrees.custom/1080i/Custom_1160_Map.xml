@@ -6,7 +6,7 @@
 -->
 <window type="window" id="1160">
 	<defaultcontrol always="true">700</defaultcontrol>
-	<backgroundcolor>ground</backgroundcolor>
+	<backgroundcolor>$VAR[C_ground]</backgroundcolor>
 	<onload condition="String.IsEmpty(Window(Home).Property(sixdegrees.flip))">SetProperty(sixdegrees.flip,a,home)</onload>
 	<onload>ClearProperty(sd.grow.right,home)</onload>
 	<onload>ClearProperty(sd.grow.left,home)</onload>

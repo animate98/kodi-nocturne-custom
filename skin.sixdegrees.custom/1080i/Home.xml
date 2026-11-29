@@ -10,7 +10,7 @@
 <window>
 	<defaultcontrol always="true">9109</defaultcontrol>
 	<menucontrol>9001</menucontrol>
-	<backgroundcolor>ground</backgroundcolor>
+	<backgroundcolor>$VAR[C_ground]</backgroundcolor>
 	<onload condition="$EXP[Home_Is_tvshows]">SetFocus(9120)</onload>
 	<onload condition="$EXP[Home_Is_music]">SetFocus(9130)</onload>
 	<!-- 0.9.12: every section hidden in Skin settings (HideMenu.*): no start line, so Search or the gear -->

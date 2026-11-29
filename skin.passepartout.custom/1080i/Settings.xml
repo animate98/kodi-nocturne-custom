@@ -6,7 +6,7 @@
 -->
 <window>
 	<defaultcontrol>9000</defaultcontrol>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>PP_Background</include>

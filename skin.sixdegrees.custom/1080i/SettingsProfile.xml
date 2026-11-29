@@ -8,7 +8,7 @@
 -->
 <window>
 	<defaultcontrol always="true">2</defaultcontrol>
-	<backgroundcolor>ground</backgroundcolor>
+	<backgroundcolor>$VAR[C_ground]</backgroundcolor>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>SD_Background</include>

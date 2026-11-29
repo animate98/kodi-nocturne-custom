@@ -188,6 +188,8 @@ def main():
             continue
         im = original(rel)
         W, H = im.size
+        if im.getextrema()[3][1] == 0:
+            continue   # fully transparent: only its size matters (a slider bar sets the nib's scale) - keep it
         need = max(max(w / W, h / H) for w, h in sizes)        # skin units per texture pixel, at most
         k = max(2, min(4, math.ceil(2 * need - 1e-6)))           # 2 screen pixels per skin unit
         out = redraw(rel, im, k) or upscale(im, k, soft=any(x in rel for x in SOFT))

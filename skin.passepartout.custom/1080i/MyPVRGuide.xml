@@ -12,7 +12,7 @@
 <window>
 	<defaultcontrol always="true">9100</defaultcontrol>
 	<menucontrol>9000</menucontrol>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<views>50</views>
 	<include>Anim_WindowOpenClose</include>
 	<controls>

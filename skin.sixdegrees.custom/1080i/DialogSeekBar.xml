@@ -45,7 +45,7 @@
 	<texture border="4,0,4,0" colordiffuse="$VAR[C_l_route]">sd/line_h8.png</texture>
 </control>
 <control type="progress"><left>108</left><top>944</top><width>1704</width><height>8</height><texturebg border="4,0,4,0" colordiffuse="clear">sd/line_h8.png</texturebg><midtexture border="4,0,4,0" colordiffuse="$VAR[C_ink]">sd/line_h8.png</midtexture><info>Player.SeekBar</info></control>
-<control type="ranges"><left>112</left><top>937</top><width>1696</width><height>22</height><texturebg colordiffuse="clear">common/white.png</texturebg><lefttexture /><midtexture /><righttexture>sd/osd_stop.png</righttexture><info>Player.Chapters</info><visible>$EXP[OSD_HasChapters]</visible></control>
+<control type="ranges"><left>112</left><top>937</top><width>1696</width><height>22</height><texturebg colordiffuse="clear">sd/clear22.png</texturebg><lefttexture /><midtexture /><righttexture>sd/osd_stop.png</righttexture><info>Player.Chapters</info><visible>$EXP[OSD_HasChapters]</visible></control>
 <control type="image">
 	<left>97</left><top>933</top><width>30</width><height>30</height>
 	<texture colordiffuse="$VAR[C_card]">sd/disc_24.png</texture>

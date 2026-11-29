@@ -9,7 +9,7 @@
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<menucontrol>9000</menucontrol>
-	<backgroundcolor>paper</backgroundcolor>
+	<backgroundcolor>$VAR[PaperColor]</backgroundcolor>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>PP_Background</include>
