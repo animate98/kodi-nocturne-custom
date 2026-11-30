@@ -189,18 +189,30 @@ def item(c, f):
 # tp<n> (catalog path) and tx<n> ("1": only from Xperience), and open_folder() hands them to the grid
 TABS_MAX = 12
 
+# Continue Watching's pill widths (keep in step with plugin.video.ppgrid/hub.py: PILL_*)
+PILL_MIN, PILL_MAX, PILL_STEP, PILL_H = 96, 240, 4, 32
 CONTINUE = {"title": "Continue Watching", "colour": "l_dir", "continue": True}
 CW_EMPTY = "Integer.IsEqual(Container(9940).NumItems,0)"
 
 
 def continue_tile(on):
-    """Continue Watching: the backdrop, how much is left, the episode, and a bar for how far in"""
+    """Continue Watching: the backdrop (an episode's still), how much is left or "Next Up", the episode, and a bar for
+    how far in (none on a Next Up: it starts from the beginning)"""
     m = "sd/tile_fill_352x198_2x.png"
     frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>16</top><width>{TILE_W + 16}</width><height>{TILE_H + 16}</height>'
              f'<texture colordiffuse="$VAR[C_ink]">sd/tile_o4_368x214_2x.png</texture><visible>$EXP[Hub_InList]</visible></control>') if on else ""
     zoom = (f'\n\t\t\t\t\t<animation type="Focus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="108" center="{PAD + TILE_W // 2},{24 + TILE_H // 2}" time="240" tween="sine" easing="inout"/></animation>'
             f'\n\t\t\t\t\t<animation type="Unfocus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="108" end="100" center="{PAD + TILE_W // 2},{24 + TILE_H // 2}" time="240" tween="sine" easing="inout"/></animation>') if on else ""
     bar_x, bar_y, bar_w = PAD + 16, 24 + TILE_H - 14, TILE_W - 32
+    # the pill: as wide as its text plus padding (the grid helper measures it: pillw), 32 high, 14 in from the corner;
+    # one exact, sharp texture per width (tools/make_sd_4k.py draws sd/cwpill_<w>x32_2x.png)
+    pills = []
+    for w in range(PILL_MIN, PILL_MAX + 1, PILL_STEP):
+        x = PAD + TILE_W - 14 - w
+        pills.append(f'\t\t\t\t\t\t<control type="group"><visible>String.IsEqual(ListItem.Property(pillw),{w})</visible>'
+                     f'<control type="image"><left>{x}</left><top>{24 + 14}</top><width>{w}</width><height>{PILL_H}</height><texture colordiffuse="CC0E0F12">sd/cwpill_{w}x{PILL_H}_2x.png</texture></control>'
+                     f'<control type="label"><left>{x}</left><top>{24 + 14}</top><width>{w}</width><height>{PILL_H}</height><align>center</align><aligny>center</aligny><font>semi_18</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(left)]</label></control></control>')
+    pills = "\n".join(pills)
     steps = "".join(f'<animation type="Conditional" condition="String.IsEqual(ListItem.Property(p20),{k})" reversible="false"><effect type="zoom" start="{k * 5},100" end="{k * 5},100" center="{bar_x},{bar_y}" time="0"/></animation>' for k in range(1, 20))
     return f'''\t\t\t\t<control type="group">{zoom}
 \t\t\t\t\t<control type="image"><left>{PAD - 12}</left><top>16</top><width>{TILE_W + 24}</width><height>{TILE_H + 40}</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -208,14 +220,13 @@ def continue_tile(on):
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="{m}">$INFO[ListItem.Art(thumb)]</texture></control>
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>{24 + TILE_H - 120}</top><width>{TILE_W}</width><height>120</height><texture colordiffuse="DD000000">common/gradient_bottom.png</texture></control>
 \t\t\t\t\t<control type="group"><visible>!String.IsEmpty(ListItem.Property(left))</visible>
-\t\t\t\t\t\t<control type="image"><left>{PAD + TILE_W - 150}</left><top>34</top><width>140</width><height>34</height><texture colordiffuse="CC0E0F12">sd/box_46x34_fill.png</texture></control>
-\t\t\t\t\t\t<control type="label"><left>{PAD + TILE_W - 150}</left><top>34</top><width>140</width><height>34</height><align>center</align><aligny>center</aligny><font>semi_18</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(left)]</label></control>
+{pills}
 \t\t\t\t\t</control>
 \t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 92}</top><width>{TILE_W - 32}</width><height>24</height><font>caps_18</font><textcolor>DDFFFFFF</textcolor><label>$INFO[ListItem.Property(sxe)]</label></control>
 \t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 70}</top><width>{TILE_W - 32}</width><height>34</height><font>xb_24</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
 \t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 40}</top><width>{TILE_W - 32}</width><height>22</height><font>semi_16</font><textcolor>BBFFFFFF</textcolor><label>$INFO[ListItem.Property(eptitle)]</label></control>
-\t\t\t\t\t<control type="image"><left>{bar_x}</left><top>{bar_y}</top><width>{bar_w}</width><height>4</height><texture colordiffuse="55FFFFFF">common/white.png</texture></control>
-\t\t\t\t\t<control type="image"><left>{bar_x}</left><top>{bar_y}</top><width>{bar_w}</width><height>4</height><texture colordiffuse="FFFFFFFF">common/white.png</texture>{steps}</control>
+\t\t\t\t\t<control type="image"><left>{bar_x}</left><top>{bar_y}</top><width>{bar_w}</width><height>4</height><texture colordiffuse="55FFFFFF">common/white.png</texture><visible>!String.IsEmpty(ListItem.Property(p20))</visible></control>
+\t\t\t\t\t<control type="image"><left>{bar_x}</left><top>{bar_y}</top><width>{bar_w}</width><height>4</height><texture colordiffuse="FFFFFFFF">common/white.png</texture><visible>!String.IsEmpty(ListItem.Property(p20))</visible>{steps}</control>
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><texture colordiffuse="$VAR[C_ground]">sd/tile_caps_{TILE_W}x{TILE_H}_2x.png</texture></control>{frame}
 \t\t\t\t</control>'''
 
@@ -318,11 +329,15 @@ def home_page(cols):
          f'\t\t\t<onfocus condition="{is_line(0)} + !{CW_EMPTY}">SetFocus({LIST0})</onfocus>']
         + [f'\t\t\t<onfocus condition="{is_line(n)}">SetFocus({LIST0 + n})</onfocus>' for n in range(1, len(cols))])
     hx, hy, hw, hh = HERO
-    movies_loaded = ("String.IsEqual(Window(Home).Property(sd.loaded.hline),Window(Home).Property(sd.hline)) + "
-                     "!Container(9110).IsUpdating")
+    # (Home's lines are their own lists now, each loaded once - tools/make_sd_home.py - so Continue Watching no longer
+    # waits on a Movies line: Kodi runs a few list loads at a time anyway)
+    movies_loaded = "true"
     return f'''\t<expression name="Hub_InList">{in_list}</expression>
 \t<!-- the personal folders' names / art (helper: sd_hub), once a session, after Movies' line has loaded -->
-\t<variable name="Hub_ContinuePath"><value condition="String.IsEqual({SECTION},home) + {movies_loaded}">plugin://plugin.video.ppgrid/?mode=sd_continue&amp;s=$INFO[Window(Home).Property(sd.cw.stamp)]</value></variable>
+\t<!-- Continue Watching: reloads (sd.cw.stamp, Timers.xml) once POV is done - not while its play flow is still running
+\t     (sd.pov.busy, plugin.video.ppgrid/sd_pov_hooks.py: Kodi 22 RC loses a load started alongside it); until then the
+\t     path stays the one already loaded (sd.loaded.continue), so the line keeps its tiles -->
+\t<variable name="Hub_ContinuePath"><value condition="String.IsEqual({SECTION},home) + {movies_loaded} + String.IsEmpty(Window(Home).Property(sd.pov.busy))">plugin://plugin.video.ppgrid/?mode=sd_continue&amp;s=$INFO[Window(Home).Property(sd.cw.stamp)]</value><value condition="!String.IsEmpty(Window(Home).Property(sd.loaded.continue))">plugin://plugin.video.ppgrid/?mode=sd_continue&amp;s=$INFO[Window(Home).Property(sd.loaded.continue)]</value></variable>
 \t<variable name="Hub_DataPath"><value condition="String.IsEmpty(Window(Home).Property(sd.hub.loaded)) + String.IsEqual({SECTION},home) + {movies_loaded} + String.IsEqual(Window(Home).Property(sd.loaded.continue),Window(Home).Property(sd.cw.stamp)) + !Container(9940).IsUpdating">plugin://plugin.video.ppgrid/?mode=sd_hub&amp;s=$INFO[Window(Home).Property(sd.hub.stamp)]</value></variable>
 \t<include name="Home_HomePage">
 \t\t<control type="list" id="9938"><left>-20</left><top>-20</top><width>2</width><height>2</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content>$VAR[Hub_DataPath]</content></control>
@@ -339,7 +354,8 @@ def home_page(cols):
 \t\t\t<control type="label"><left>122</left><top>{LIST_TOP + TILE_H + 76}</top><width>950</width><height>64</height><aligny>center</aligny><font>disp_52</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Hub_SelLabel]</label></control>
 \t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 146}</top><width>940</width><height>100</height><font>semi_22</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$VAR[Hub_SelTabs]</label></control>
 \t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  open  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList] + !{is_line(0)}</visible></control>
-\t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  play from where you stopped  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList] + {is_line(0)}</visible></control>
+\t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  play from where you stopped  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList] + {is_line(0)} + String.IsEmpty(Container(9940).ListItem.Property(nextup))</visible></control>
+\t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  play the next episode  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList] + {is_line(0)} + !String.IsEmpty(Container(9940).ListItem.Property(nextup))</visible></control>
 \t\t\t<control type="group"><visible>$EXP[Hub_HasHero]</visible>
 \t\t\t\t<control type="image"><left>{hx}</left><top>{hy}</top><width>{hw}</width><height>{hh}</height><texture diffuse="sd/tile_fill_{hw}x{hh}_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 \t\t\t\t<control type="image"><left>{hx}</left><top>{hy}</top><width>{hw}</width><height>{hh}</height><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture background="true" diffuse="sd/tile_fill_{hw}x{hh}_2x.png">$VAR[Hub_SelHero]</texture></control>

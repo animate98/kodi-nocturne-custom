@@ -12,11 +12,15 @@
     ┃
 
 Every POV list is a line, threaded on one vertical spine (the spine stops at the first and the last station).
-Up / Down move between lines: sd.hline (Movies, 0...) and sd.hline.tv (Series, 100...), so each tab keeps its
-place. The active line's films come from the grid helper (home=1: the properties Home's preview and boarding read;
-seeall=1: a "See all" station at the end, which opens that list a page at a time). Only the active line loads (one
-plugin call at a time: Kodi 22 RC). A line with nothing on it says so; button 9108 holds the focus there, so Up /
-Down still work. List 9110 keeps its id: the preview timer and the boarding (OK) work as before.
+Each line is its own list (Movies 9500 + n, Series 9540 + n), shown while it is the active line: sd.hline (Movies,
+0...) and sd.hline.tv (Series, 100...), so each tab keeps its place. Up / Down only move the focus to the next line's
+list - nothing reloads, and each line keeps its own place (a new one starts on its first poster). A line loads the
+first time it is the active one (the grid helper: home=1, the properties Home's preview and boarding read; seeall=1,
+a "See all" station at the end) and then stays loaded (sd.loaded.hl<line>); one load at a time, as only the active
+line may start one. Button 9108 is the way in: the tabs, Back and Home's other parts focus it, and it hands the
+focus to the active line's list once that has titles (onfocus, or Timers.xml sd_hline_enter while it loads); a line
+with nothing on it says so, and 9108 keeps Up / Down working there. What reads "the line's title" (the preview, the
+mini map, the timers) reads the focused list: Container.ListItem, with $EXP[Home_InLine].
 
 Also here: Home_Tabs (the Home / Movies / Series words) and the timers (Timers.xml, between the BEGIN / END marks).
 Home's own page, the user's collections, is tools/make_sd_hub.py's.
@@ -28,9 +32,9 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i/Includes_HomeLines.xml"
 HELPER = "plugin://plugin.video.ppgrid/?home=1&amp;"
 SECTION = "Window(Home).Property(sixdegrees.section)"
+# Continue Watching lives on Home's Home tab only (tools/make_sd_hub.py: Trakt's paused films / episodes, Next Up)
 MOVIE_LINES = [  # (name, helper query, colour, See all)
     ("Tonight's surprise", "mode=sd_surprise&amp;count=14", "l_route", False),
-    ("Continue watching", "mode=build_movie_list&amp;action=in_progress_movies", "l_dir", True),
     ("Trending this week", "mode=build_movie_list&amp;action=tmdb_movies_trending", "l_lead", True),
     ("Popular", "mode=build_movie_list&amp;action=tmdb_movies_popular", "l_co", True),
     ("Trending on Trakt", "mode=build_movie_list&amp;action=trakt_movies_trending", "l_yg", True),
@@ -44,7 +48,6 @@ MOVIE_LINES = [  # (name, helper query, colour, See all)
 ]
 TV_LINES = [
     ("Tonight's surprise", "mode=sd_surprise&amp;media=tvshows&amp;count=14", "l_route", False),
-    ("Continue watching", "mode=build_tvshow_list&amp;action=in_progress_tvshows", "l_dir", True),
     ("Trending this week", "mode=build_tvshow_list&amp;action=tmdb_tv_trending", "l_lead", True),
     ("Popular", "mode=build_tvshow_list&amp;action=tmdb_tv_popular", "l_co", True),
     ("Trending on Trakt", "mode=build_tvshow_list&amp;action=trakt_tv_trending", "l_yg", True),
@@ -79,11 +82,19 @@ def any_line(pick):
     return " | ".join(is_line(k, pick(len(k[1]))) for k in KINDS if 0 <= pick(len(k[1])) < len(k[1]))
 
 
-LOADED = " | ".join(f"[{k[4]} + String.IsEqual(Window(Home).Property(sd.loaded.hline),{prop(k)})]" for k in KINDS)
+def lid(k, n):
+    """line n's list"""
+    return (9500 if k[0] == "movies" else 9540) + n
 
 
-def board():
-    """OK on a film / series: board the map there"""
+ALL_LINES = [(k, n) for k in KINDS for n in range(len(k[1]))]
+LOADED = " | ".join(f"[{is_line(k, n)} + !String.IsEmpty(Window(Home).Property(sd.loaded.hl{k[3] + n}))]" for k, n in ALL_LINES)
+HAS_ITEMS = " | ".join(f"[{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)]" for k, n in ALL_LINES)
+IN_LINE = "[Integer.IsGreater(System.CurrentControlID,9499) + Integer.IsLess(System.CurrentControlID,9580)]"
+
+
+def board(only=None):
+    """OK on a film / series: board the map there; on See all, that line's grid (only: this line's, for its own list)"""
     t = "String.IsEmpty(ListItem.Property(terminus))"
     acts = [f"ClearProperty(sixdegrees.r{r}.{f},home)" for r in range(1, 9)
             for f in ("dbid", "title", "year", "poster", "dir", "genre", "tmdb", "file", "col")]
@@ -106,9 +117,9 @@ def board():
     # See all: the line's list a page at a time (the Index's grid)
     for k in KINDS:
         for n, (name, q, col, seeall) in enumerate(k[1]):
-            if not seeall:
+            if not seeall or (only and only != (k[0], n)):
                 continue
-            c = f"!{t} + {is_line(k, n)}"
+            c = f"!{t}" if only else f"!{t} + {is_line(k, n)}"
             out += [f'<onclick condition="{c}">SetProperty(pp.grid.base,plugin://plugin.video.ppgrid/?{q},home)</onclick>',
                     f'<onclick condition="{c}">SetProperty(pp.grid.title,{name},home)</onclick>',
                     f'<onclick condition="{c}">SetProperty(sd.grid.colour,$VAR[C_{col}],home)</onclick>',
@@ -118,6 +129,7 @@ def board():
 
 
 def updown():
+    """9108's Up / Down: the line changes; sd_hline_enter (Timers.xml) moves in once it has titles"""
     out = []
     for k in KINDS:
         last = len(k[1]) - 1
@@ -131,10 +143,18 @@ def updown():
     return "\n\t\t\t\t".join(out)
 
 
-def item(on):
+def line_updown(k, n):
+    """a line's list: Up / Down set the line and go in by 9108 (straight on to that line's list when it has titles)"""
+    last, v = len(k[1]) - 1, k[3] + n
+    out = [f"<onup>{k[5]}</onup>"] if n == 0 else [f"<onup>SetProperty({k[2]},{v - 1},home)</onup>", "<onup>SetFocus(9108)</onup>"]
+    out += [f"<ondown>SetProperty({k[2]},{v + 1},home)</ondown>", "<ondown>SetFocus(9108)</ondown>"] if n < last else ["<ondown>noop</ondown>"]
+    return "\n\t\t\t\t".join(out)
+
+
+def item(on, me=9110):
     zoom = (f'\n\t\t\t\t\t<animation type="Focus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="112" center="{PAD + POSTER_W // 2},{24 + POSTER_H // 2}" time="240" tween="sine" easing="inout"/></animation>'
             f'\n\t\t\t\t\t<animation type="Unfocus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="112" end="100" center="{PAD + POSTER_W // 2},{24 + POSTER_H // 2}" time="240" tween="sine" easing="inout"/></animation>') if on else ""
-    frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>16</top><width>{POSTER_W + 16}</width><height>{POSTER_H + 16}</height><texture colordiffuse="$VAR[C_ink]">sd/frame_{POSTER_W + 16}x{POSTER_H + 16}_2x.png</texture><visible>Control.HasFocus(9110)</visible></control>') if on else ""
+    frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>16</top><width>{POSTER_W + 16}</width><height>{POSTER_H + 16}</height><texture colordiffuse="$VAR[C_ink]">sd/frame_{POSTER_W + 16}x{POSTER_H + 16}_2x.png</texture><visible>Control.HasFocus({me})</visible></control>') if on else ""
     return f'''\t\t\t\t<control type="group">{zoom}
 \t\t\t\t\t<control type="image"><left>{PAD - 12}</left><top>16</top><width>{POSTER_W + 24}</width><height>{POSTER_H + 40}</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture><visible>String.IsEmpty(ListItem.Property(terminus))</visible></control>
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{POSTER_W}</width><height>{POSTER_H}</height><texture diffuse="sd/mask_{POSTER_W}x{POSTER_H}_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
@@ -151,16 +171,22 @@ def variables():
     out = ['\t<expression name="Home_Is_home">String.IsEqual(' + SECTION + ',home)</expression>',
            '\t<expression name="Home_Is_series">String.IsEqual(' + SECTION + ',tvshows)</expression>',
            '\t<expression name="Home_Is_films">!String.IsEqual(' + SECTION + ',home) + !String.IsEqual(' + SECTION + ',tvshows)</expression>',
-           f'\t<expression name="Home_LineLoaded">[{LOADED}] + !Container(9110).IsUpdating</expression>',
+           f'\t<expression name="Home_LineLoaded">{LOADED}</expression>',
+           f'\t<expression name="Home_LineHasItems">{HAS_ITEMS}</expression>',
+           f'\t<expression name="Home_InLine">{IN_LINE}</expression>',
            f'\t<expression name="Home_LineFirst">{any_line(lambda L: 0)}</expression>',
            f'\t<expression name="Home_LineLast">{any_line(lambda L: L - 1)}</expression>',
            f'\t<expression name="Home_Next1Last">{any_line(lambda L: L - 2)}</expression>',
            f'\t<expression name="Home_Next2Last">{any_line(lambda L: L - 3)}</expression>',
-           '\t<variable name="Home_LinePath">']
+           ]
+    # each line's source: while it is the active line, and for good once loaded (the helper stamps sd.loaded.hl<line>)
     for k in KINDS:
         for n, (name, q, col, seeall) in enumerate(k[1]):
-            out.append(f'\t\t<value condition="{is_line(k, n)}">{HELPER}{q}{"&amp;seeall=1" if seeall else ""}&amp;tag=hline&amp;stamp={k[3] + n}</value>')
-    out.append('\t</variable>')
+            v = k[3] + n
+            out += [f'\t<variable name="Home_LinePath_{v}">',
+                    f'\t\t<value condition="{is_line(k, n)} | !String.IsEmpty(Window(Home).Property(sd.loaded.hl{v}))">'
+                    f'{HELPER}{q}{"&amp;seeall=1" if seeall else ""}&amp;tag=hl{v}&amp;stamp=1</value>',
+                    '\t</variable>']
 
     def var(name, pick):
         out.append(f'\t<variable name="{name}">')
@@ -203,8 +229,32 @@ def next_line(j):
 \t\t\t</control>'''
 
 
+def line_list(k, n):
+    me, v = lid(k, n), k[3] + n
+    return f'''\t\t\t<control type="list" id="{me}">
+\t\t\t\t<left>{SPINE_X + 20}</left><top>{LIST_TOP}</top><width>{1920 - SPINE_X - 20}</width><height>{POSTER_H + 60}</height>
+\t\t\t\t<orientation>horizontal</orientation><scrolltime tween="sine" easing="inout">300</scrolltime>
+\t\t\t\t<visible allowhiddenfocus="true">!String.IsEqual({SECTION},home) + {k[4]} + {is_line(k, n)}</visible>
+\t\t\t\t<onback>{k[5]}</onback>
+\t\t\t\t{line_updown(k, n)}
+\t\t\t\t<onfocus>SetProperty(sixdegrees.homefocus,9108,home)</onfocus>
+\t\t\t\t<oninfo condition="String.IsEmpty(ListItem.Property(terminus))">Action(Info)</oninfo>
+\t\t\t\t{board((k[0], n))}
+\t\t\t\t<itemlayout width="{ITEM_W}" height="{POSTER_H + 60}">
+{item(False, me)}
+\t\t\t\t</itemlayout>
+\t\t\t\t<focusedlayout width="{ITEM_W}" height="{POSTER_H + 60}">
+{item(True, me)}
+\t\t\t\t</focusedlayout>
+\t\t\t\t<content target="videos">$VAR[Home_LinePath_{v}]</content>
+\t\t\t</control>'''
+
+
 def lines_include():
-    empty = "$EXP[Home_LineLoaded] + Integer.IsEqual(Container(9110).NumItems,0)"
+    empty = "$EXP[Home_LineLoaded] + !$EXP[Home_LineHasItems]"
+    enter = "\n\t\t\t\t".join(f'<onfocus condition="{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)">SetFocus({lid(k, n)})</onfocus>'
+                                for k, n in ALL_LINES)
+    lists = "\n".join(line_list(k, n) for k, n in ALL_LINES)
     return f'''\t<include name="Home_Lines">
 \t\t<control type="group">
 \t\t\t<visible>!$EXP[Home_Is_home]</visible>
@@ -225,32 +275,17 @@ def lines_include():
 \t\t\t</control>
 \t\t</control>
 \t\t<control type="group" id="9109">
+\t\t\t<!-- the way in: hands the focus to the active line's list (once it has titles) -->
 \t\t\t<control type="button" id="9108">
 \t\t\t\t<left>{SPINE_X + 20}</left><top>{LIST_TOP}</top><width>10</width><height>10</height>
 \t\t\t\t<texturefocus /><texturenofocus />
-\t\t\t\t<visible>!$EXP[Home_Is_home] + Integer.IsEqual(Container(9110).NumItems,0)</visible>
+\t\t\t\t<visible>!$EXP[Home_Is_home]</visible>
 \t\t\t\t<onback>{KINDS[0][5]}</onback>
 \t\t\t\t<onleft>noop</onleft><onright>noop</onright>
+\t\t\t\t{enter}
 \t\t\t\t{updown()}
 \t\t\t</control>
-\t\t\t<control type="list" id="9110">
-\t\t\t\t<left>{SPINE_X + 20}</left><top>{LIST_TOP}</top><width>{1920 - SPINE_X - 20}</width><height>{POSTER_H + 60}</height>
-\t\t\t\t<orientation>horizontal</orientation><scrolltime tween="sine" easing="inout">300</scrolltime>
-\t\t\t\t<visible>!$EXP[Home_Is_home]</visible>
-\t\t\t\t<onback condition="$EXP[Home_Is_series]">{KINDS[1][5]}</onback>
-\t\t\t\t<onback condition="!$EXP[Home_Is_series]">{KINDS[0][5]}</onback>
-\t\t\t\t{updown()}
-\t\t\t\t<onfocus>SetProperty(sixdegrees.homefocus,9110,home)</onfocus>
-\t\t\t\t<oninfo condition="String.IsEmpty(Container(9110).ListItem.Property(terminus))">Action(Info)</oninfo>
-\t\t\t\t{board()}
-\t\t\t\t<itemlayout width="{ITEM_W}" height="{POSTER_H + 60}">
-{item(False)}
-\t\t\t\t</itemlayout>
-\t\t\t\t<focusedlayout width="{ITEM_W}" height="{POSTER_H + 60}">
-{item(True)}
-\t\t\t\t</focusedlayout>
-\t\t\t\t<content target="videos">$VAR[Home_LinePath]</content>
-\t\t\t</control>
+{lists}
 \t\t</control>
 \t</include>'''
 
@@ -264,8 +299,7 @@ TAB_GAP, TAB_Y = 12, 62
 def tabs_include():
     total = sum(w + 32 for *_r, w in TABS) + TAB_GAP * (len(TABS) - 1)
     x = 960 - total // 2
-    down = ("<ondown condition=\"Integer.IsGreater(Container(9110).NumItems,0)\">9110</ondown>"
-            "<ondown condition=\"!Integer.IsGreater(Container(9110).NumItems,0)\">9108</ondown>")
+    down = "<ondown>9108</ondown>"
     out = ['\t<include name="Home_Tabs">']
     for i, (cid, word, sec, w) in enumerate(TABS):
         left = TABS[i - 1][0] if i else 9007
@@ -351,20 +385,21 @@ BEGIN, END = "\t<!-- BEGIN make_sd_home.py -->\n", "\t<!-- END make_sd_home.py -
 
 
 def timers():
-    """a loaded line holds the focus: its films (9110), or button 9108 when it has none ($EXP doesn't work here)"""
-    loaded = f"[{LOADED}] + !Container(9110).IsUpdating"
-    lines = f"!String.IsEqual({SECTION},home)"
-    free = "[String.IsEmpty(System.CurrentControlID) | Control.HasFocus(9108) | Control.HasFocus(9110)]"
-    return (BEGIN + f"""\t<!-- Six Degrees Home lines (tools/make_sd_home.py): the loaded line keeps the focus -->
+    """the way in waits on a loading line: once it has titles, the focus goes in ($EXP doesn't work in timers)"""
+    enter = "\n".join(f'\t\t<onstart condition="{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)">SetFocus({lid(k, n)})</onstart>'
+                      for k, n in ALL_LINES)
+    on_active = " | ".join(f"[{is_line(k, n)} + Control.HasFocus({lid(k, n)})]" for k, n in ALL_LINES)
+    return (BEGIN + f"""\t<!-- Six Degrees Home lines (tools/make_sd_home.py): from the way in (9108) to the active line, once it has titles -->
 \t<timer>
-\t\t<name>sd_hline_focus</name>
-\t\t<start reset="true">Window.IsActive(home) + {lines} + {loaded} + Integer.IsGreater(Container(9110).NumItems,0) + {free} + !Control.HasFocus(9110)</start>
-\t\t<onstart>SetFocus(9110)</onstart>
+\t\t<name>sd_hline_enter</name>
+\t\t<start reset="true">Window.IsActive(home) + !String.IsEqual({SECTION},home) + Control.HasFocus(9108) + [{HAS_ITEMS}]</start>
+{enter}
 \t\t<stop>true</stop>
 \t</timer>
+\t<!-- quick presses can leave the focus on a list that is no longer the active line: back in by the way in -->
 \t<timer>
-\t\t<name>sd_hline_empty</name>
-\t\t<start reset="true">Window.IsActive(home) + {lines} + {loaded} + Integer.IsEqual(Container(9110).NumItems,0) + {free} + !Control.HasFocus(9108)</start>
+\t\t<name>sd_hline_sync</name>
+\t\t<start reset="true">Window.IsActive(home) + !String.IsEqual({SECTION},home) + {IN_LINE} + ![{on_active}]</start>
 \t\t<onstart>SetFocus(9108)</onstart>
 \t\t<stop>true</stop>
 \t</timer>

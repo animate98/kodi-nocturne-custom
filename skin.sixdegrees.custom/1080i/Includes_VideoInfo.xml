@@ -4,6 +4,7 @@
 	<variable name="St_Details">
 		<!-- custom (POV): this film from TMDb through the grid helper; its lines load one at a time -->
 		<value condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=st</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<!-- custom (POV): series or film for the grid helper; TMDb numbers the two separately -->
 	<variable name="St_Media">
@@ -95,24 +96,28 @@
 	<variable name="St_Path_p3_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[St_Cast3Q]%5D%7D$VAR[St_Excl]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
 	<variable name="St_Path_up">
 		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.st),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=dir&amp;id=$INFO[Container(9601).ListItem.Property(director.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stup</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Path_right">
 		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stup),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9601).ListItem.Property(cast.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stright</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Path_left">
 		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stdown),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9601).ListItem.Property(cast.1.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stleft</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Path_p1">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Path_p2">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Path_p3">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Path_down">
 		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stright),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=yg&amp;year=$INFO[Container(9601).ListItem.Property(year)]&amp;genre=$INFO[Container(9601).ListItem.Property(genre.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stdown</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="St_Name_up"><value>$VAR[St_Up]</value></variable>
 	<variable name="St_Name_right"><value>$VAR[St_Cast0]</value></variable>
@@ -187,14 +192,14 @@
 	<expression name="St_Row_down">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9613).NumItems,0) + !Container(9613).IsUpdating + $EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stdown),ListItem.UniqueID(tmdb))</expression>
 	<expression name="St_Row_left">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(Container(9614).NumItems,0) + !Container(9614).IsUpdating + $EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stleft),ListItem.UniqueID(tmdb))</expression>
 	<include name="St_Data">
-		<control type="list" id="9601"><left>0</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Details]</content></control>
-		<control type="list" id="9611"><left>11</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_up]</content></control>
-		<control type="list" id="9612"><left>12</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_right]</content></control>
-		<control type="list" id="9613"><left>13</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_down]</content></control>
-		<control type="list" id="9614"><left>14</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_left]</content></control>
-		<control type="list" id="9621"><left>21</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_p1]</content></control>
-		<control type="list" id="9622"><left>22</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_p2]</content></control>
-		<control type="list" id="9623"><left>23</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[St_Path_p3]</content></control>
+		<control type="list" id="9601"><left>0</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Details]</content></control>
+		<control type="list" id="9611"><left>11</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_up]</content></control>
+		<control type="list" id="9612"><left>12</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_right]</content></control>
+		<control type="list" id="9613"><left>13</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_down]</content></control>
+		<control type="list" id="9614"><left>14</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_left]</content></control>
+		<control type="list" id="9621"><left>21</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_p1]</content></control>
+		<control type="list" id="9622"><left>22</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_p2]</content></control>
+		<control type="list" id="9623"><left>23</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[St_Path_p3]</content></control>
 		<control type="button" id="8"><left>-3000</left><top>-3000</top><width>10</width><height>10</height><texturefocus /><texturenofocus /><label></label></control>
 		<control type="button" id="9"><left>-3000</left><top>-3000</top><width>10</width><height>10</height><texturefocus /><texturenofocus /><label></label></control>
 		<control type="button" id="11"><left>-3000</left><top>-3000</top><width>10</width><height>10</height><texturefocus /><texturenofocus /><label></label></control>
@@ -251,7 +256,7 @@
 			<label>$INFO[ListItem.Title]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_330x495.png">$VAR[St_Poster]</texture></control>
+		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_330x495.png">$VAR[St_Poster]</texture></control>
 	</include>
 	<include name="St_Text">
 		<control type="label">
@@ -352,7 +357,7 @@
 			<left>1296</left><top>420</top><width>560</width><height>315</height>
 			<texture diffuse="sd/mask_560x315.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
 		</control>
-		<control type="image"><left>1296</left><top>420</top><width>560</width><height>315</height><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture background="true" diffuse="sd/mask_560x315.png">$VAR[St_Wide]</texture></control>
+		<control type="image"><left>1296</left><top>420</top><width>560</width><height>315</height><aspectratio>stretch</aspectratio><fadetime>200</fadetime><texture background="true" diffuse="sd/mask_560x315.png">$VAR[St_Wide]</texture></control>
 		</control>
 		</control>
 	</include>
@@ -3066,13 +3071,13 @@
 		<control type="list" id="50"><left>460</left><top>760</top><width>1400</width><height>240</height><orientation>horizontal</orientation><preloaditems>1</preloaditems><scrolltime tween="cubic" easing="out">200</scrolltime><onup>9000</onup><visible>String.IsEqual(ListItem.DBType,set)</visible><itemlayout width="150" height="230"><control type="image">
 			<left>20</left><top>30</top><width>110</width><height>165</height>
 			<texture diffuse="sd/mask_110x165.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
-		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
+		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
 			<left>16</left><top>26</top><width>118</width><height>173</height>
 			<texture colordiffuse="$VAR[C_ink]">sd/frame_o4_118x173_2x.png</texture>
 		</control></itemlayout><focusedlayout width="150" height="230"><control type="image">
 			<left>20</left><top>30</top><width>110</width><height>165</height>
 			<texture diffuse="sd/mask_110x165.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
-		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>scale</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
+		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
 			<left>7</left><top>17</top><width>136</width><height>191</height>
 			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_136x191_2x.png</texture>
 			<visible>Control.HasFocus(50)</visible>
@@ -3129,14 +3134,14 @@
 		<value>b</value>
 	</variable>
 	<variable name="St_Encoder_Path">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<include name="St_Encoder">
 		<control type="list" id="9096">
 			<description>runs the URL encoder (Encoder in _src/make_map.py); its items are not read</description>
 			<left>0</left><top>0</top><width>1</width><height>1</height>
 			<itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/>
-			<content>$VAR[St_Encoder_Path]</content>
+			<content sortby="playlist">$VAR[St_Encoder_Path]</content>
 		</control>
 	</include>
 </includes>

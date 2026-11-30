@@ -67,7 +67,7 @@ def patch_tv():
 def add_items(handle, item_list):
     home = PARAMS.get("home") == "1"
     kind = "tvshows" if is_tv() else "movies"
-    for url, listitem, _folder in item_list:
+    for pos, (url, listitem, _folder) in enumerate(item_list):
         poster = listitem.getArt("poster")
         if poster and "image.tmdb.org/t/p/" in poster:
             listitem.setArt({"gridposter": SMALL.sub(r"\1w342/", poster)})
@@ -85,6 +85,7 @@ def add_items(handle, item_list):
                 "file": url,
                 "kind": kind,
                 "why": f"★ {rating:.1f}" if rating else "",
+                "pos": str(pos),   # its place in the line (Home keeps each line's place: sd.hpos.<line>)
             })
             listitem.setArt({"icon": listitem.getArt("gridposter") or poster})
     xbmcplugin.addDirectoryItems(handle, item_list)
@@ -200,7 +201,10 @@ def sd_line(handle, params):
 
 
 def sd_surprise(handle, params):
-    import random
+    import datetime
+    import random as _random
+    # the same picks all day (a fresh set each day; Home loads a line once a session)
+    random = _random.Random(f"{datetime.date.today()}|{params.get('media', 'movies')}")
     from indexers import tmdb_api
     if is_tv():
         fn = random.choice([tmdb_api.tmdb_tv_trending, tmdb_api.tmdb_tv_popular])
@@ -268,6 +272,25 @@ def sd_cat(handle, params):
     end(handle)
 
 
+def sd_search(handle, params):
+    """Search (Custom_1150_Search.xml): TMDb's matches for the query, films or series (media=tvshows), best match
+    first (TMDb's order), up to 2 pages; titles without a poster left out. The skin sorts them (Newest ...)."""
+    from urllib.parse import quote
+    from indexers import tmdb_api
+    q = (params.get("query") or "").strip().strip('"').strip()
+    ids = []
+    if q:
+        fn = tmdb_api.tmdb_tv_search if is_tv() else tmdb_api.tmdb_movies_search
+        for page in (1, 2):
+            data = fn(quote(q), page) or {}
+            ids += [r["id"] for r in data.get("results", []) if r.get("poster_path") and r["id"] not in ids]
+            if page >= (data.get("total_pages") or 1):
+                break
+    if ids:
+        build_ids(handle, ids[:40])
+    end(handle)
+
+
 def sd_hub(handle, params):
     import hub
     hub.sd_hub()
@@ -275,7 +298,7 @@ def sd_hub(handle, params):
 
 
 def sd_continue(handle, params):
-    """Home's Continue Watching line: Trakt's paused playback (hub.continue_items); marks sd.loaded.continue"""
+    """Home's Continue Watching line: Trakt's paused playback and Next Up (hub.continue_items); marks sd.loaded.continue"""
     import hub
     import xbmcgui
     try:
@@ -298,7 +321,7 @@ def sd_xp_check(handle, params):
 
 SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
              "sd_hub": sd_hub, "sd_xp_check": sd_xp_check,
-             "sd_continue": sd_continue}
+             "sd_continue": sd_continue, "sd_search": sd_search}
 
 ROUTES = {
     "build_movie_list": ("menus.movies", "Menu"),

@@ -58,7 +58,8 @@
 					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
 					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
 					<label>Stop</label>
-					<!-- POV's 12 only drops the next episode; Stop also ends this one -->
+					<!-- POV's 12 only drops the next episode; Stop also ends this one, then Home (Timers.xml: sd_go_home) -->
+					<onclick>SetProperty(sd.go.home,1,home)</onclick>
 					<onclick>PlayerControl(Stop)</onclick>
 				</control>
 				<control type="button" id="10">

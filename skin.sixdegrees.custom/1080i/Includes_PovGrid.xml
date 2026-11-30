@@ -66,6 +66,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),58) + Integer.IsGreater(Container(9781).NumItems,0) + [Integer.IsGreater(Container(9782).NumItems,0) | !Integer.IsGreater(Container(9781).NumItems,14)]">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=57</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),59) + Integer.IsGreater(Container(9782).NumItems,14)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=60</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),60)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=60</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="PovGrid_Path1">
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),1)">$INFO[Window(Home).Property(pp.grid.base)]</value>
@@ -128,6 +129,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),58)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=58</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),59) + Integer.IsGreater(Container(9782).NumItems,0) + [Integer.IsGreater(Container(9780).NumItems,0) | !Integer.IsGreater(Container(9782).NumItems,14)]">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=58</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),60) + Integer.IsGreater(Container(9780).NumItems,14)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=61</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="PovGrid_Path2">
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),1) + Integer.IsGreater(Container(9781).NumItems,14)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=2</value>
@@ -190,6 +192,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),58) + Integer.IsGreater(Container(9781).NumItems,14)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=59</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),59)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=59</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),60) + Integer.IsGreater(Container(9780).NumItems,0) + [Integer.IsGreater(Container(9781).NumItems,0) | !Integer.IsGreater(Container(9780).NumItems,14)]">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=59</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<!-- a Home folder's header logo: logos/<service>_night.png / _day.png on the box (hub.service_logo) -->
 	<variable name="Grid_Logo">

@@ -357,7 +357,7 @@
 					<left>15</left><top>20</top><width>148</width><height>222</height>
 					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>10</left><top>10</top><width>128</width><height>202</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
 				</control>
 			</itemlayout>
 			<focusedlayout width="179" height="262">
@@ -368,11 +368,11 @@
 					</animation>
 					<control type="image"><left>-22</left><top>-16</top><width>192</width><height>266</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture><visible>Control.HasFocus(9780)</visible></control>
 					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
-					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
 					<control type="image"><left>-8</left><top>-8</top><width>164</width><height>238</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_164x238_2x.png</texture><visible>Control.HasFocus(9780)</visible></control>
 				</control>
 			</focusedlayout>
-			<content target="videos">$VAR[PovGrid_Path0]</content>
+			<content target="videos" sortby="playlist">$VAR[PovGrid_Path0]</content>
 		</control>
 		<!-- panel 1: pages n with n % 3 == 1 -->
 		<control type="panel" id="9781">
@@ -455,7 +455,7 @@
 					<left>15</left><top>20</top><width>148</width><height>222</height>
 					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>10</left><top>10</top><width>128</width><height>202</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
 				</control>
 			</itemlayout>
 			<focusedlayout width="179" height="262">
@@ -466,11 +466,11 @@
 					</animation>
 					<control type="image"><left>-22</left><top>-16</top><width>192</width><height>266</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture><visible>Control.HasFocus(9781)</visible></control>
 					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
-					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
 					<control type="image"><left>-8</left><top>-8</top><width>164</width><height>238</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_164x238_2x.png</texture><visible>Control.HasFocus(9781)</visible></control>
 				</control>
 			</focusedlayout>
-			<content target="videos">$VAR[PovGrid_Path1]</content>
+			<content target="videos" sortby="playlist">$VAR[PovGrid_Path1]</content>
 		</control>
 		<!-- panel 2: pages n with n % 3 == 2 -->
 		<control type="panel" id="9782">
@@ -554,7 +554,7 @@
 					<left>15</left><top>20</top><width>148</width><height>222</height>
 					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>10</left><top>10</top><width>128</width><height>202</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
 				</control>
 			</itemlayout>
 			<focusedlayout width="179" height="262">
@@ -565,11 +565,11 @@
 					</animation>
 					<control type="image"><left>-22</left><top>-16</top><width>192</width><height>266</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture><visible>Control.HasFocus(9782)</visible></control>
 					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
-					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>148</width><height>222</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[PovGrid_Art]</texture></control>
 					<control type="image"><left>-8</left><top>-8</top><width>164</width><height>238</height><texture colordiffuse="$VAR[C_ink]">sd/frame_o4_164x238_2x.png</texture><visible>Control.HasFocus(9782)</visible></control>
 				</control>
 			</focusedlayout>
-			<content target="videos">$VAR[PovGrid_Path2]</content>
+			<content target="videos" sortby="playlist">$VAR[PovGrid_Path2]</content>
 		</control>
 		</control>
 		<control type="label">

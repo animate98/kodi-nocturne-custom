@@ -164,7 +164,7 @@
 	<!-- <content> of row n (put inside the row's list) -->
 	<include name="CustomRow_Content">
 		<definition>
-			<content target="$VAR[CustomRow_Target$PARAM[row]]" limit="40" browse="never">$VAR[CustomRow_Path$PARAM[row]]</content>
+			<content target="$VAR[CustomRow_Target$PARAM[row]]" limit="40" browse="never" sortby="playlist">$VAR[CustomRow_Path$PARAM[row]]</content>
 		</definition>
 	</include>
 
@@ -177,7 +177,7 @@
 			<height>1</height>
 			<itemlayout width="1" height="1"/>
 			<focusedlayout width="1" height="1"/>
-			<content>$VAR[CustomRow_Probe1]</content>
+			<content sortby="playlist">$VAR[CustomRow_Probe1]</content>
 		</control>
 		<control type="list" id="9885">
 			<left>0</left>
@@ -186,7 +186,7 @@
 			<height>1</height>
 			<itemlayout width="1" height="1"/>
 			<focusedlayout width="1" height="1"/>
-			<content>$VAR[CustomRow_Probe2]</content>
+			<content sortby="playlist">$VAR[CustomRow_Probe2]</content>
 		</control>
 		<control type="list" id="9886">
 			<left>0</left>
@@ -195,7 +195,7 @@
 			<height>1</height>
 			<itemlayout width="1" height="1"/>
 			<focusedlayout width="1" height="1"/>
-			<content>$VAR[CustomRow_Probe3]</content>
+			<content sortby="playlist">$VAR[CustomRow_Probe3]</content>
 		</control>
 	</include>
 

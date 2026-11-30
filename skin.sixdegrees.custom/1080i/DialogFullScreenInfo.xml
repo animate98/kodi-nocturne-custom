@@ -192,7 +192,7 @@
 	<left>1449</left><top>129</top><width>322</width><height>472</height>
 	<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
 </control>
-<control type="image"><left>1460</left><top>140</top><width>300</width><height>450</height><aspectratio>scale</aspectratio><texture background="true" diffuse="sd/mask_300x450.png">$VAR[OSDInfo_Poster]</texture></control>
+<control type="image"><left>1460</left><top>140</top><width>300</width><height>450</height><aspectratio>stretch</aspectratio><texture background="true" diffuse="sd/mask_300x450.png">$VAR[OSDInfo_Poster]</texture></control>
 </control>
 		</control>
 	</controls>

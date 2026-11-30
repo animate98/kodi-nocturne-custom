@@ -10,7 +10,7 @@
 	<expression name="Home_IsCustom">$EXP[Home_Is_custom1] | $EXP[Home_Is_custom2] | $EXP[Home_Is_custom3]</expression>
 	<variable name="Home_RowId">
 		<value condition="$EXP[Home_Is_home]">noop</value>
-		<value condition="$EXP[Home_Is_movies] + Integer.IsGreater(Container(9110).NumItems,0)">SetFocus(9110)</value>
+		<value condition="$EXP[Home_Is_movies] + $EXP[Home_LineHasItems]">SetFocus(9108)</value>
 		<value condition="$EXP[Home_Is_movies]">SetFocus(9108)</value>
 		<value condition="$EXP[Home_Is_tvshows]">SetFocus(9120)</value>
 		<value condition="$EXP[Home_Is_music]">SetFocus(9130)</value>
@@ -22,19 +22,19 @@
 		<value condition="Skin.HasSetting(HideMenu.Movies) + true + true + $EXP[CustomRow3On]">SetFocus(9883)</value>
 	</variable>
 	<variable name="Home_SelTitle">
-		<value condition="$EXP[Home_Is_movies]">$INFO[Container(9110).ListItem.Label]</value>
+		<value condition="$EXP[Home_Is_movies]">$INFO[Container.ListItem.Label]</value>
 		<value condition="$EXP[Home_Is_tvshows]">$INFO[Container(9120).ListItem.Label]</value>
 		<value condition="$EXP[Home_Is_music]">$INFO[Container(9130).ListItem.Label]</value>
 	</variable>
-	<expression name="Home_SelIsTerminus">[$EXP[Home_Is_movies] + !String.IsEmpty(Container(9110).ListItem.Property(terminus))] | [$EXP[Home_Is_tvshows] + !String.IsEmpty(Container(9120).ListItem.Property(terminus))] | [$EXP[Home_Is_music] + !String.IsEmpty(Container(9130).ListItem.Property(terminus))]</expression>
-	<expression name="Home_PvIsSelected">[$EXP[Home_Is_movies] + String.IsEqual(Container(9110).ListItem.Property(tmdb),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9110).ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))] | [$EXP[Home_Is_tvshows] + String.IsEqual(Container(9120).ListItem.Property(dbid),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9120).ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))] | [$EXP[Home_Is_music] + String.IsEqual(Container(9130).ListItem.Property(dbid),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9130).ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))]</expression>
-	<variable name="Home_SelSeasons"><value condition="Integer.IsEqual(Container(9110).ListItem.Property(totalseasons),1)">  ·  1 season</value><value>$INFO[Container(9110).ListItem.Property(totalseasons),  ·  , seasons]</value></variable>
+	<expression name="Home_SelIsTerminus">[$EXP[Home_Is_movies] + !String.IsEmpty(Container.ListItem.Property(terminus))] | [$EXP[Home_Is_tvshows] + !String.IsEmpty(Container(9120).ListItem.Property(terminus))] | [$EXP[Home_Is_music] + !String.IsEmpty(Container(9130).ListItem.Property(terminus))]</expression>
+	<expression name="Home_PvIsSelected">[$EXP[Home_Is_movies] + String.IsEqual(Container.ListItem.Property(tmdb),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container.ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))] | [$EXP[Home_Is_tvshows] + String.IsEqual(Container(9120).ListItem.Property(dbid),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9120).ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))] | [$EXP[Home_Is_music] + String.IsEqual(Container(9130).ListItem.Property(dbid),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9130).ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))]</expression>
+	<variable name="Home_SelSeasons"><value condition="Integer.IsEqual(Container.ListItem.Property(totalseasons),1)">  ·  1 season</value><value>$INFO[Container.ListItem.Property(totalseasons),  ·  , seasons]</value></variable>
 	<variable name="Home_SelMeta">
-		<value condition="$EXP[Home_Is_movies] + !String.IsEmpty(Container(9110).ListItem.Property(star))">$INFO[Container(9110).ListItem.Property(dir)]$INFO[Container(9110).ListItem.Property(year),  ·  ,]  ·  never watched  ·  1 of $INFO[Container(9105).NumItems] unwatched 7.5+</value>
-		<value condition="$EXP[Home_Is_series] + !String.IsEmpty(Container(9110).ListItem.Property(dir))">$INFO[Container(9110).ListItem.Property(dir)]$INFO[Container(9110).ListItem.Property(year),  ·  ,]$VAR[Home_SelSeasons]$INFO[Container(9110).ListItem.Property(why),  ·  ,]</value>
-		<value condition="$EXP[Home_Is_series]">$INFO[Container(9110).ListItem.Property(year)]$VAR[Home_SelSeasons]$INFO[Container(9110).ListItem.Property(why),  ·  ,]</value>
-		<value condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(dir))">$INFO[Container(9110).ListItem.Property(year)]$INFO[Container(9110).ListItem.Property(why),  ·  ,]</value>
-		<value condition="$EXP[Home_Is_movies]">$INFO[Container(9110).ListItem.Property(dir)]$INFO[Container(9110).ListItem.Property(year),  ·  ,]$INFO[Container(9110).ListItem.Property(why),  ·  ,]</value>
+		<value condition="$EXP[Home_Is_movies] + !String.IsEmpty(Container.ListItem.Property(star))">$INFO[Container.ListItem.Property(dir)]$INFO[Container.ListItem.Property(year),  ·  ,]  ·  never watched  ·  1 of $INFO[Container(9105).NumItems] unwatched 7.5+</value>
+		<value condition="$EXP[Home_Is_series] + !String.IsEmpty(Container.ListItem.Property(dir))">$INFO[Container.ListItem.Property(dir)]$INFO[Container.ListItem.Property(year),  ·  ,]$VAR[Home_SelSeasons]$INFO[Container.ListItem.Property(why),  ·  ,]</value>
+		<value condition="$EXP[Home_Is_series]">$INFO[Container.ListItem.Property(year)]$VAR[Home_SelSeasons]$INFO[Container.ListItem.Property(why),  ·  ,]</value>
+		<value condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(dir))">$INFO[Container.ListItem.Property(year)]$INFO[Container.ListItem.Property(why),  ·  ,]</value>
+		<value condition="$EXP[Home_Is_movies]">$INFO[Container.ListItem.Property(dir)]$INFO[Container.ListItem.Property(year),  ·  ,]$INFO[Container.ListItem.Property(why),  ·  ,]</value>
 		<value condition="$EXP[Home_Is_tvshows]">$INFO[Container(9120).ListItem.Property(dir)]$INFO[Container(9120).ListItem.Property(year),  ·  ,]$INFO[Container(9120).ListItem.Property(why),  ·  ,]</value>
 		<value condition="$EXP[Home_Is_music]">$INFO[Container(9130).ListItem.Property(dir)]$INFO[Container(9130).ListItem.Property(year),  ·  ,]$INFO[Container(9130).ListItem.Property(genre),  ·  ,]</value>
 	</variable>
@@ -52,7 +52,7 @@
 	<variable name="Home_PlayClick">
 		<value condition="$EXP[Home_Is_music]">PlayMedia(musicdb://albums/$INFO[Container(9130).ListItem.Property(dbid)]/,isdir)</value>
 		<value condition="$EXP[Home_Is_tvshows]">ActivateWindow(Videos,videodb://tvshows/titles/$INFO[Container(9120).ListItem.Property(dbid)]/,return)</value>
-		<value>PlayMedia($ESCINFO[Container(9110).ListItem.Property(file)],resume)</value>
+		<value>PlayMedia($ESCINFO[Container.ListItem.Property(file)],resume)</value>
 	</variable>
 	<variable name="Home_AddedDay">
 		<value condition="String.StartsWith(Container(9102).ListItemAbsolute(0).DateAdded,01/)">[UPPERCASE]1[/UPPERCASE]</value>
@@ -116,12 +116,13 @@
 		<value>Pick the first station. Explore from there.</value>
 	</variable>
 	<!-- custom (POV): Home's start lists, in order (Kodi 22 RC: one Python call at a time) -->
-	<variable name="Home_Src9101"><value></value></variable>
-	<variable name="Home_Src9102"><value></value></variable>
-	<variable name="Home_Src9103"><value></value></variable>
-	<variable name="Home_Src9104"><value></value></variable>
+	<variable name="Home_Src9101"><value>special://skin/extras/empty/</value></variable>
+	<variable name="Home_Src9102"><value>special://skin/extras/empty/</value></variable>
+	<variable name="Home_Src9103"><value>special://skin/extras/empty/</value></variable>
+	<variable name="Home_Src9104"><value>special://skin/extras/empty/</value></variable>
 	<variable name="Home_PvDetails">
-		<value condition="!String.IsEmpty(Window(Home).Property(sixdegrees.pv.tmdb)) + !Container(9110).IsUpdating + Integer.IsGreater(Container(9110).NumItems,0)">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;media=$INFO[Window(Home).Property(sixdegrees.pv.kind)]&amp;tag=pv</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(sixdegrees.pv.tmdb)) + $EXP[Home_LineLoaded] + $EXP[Home_LineHasItems]">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;media=$INFO[Window(Home).Property(sixdegrees.pv.kind)]&amp;tag=pv</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<expression name="Home_PvMatch">!String.IsEmpty(Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container(9201).ListItem.Property(sd.tmdb),Window(Home).Property(sixdegrees.pv.tmdb))</expression>
 	<variable name="Home_PvUp">
@@ -219,24 +220,28 @@
 	<variable name="Home_PvPathLeft_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Home_PvUpQ]%5D%7D%2C%7B%22field%22%3A%22albumartist%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$VAR[Home_PvUpQ]%5D%7D$VAR[Home_PvExcl]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
 	<variable name="Home_PvPathUp">
 		<value condition="$EXP[Home_PvMatch] + String.IsEqual(Window(Home).Property(sd.loaded.pv),Window(Home).Property(sixdegrees.pv.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.pv.kind)]&amp;kind=dir&amp;id=$INFO[Container(9201).ListItem.Property(director.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;tag=pvup</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvPathRight">
 		<value condition="$EXP[Home_PvMatch] + String.IsEqual(Window(Home).Property(sd.loaded.pvup),Window(Home).Property(sixdegrees.pv.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.pv.kind)]&amp;kind=cast&amp;id=$INFO[Container(9201).ListItem.Property(cast.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;tag=pvright</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvPathLeft">
 		<value condition="$EXP[Home_PvMatch] + String.IsEqual(Window(Home).Property(sd.loaded.pvdown),Window(Home).Property(sixdegrees.pv.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.pv.kind)]&amp;kind=cast&amp;id=$INFO[Container(9201).ListItem.Property(cast.1.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;tag=pvleft</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvPathP1">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvPathP2">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvPathP3">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvPathDown">
 		<value condition="$EXP[Home_PvMatch] + String.IsEqual(Window(Home).Property(sd.loaded.pvright),Window(Home).Property(sixdegrees.pv.tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.pv.kind)]&amp;kind=yg&amp;year=$INFO[Container(9201).ListItem.Property(year)]&amp;genre=$INFO[Container(9201).ListItem.Property(genre.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.pv.tmdb)]&amp;tag=pvdown</value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Home_PvName_up"><value>$VAR[Home_PvUp]</value></variable>
 	<variable name="Home_PvName_right">
@@ -258,10 +263,10 @@
 	<variable name="Home_CustomSelMeta"><value condition="Control.HasFocus(9881) + String.IsEqual(Container(9881).ListItem.DBType,episode)">$INFO[Container(9881).ListItem.Season,Season ,]$INFO[Container(9881).ListItem.Episode,  ·  Episode ,]$INFO[Container(9881).ListItem.Title,  ·  ,]</value><value condition="Control.HasFocus(9881) + !String.IsEmpty(Container(9881).ListItem.Year)">$INFO[Container(9881).ListItem.Director,,  ·  ]$INFO[Container(9881).ListItem.Year]$INFO[Container(9881).ListItem.Genre,  ·  ,]</value><value condition="Control.HasFocus(9881)">$INFO[Container(9881).ListItem.Label2]</value><value condition="Control.HasFocus(9882) + String.IsEqual(Container(9882).ListItem.DBType,episode)">$INFO[Container(9882).ListItem.Season,Season ,]$INFO[Container(9882).ListItem.Episode,  ·  Episode ,]$INFO[Container(9882).ListItem.Title,  ·  ,]</value><value condition="Control.HasFocus(9882) + !String.IsEmpty(Container(9882).ListItem.Year)">$INFO[Container(9882).ListItem.Director,,  ·  ]$INFO[Container(9882).ListItem.Year]$INFO[Container(9882).ListItem.Genre,  ·  ,]</value><value condition="Control.HasFocus(9882)">$INFO[Container(9882).ListItem.Label2]</value><value condition="Control.HasFocus(9883) + String.IsEqual(Container(9883).ListItem.DBType,episode)">$INFO[Container(9883).ListItem.Season,Season ,]$INFO[Container(9883).ListItem.Episode,  ·  Episode ,]$INFO[Container(9883).ListItem.Title,  ·  ,]</value><value condition="Control.HasFocus(9883) + !String.IsEmpty(Container(9883).ListItem.Year)">$INFO[Container(9883).ListItem.Director,,  ·  ]$INFO[Container(9883).ListItem.Year]$INFO[Container(9883).ListItem.Genre,  ·  ,]</value><value condition="Control.HasFocus(9883)">$INFO[Container(9883).ListItem.Label2]</value></variable>
 	<variable name="Home_DownToCustom"><value condition="$EXP[CustomRow1On]">SetFocus(9881)</value><value condition="$EXP[CustomRow2On]">SetFocus(9882)</value><value condition="$EXP[CustomRow3On]">SetFocus(9883)</value><value>noop</value></variable>
 	<include name="Home_DataLists">
-		<control type="list" id="9101"><left>4</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos">$VAR[Home_Src9101]</content></control>
-		<control type="list" id="9102"><left>8</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos">$VAR[Home_Src9102]</content></control>
-		<control type="list" id="9103"><left>12</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos">$VAR[Home_Src9103]</content></control>
-		<control type="list" id="9104"><left>16</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos">$VAR[Home_Src9104]</content></control>
+		<control type="list" id="9101"><left>4</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos" sortby="playlist">$VAR[Home_Src9101]</content></control>
+		<control type="list" id="9102"><left>8</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos" sortby="playlist">$VAR[Home_Src9102]</content></control>
+		<control type="list" id="9103"><left>12</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos" sortby="playlist">$VAR[Home_Src9103]</content></control>
+		<control type="list" id="9104"><left>16</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos" sortby="playlist">$VAR[Home_Src9104]</content></control>
 		<control type="list" id="9105"><left>20</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><onfocus>noop</onfocus><content target="videos"></content></control>
 		<control type="list" id="9106"><left>24</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><onfocus>noop</onfocus><content target="videos"></content></control>
 		<control type="list" id="9121"><left>84</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="videos" sortby="lastplayed" sortorder="descending" limit="2" browse="never">special://skin/playlists/sd_inprogress_tvshows.xsp</content></control>
@@ -276,14 +281,14 @@
 		<control type="list" id="9134"><left>136</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></itemlayout><focusedlayout width="1" height="1"><control type="image"><width>1</width><height>1</height><texture colordiffuse="00ffffff">$INFO[ListItem.Icon]</texture></control></focusedlayout><onfocus>noop</onfocus><content target="music" sortby="random" sortorder="ascending" limit="1" browse="never">special://skin/playlists/sd_surprise_albums.xsp</content></control>
 		<control type="list" id="9135"><left>140</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><onfocus>noop</onfocus><content target="music">special://skin/playlists/sd_random_albums.xsp</content></control>
 		<control type="list" id="9136"><left>144</left><top>1078</top><width>3</width><height>2</height><orientation>vertical</orientation><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><onfocus>noop</onfocus><content target="music">musicdb://albums/</content></control>
-		<control type="list" id="9201"><left>0</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvDetails]</content></control>
-		<control type="list" id="9211"><left>44</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathUp]</content></control>
-		<control type="list" id="9212"><left>48</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathRight]</content></control>
-		<control type="list" id="9213"><left>52</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathDown]</content></control>
-		<control type="list" id="9214"><left>56</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathLeft]</content></control>
-		<control type="list" id="9221"><left>84</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathP1]</content></control>
-		<control type="list" id="9222"><left>88</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathP2]</content></control>
-		<control type="list" id="9223"><left>92</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos">$VAR[Home_PvPathP3]</content></control>
+		<control type="list" id="9201"><left>0</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvDetails]</content></control>
+		<control type="list" id="9211"><left>44</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathUp]</content></control>
+		<control type="list" id="9212"><left>48</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathRight]</content></control>
+		<control type="list" id="9213"><left>52</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathDown]</content></control>
+		<control type="list" id="9214"><left>56</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathLeft]</content></control>
+		<control type="list" id="9221"><left>84</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathP1]</content></control>
+		<control type="list" id="9222"><left>88</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathP2]</content></control>
+		<control type="list" id="9223"><left>92</left><top>1079</top><width>1</width><height>1</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content target="videos" sortby="playlist">$VAR[Home_PvPathP3]</content></control>
 	</include>
 	<include name="Home_TopBar">
 		<!-- custom: no Six Degrees wordmark / name on Home -->
@@ -366,8 +371,8 @@
 			<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">240</scrolltime>
 			<visible>$EXP[Home_Is_movies]</visible>
 			<onup>9001</onup><onback>9001</onback>
-			<ondown condition="String.IsEmpty(Container(9110).ListItem.Property(terminus))">9151</ondown>
-			<ondown condition="!String.IsEmpty(Container(9110).ListItem.Property(terminus))">$VAR[Home_DownToCustom]</ondown>
+			<ondown condition="String.IsEmpty(Container.ListItem.Property(terminus))">9151</ondown>
+			<ondown condition="!String.IsEmpty(Container.ListItem.Property(terminus))">$VAR[Home_DownToCustom]</ondown>
 			<onfocus>SetProperty(sixdegrees.homefocus,9110,home)</onfocus>
 			<itemlayout width="234" height="520">
 			<control type="image">
@@ -428,7 +433,7 @@
 				<label>$INFO[ListItem.Label]</label>
 				<wrapmultiline>true</wrapmultiline>
 			</control>
-			<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$INFO[ListItem.Icon]</texture></control>
+			<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$INFO[ListItem.Icon]</texture></control>
 			<control type="progress"><left>36</left><top>358</top><width>160</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.Property(pct)</info><visible>Integer.IsGreater(ListItem.Property(pct),0)</visible></control>
 			<control type="textbox"><left>-2</left><top>402</top><width>236</width><height>92</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label][CR][COLOR $VAR[C_ink2]]$INFO[ListItem.Property(why)][/COLOR]</label></control>
 			</control>
@@ -506,17 +511,17 @@
 			<control type="image">
 				<left>-17</left><top>41</top><width>334</width><height>446</height>
 				<texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture>
-				<visible>Control.HasFocus(9110)</visible>
+				<visible>$EXP[Home_InLine]</visible>
 			</control>
 			<control type="image">
 				<left>23</left><top>61</top><width>254</width><height>366</height>
 				<texture colordiffuse="$VAR[C_ground]">sd/ringf_fill_254x366_2x.png</texture>
-				<visible>Control.HasFocus(9110)</visible>
+				<visible>$EXP[Home_InLine]</visible>
 			</control>
 			<control type="image">
 				<left>23</left><top>61</top><width>254</width><height>366</height>
 				<texture colordiffuse="$VAR[C_ink]">sd/ringf_7_254x366_2x.png</texture>
-				<visible>Control.HasFocus(9110)</visible>
+				<visible>$EXP[Home_InLine]</visible>
 			</control>
 			<control type="image">
 				<left>14</left><top>60</top><width>272</width><height>384</height>
@@ -532,9 +537,9 @@
 				<label>$INFO[ListItem.Label]</label>
 				<wrapmultiline>true</wrapmultiline>
 			</control>
-			<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$INFO[ListItem.Icon]</texture></control>
+			<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$INFO[ListItem.Icon]</texture></control>
 			<control type="progress"><left>50</left><top>388</top><width>200</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.Property(pct)</info><visible>Integer.IsGreater(ListItem.Property(pct),0)</visible></control>
-			<control type="textbox"><left>20</left><top>434</top><width>260</width><height>92</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label][CR][COLOR $VAR[C_ink2]]$INFO[ListItem.Property(why)][/COLOR]</label><visible>!Control.HasFocus(9110)</visible></control>
+			<control type="textbox"><left>20</left><top>434</top><width>260</width><height>92</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label][CR][COLOR $VAR[C_ink2]]$INFO[ListItem.Property(why)][/COLOR]</label><visible>!$EXP[Home_InLine]</visible></control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(ListItem.Property(terminus))</visible>
@@ -553,19 +558,19 @@
 			<control type="image">
 				<left>258</left><top>204</top><width>128</width><height>50</height>
 				<texture border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texture>
-				<visible>Control.HasFocus(9110)</visible>
+				<visible>$EXP[Home_InLine]</visible>
 			</control>
 			<control type="label">
 				<left>258</left><top>204</top><width>128</width><height>50</height>
 				<font>xb_28</font><textcolor>$VAR[C_on_ink]</textcolor><align>center</align><aligny>center</aligny>
 				<label>$LOCALIZE[31200]</label>
-				<visible>Control.HasFocus(9110)</visible>
+				<visible>$EXP[Home_InLine]</visible>
 			</control>
 			<control type="label">
 				<left>274</left><top>204</top><width>200</width><height>50</height>
 				<font>xb_28</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny>
 				<label>$LOCALIZE[31200]</label>
-				<visible>!Control.HasFocus(9110)</visible>
+				<visible>!$EXP[Home_InLine]</visible>
 			</control>
 			<control type="label">
 				<left>274</left><top>248</top><width>260</width><height>30</height>
@@ -737,7 +742,7 @@
 				<label>$INFO[ListItem.Label]</label>
 				<wrapmultiline>true</wrapmultiline>
 			</control>
-			<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$INFO[ListItem.Icon]</texture></control>
+			<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$INFO[ListItem.Icon]</texture></control>
 			<control type="progress"><left>36</left><top>358</top><width>160</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.Property(pct)</info><visible>Integer.IsGreater(ListItem.Property(pct),0)</visible></control>
 			<control type="textbox"><left>-2</left><top>402</top><width>236</width><height>92</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label][CR][COLOR $VAR[C_ink2]]$INFO[ListItem.Property(why)][/COLOR]</label></control>
 			</control>
@@ -841,7 +846,7 @@
 				<label>$INFO[ListItem.Label]</label>
 				<wrapmultiline>true</wrapmultiline>
 			</control>
-			<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$INFO[ListItem.Icon]</texture></control>
+			<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$INFO[ListItem.Icon]</texture></control>
 			<control type="progress"><left>50</left><top>388</top><width>200</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.Property(pct)</info><visible>Integer.IsGreater(ListItem.Property(pct),0)</visible></control>
 			<control type="textbox"><left>20</left><top>434</top><width>260</width><height>92</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label][CR][COLOR $VAR[C_ink2]]$INFO[ListItem.Property(why)][/COLOR]</label><visible>!Control.HasFocus(9120)</visible></control>
 			</control>
@@ -1482,7 +1487,7 @@
 	<include name="Home_Preview">
 		<control type="group">
 			<description>preview</description>
-			<visible>Integer.IsGreater(Container(9110).NumItems,0) + !$EXP[Home_SelIsTerminus] + !$EXP[Home_IsCustom]</visible>
+			<visible>$EXP[Home_LineHasItems] + !$EXP[Home_SelIsTerminus] + !$EXP[Home_IsCustom]</visible>
 		<control type="label">
 			<visible>false</visible>
 			<left>126</left><top>522</top><width>860</width><height>30</height>
@@ -1502,91 +1507,91 @@
 		<control type="button" id="9151"><visible>false</visible><left>114</left><top>672</top><width>232</width><height>52</height>
 		<texturefocus border="26" colordiffuse="$VAR[C_ink]">sd/pill_56.png</texturefocus><texturenofocus />
 		<onup>$VAR[Home_RowId]</onup><ondown>$VAR[Home_DownToCustom]</ondown><onleft>9153</onleft><onright>9152</onright><onback>$VAR[Home_RowId]</onback>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.dbid,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.title,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.year,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.poster,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.dir,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.genre,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.tmdb,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.file,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.col,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.dbid,$INFO[Container(9110).ListItem.Property(tmdb)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.title,$ESCINFO[Container(9110).ListItem.Label],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.year,$INFO[Container(9110).ListItem.Property(year)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.poster,$ESCINFO[Container(9110).ListItem.Icon],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.tmdb,$INFO[Container(9110).ListItem.Property(tmdb)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.file,$ESCINFO[Container(9110).ListItem.Property(file)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.dir,$ESCINFO[Container(9110).ListItem.Property(dir)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.genre,$ESCINFO[Container(9110).ListItem.Property(genre)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.c.col,route,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.kind,$INFO[Container(9110).ListItem.Property(kind)],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.from,start,home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container(9110).ListItem.Property(terminus)) + !String.IsEmpty(Container(9110).ListItem.Property(tmdb))">ActivateWindow(1160)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r1.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r2.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r3.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r4.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r5.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r6.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r7.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.dbid,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.title,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.year,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.poster,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.dir,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.genre,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.tmdb,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.file,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ClearProperty(sixdegrees.r8.col,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.dbid,$INFO[Container.ListItem.Property(tmdb)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.title,$ESCINFO[Container.ListItem.Label],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.year,$INFO[Container.ListItem.Property(year)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.poster,$ESCINFO[Container.ListItem.Icon],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.tmdb,$INFO[Container.ListItem.Property(tmdb)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.file,$ESCINFO[Container.ListItem.Property(file)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.dir,$ESCINFO[Container.ListItem.Property(dir)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.genre,$ESCINFO[Container.ListItem.Property(genre)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.c.col,route,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.kind,$INFO[Container.ListItem.Property(kind)],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.from,start,home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb))">ActivateWindow(1160)</onclick>
 		<onclick condition="$EXP[Home_Is_tvshows] + String.IsEmpty(Container(9120).ListItem.Property(terminus)) + !String.IsEmpty(Container(9120).ListItem.Property(dbid))">ClearProperty(sixdegrees.r1.dbid,home)</onclick>
 		<onclick condition="$EXP[Home_Is_tvshows] + String.IsEmpty(Container(9120).ListItem.Property(terminus)) + !String.IsEmpty(Container(9120).ListItem.Property(dbid))">ClearProperty(sixdegrees.r1.title,home)</onclick>
 		<onclick condition="$EXP[Home_Is_tvshows] + String.IsEmpty(Container(9120).ListItem.Property(terminus)) + !String.IsEmpty(Container(9120).ListItem.Property(dbid))">ClearProperty(sixdegrees.r1.year,home)</onclick>
@@ -1831,26 +1836,26 @@
 		<texturefocus border="26" colordiffuse="$VAR[C_ink]">sd/pill_56.png</texturefocus>
 		<texturenofocus border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texturenofocus>
 		<onup>$VAR[Home_RowId]</onup><ondown>$VAR[Home_DownToCustom]</ondown><onleft>9152</onleft><onright>9151</onright><onback>$VAR[Home_RowId]</onback>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))">SetFocus(9101)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))">Control.Move(9101,-$INFO[Container(9101).CurrentItem])</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))">Control.Move(9101,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">SetFocus(9101)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9101,-$INFO[Container(9101).CurrentItem])</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9101,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9101,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">SetFocus(9102)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9102,-$INFO[Container(9102).CurrentItem])</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9102,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">SetFocus(9103)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9103,-$INFO[Container(9103).CurrentItem])</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9103,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">SetFocus(9103)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9103,-$INFO[Container(9103).CurrentItem])</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9103,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9103,1)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9104).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">SetFocus(9104)</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9104).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9104,-$INFO[Container(9104).CurrentItem])</onclick>
-		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9104).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container(9110).ListItem.Property(tmdb))]">Control.Move(9104,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))">SetFocus(9101)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))">Control.Move(9101,-$INFO[Container(9101).CurrentItem])</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))">Control.Move(9101,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">SetFocus(9101)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9101,-$INFO[Container(9101).CurrentItem])</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9101,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9101,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">SetFocus(9102)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9102,-$INFO[Container(9102).CurrentItem])</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9102,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">SetFocus(9103)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9103,-$INFO[Container(9103).CurrentItem])</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9103,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">SetFocus(9103)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9103,-$INFO[Container(9103).CurrentItem])</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9103,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9103,1)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9104).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">SetFocus(9104)</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9104).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9104,-$INFO[Container(9104).CurrentItem])</onclick>
+		<onclick condition="$EXP[Home_Is_movies] + String.IsEqual(Container(9104).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb)) + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9101).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9102).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(0).UniqueID(tmdb),Container.ListItem.Property(tmdb))] + ![$EXP[Home_Is_movies] + String.IsEqual(Container(9103).ListItemAbsolute(1).UniqueID(tmdb),Container.ListItem.Property(tmdb))]">Control.Move(9104,1)</onclick>
 		<onclick condition="$EXP[Home_Is_tvshows] + String.IsEqual(Container(9121).ListItemAbsolute(0).UniqueID(tmdb),Container(9120).ListItem.Property(dbid))">SetFocus(9121)</onclick>
 		<onclick condition="$EXP[Home_Is_tvshows] + String.IsEqual(Container(9121).ListItemAbsolute(0).UniqueID(tmdb),Container(9120).ListItem.Property(dbid))">Control.Move(9121,-$INFO[Container(9121).CurrentItem])</onclick>
 		<onclick condition="$EXP[Home_Is_tvshows] + String.IsEqual(Container(9121).ListItemAbsolute(0).UniqueID(tmdb),Container(9120).ListItem.Property(dbid))">Control.Move(9121,1)</onclick>
@@ -2039,7 +2044,7 @@
 		<left>40</left><top>230</top><width>1880</width><height>520</height>
 		<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">240</scrolltime><preloaditems>2</preloaditems>
 		<onup condition="[$EXP[Home_Is_movies] | $EXP[Home_Is_tvshows] | $EXP[Home_Is_music]] + !$EXP[Home_SelIsTerminus]">9151</onup>
-		<onup condition="$EXP[Home_Is_movies]">9110</onup>
+		<onup condition="$EXP[Home_Is_movies]">9108</onup>
 		<onup condition="$EXP[Home_Is_tvshows]">9120</onup>
 		<onup condition="$EXP[Home_Is_music]">9130</onup>
 		<onup condition="$EXP[Home_Is_custom1]">9161</onup>
@@ -2050,7 +2055,7 @@
 		<ondown condition="!$EXP[CustomRow2On] + $EXP[CustomRow3On]">9883</ondown>
 		<ondown>noop</ondown>
 		<onleft>noop</onleft><onright>noop</onright>
-		<onback condition="$EXP[Home_Is_movies]">9110</onback>
+		<onback condition="$EXP[Home_Is_movies]">9108</onback>
 		<onback condition="$EXP[Home_Is_tvshows]">9120</onback>
 		<onback condition="$EXP[Home_Is_music]">9130</onback>
 		<onback condition="$EXP[Home_Is_custom1]">9161</onback>
@@ -2078,7 +2083,7 @@
 			<label>$INFO[ListItem.Label]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$VAR[CustomRow_PosterArt]</texture></control>
+		<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$VAR[CustomRow_PosterArt]</texture></control>
 		<control type="progress"><left>36</left><top>358</top><width>160</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="textbox"><left>-2</left><top>402</top><width>236</width><height>62</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control>
 		</itemlayout>
@@ -2113,7 +2118,7 @@
 			<label>$INFO[ListItem.Label]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$VAR[CustomRow_PosterArt]</texture></control>
+		<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$VAR[CustomRow_PosterArt]</texture></control>
 		<control type="progress"><left>50</left><top>388</top><width>200</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		</focusedlayout>
 		<include content="CustomRow_Content"><param name="row" value="1"/></include>
@@ -2123,7 +2128,7 @@
 		<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">240</scrolltime><preloaditems>2</preloaditems>
 		<onup condition="$EXP[CustomRow1On]">9881</onup>
 		<onup condition="!$EXP[CustomRow1On] + [$EXP[Home_Is_movies] | $EXP[Home_Is_tvshows] | $EXP[Home_Is_music]] + !$EXP[Home_SelIsTerminus]">9151</onup>
-		<onup condition="!$EXP[CustomRow1On] + $EXP[Home_Is_movies]">9110</onup>
+		<onup condition="!$EXP[CustomRow1On] + $EXP[Home_Is_movies]">9108</onup>
 		<onup condition="!$EXP[CustomRow1On] + $EXP[Home_Is_tvshows]">9120</onup>
 		<onup condition="!$EXP[CustomRow1On] + $EXP[Home_Is_music]">9130</onup>
 		<onup condition="!$EXP[CustomRow1On] + $EXP[Home_Is_custom1]">9161</onup>
@@ -2133,7 +2138,7 @@
 		<ondown condition="$EXP[CustomRow3On]">9883</ondown>
 		<ondown>noop</ondown>
 		<onleft>noop</onleft><onright>noop</onright>
-		<onback condition="$EXP[Home_Is_movies]">9110</onback>
+		<onback condition="$EXP[Home_Is_movies]">9108</onback>
 		<onback condition="$EXP[Home_Is_tvshows]">9120</onback>
 		<onback condition="$EXP[Home_Is_music]">9130</onback>
 		<onback condition="$EXP[Home_Is_custom1]">9161</onback>
@@ -2161,7 +2166,7 @@
 			<label>$INFO[ListItem.Label]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$VAR[CustomRow_PosterArt]</texture></control>
+		<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$VAR[CustomRow_PosterArt]</texture></control>
 		<control type="progress"><left>36</left><top>358</top><width>160</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="textbox"><left>-2</left><top>402</top><width>236</width><height>62</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control>
 		</itemlayout>
@@ -2196,7 +2201,7 @@
 			<label>$INFO[ListItem.Label]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$VAR[CustomRow_PosterArt]</texture></control>
+		<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$VAR[CustomRow_PosterArt]</texture></control>
 		<control type="progress"><left>50</left><top>388</top><width>200</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		</focusedlayout>
 		<include content="CustomRow_Content"><param name="row" value="2"/></include>
@@ -2207,7 +2212,7 @@
 		<onup condition="$EXP[CustomRow2On]">9882</onup>
 		<onup condition="!$EXP[CustomRow2On] + $EXP[CustomRow1On]">9881</onup>
 		<onup condition="!$EXP[CustomRow2On] + !$EXP[CustomRow1On] + [$EXP[Home_Is_movies] | $EXP[Home_Is_tvshows] | $EXP[Home_Is_music]] + !$EXP[Home_SelIsTerminus]">9151</onup>
-		<onup condition="!$EXP[CustomRow2On] + !$EXP[CustomRow1On] + $EXP[Home_Is_movies]">9110</onup>
+		<onup condition="!$EXP[CustomRow2On] + !$EXP[CustomRow1On] + $EXP[Home_Is_movies]">9108</onup>
 		<onup condition="!$EXP[CustomRow2On] + !$EXP[CustomRow1On] + $EXP[Home_Is_tvshows]">9120</onup>
 		<onup condition="!$EXP[CustomRow2On] + !$EXP[CustomRow1On] + $EXP[Home_Is_music]">9130</onup>
 		<onup condition="!$EXP[CustomRow2On] + !$EXP[CustomRow1On] + $EXP[Home_Is_custom1]">9161</onup>
@@ -2216,7 +2221,7 @@
 		<onup>9007</onup>
 		<ondown>noop</ondown>
 		<onleft>noop</onleft><onright>noop</onright>
-		<onback condition="$EXP[Home_Is_movies]">9110</onback>
+		<onback condition="$EXP[Home_Is_movies]">9108</onback>
 		<onback condition="$EXP[Home_Is_tvshows]">9120</onback>
 		<onback condition="$EXP[Home_Is_music]">9130</onback>
 		<onback condition="$EXP[Home_Is_custom1]">9161</onback>
@@ -2244,7 +2249,7 @@
 			<label>$INFO[ListItem.Label]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$VAR[CustomRow_PosterArt]</texture></control>
+		<control type="image"><left>24</left><top>106</top><width>184</width><height>276</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_184x276.png">$VAR[CustomRow_PosterArt]</texture></control>
 		<control type="progress"><left>36</left><top>358</top><width>160</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		<control type="textbox"><left>-2</left><top>402</top><width>236</width><height>62</height><font>st_22</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control>
 		</itemlayout>
@@ -2279,7 +2284,7 @@
 			<label>$INFO[ListItem.Label]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$VAR[CustomRow_PosterArt]</texture></control>
+		<control type="image"><left>38</left><top>76</top><width>224</width><height>336</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_224x336.png">$VAR[CustomRow_PosterArt]</texture></control>
 		<control type="progress"><left>50</left><top>388</top><width>200</width><height>6</height><texturebg border="3,0,3,0" colordiffuse="$VAR[C_track_on_art]">sd/line_h6.png</texturebg><lefttexture /><midtexture border="3,0,3,0" colordiffuse="$VAR[C_card]">sd/line_h6.png</midtexture><righttexture /><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
 		</focusedlayout>
 		<include content="CustomRow_Content"><param name="row" value="3"/></include>
@@ -2322,14 +2327,14 @@
 		<value>b</value>
 	</variable>
 	<variable name="Home_Encoder_Path">
-		<value></value>
+		<value>special://skin/extras/empty/</value>
 	</variable>
 	<include name="Home_Encoder">
 		<control type="list" id="9096">
 			<description>runs the URL encoder (Encoder in _src/make_map.py); its items are not read</description>
 			<left>0</left><top>0</top><width>1</width><height>1</height>
 			<itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/>
-			<content>$VAR[Home_Encoder_Path]</content>
+			<content sortby="playlist">$VAR[Home_Encoder_Path]</content>
 		</control>
 	</include>
 </includes>

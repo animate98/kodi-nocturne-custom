@@ -27,17 +27,27 @@ name. A catalog that maps onto TMDb / Trakt is built from POV's own calls
 the box: Add-ons → My add-ons → Video add-ons → Passe-partout grid helper → Configure → "Xperience link", then
 "Check the link and refresh Home" (an older `addon_data/plugin.video.ppgrid/xperience.url` file still works). Without a
 link, Home shows the native catalogs only. Movies and Series thread every POV list
-on a vertical spine (`tools/make_sd_home.py`): Up / Down change lines, Left / Right browse, OK boards the map,
+on a vertical spine (`tools/make_sd_home.py`), each line its own list, loaded the first time you reach it and kept:
+Up / Down change lines (instantly once loaded; each line keeps its place), Left / Right browse, OK boards the map,
 Play/Pause or Info opens the station page, and resting 5 s on a title previews its four lines. Series board a
-series map (Up: the creator). Index lists POV's film lists, each opening a 2 x 10 grid; Search searches POV. The
+series map (Up: the creator). Index lists POV's film lists, each opening a 2 x 10 grid. Search
+(`tools/make_sd_search.py`) looks for films and series at once, a row each, every title with its year, sorted by best
+match, newest, most popular or highest rated; OK opens the station page. The
 station page's Play runs POV and turns into the loading view, then POV's source picker in the skin's look
 (`tools/make_sd_sources.py`); on a series it opens the seasons. Night mode: Skin settings, first row
 (`tools/night_colors.py skin.sixdegrees.custom`). Music is hidden. Shapes are drawn for the 4K GUI by
 `tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy). The OSD's Player stats page
 (`tools/make_sd_stats.py`) shows live numbers that `scripts/stats.py` reads from the box while it is open: the
 decoder's bitrate over the last minute, frames and drops, the HDMI output and what the TV supports, Wi-Fi and the
-system. Home's Continue Watching line is your Trakt playback progress. POV's Up Next pop-up is a card in the
-bottom-right corner (`1080i/episodes.xml`): the next episode's still and name, Play now / Stop; Back hides it.
+system. Home's Continue Watching line (`hub.continue_items`) is your Trakt playback progress - films and episodes
+stopped part-way, which drop off once watched (80 %) - and Next Up: the next unwatched episode of each show watched in
+the last 60 days (Trakt's progress; shows hidden from progress on Trakt are left out). POV's Up Next pop-up is a card in
+the bottom-right corner (`1080i/episodes.xml`): the next episode's still and name; Play now goes on to it, Stop (or the
+remote's Stop) ends the episode and goes to Home, Back hides the card and lets the episode end with nothing after it;
+an ignored countdown goes on to the next episode. `tools/make_sd_4k.py` also applies two rules to every screen:
+masked posters and backdrops are drawn "stretch" (Kodi crops a mask along with a "scale" image, squaring the corners
+of an odd-shaped file), and the add-on lists keep their order without reloading on play / stop, with an empty folder
+when their source is empty (instead of the root folder).
 
 Six Degrees Custom's fixes to POV live in the grid helper, `plugin.video.ppgrid/sd_pov_hooks.py`, and wrap POV's
 functions by name while it runs rather than editing its code: Back on Resume / Start over returns to the copies list on

@@ -81,7 +81,7 @@
 					<control type="image"><left>0</left><top>0</top><width>300</width><height>450</height><texture diffuse="sd/mask_300x450.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="image">
 						<left>0</left><top>0</top><width>300</width><height>450</height>
-						<aspectratio>scale</aspectratio><fadetime>120</fadetime>
+						<aspectratio>stretch</aspectratio><fadetime>120</fadetime>
 						<texture background="true" diffuse="sd/mask_300x450.png">$VAR[ListItemArt]</texture>
 					</control>
 				</control>

@@ -12,17 +12,23 @@ that fix is skipped (and logged) and POV runs as it is. POV keeps its Python bet
   still follows when the episode ends on its own or on Up Next's Play.
 - Up Next's window gets the next episode's still, name and series (tikiskins.thumb / .ep_name / .show) for the
   skin's card (1080i/episodes.xml).
+- While POV's play flow runs, Window(Home) sd.pov.busy is set: the skin waits with Continue Watching's reload.
+- Up Next: Back hides the card and calls the next episode off (this one plays to its end, then nothing follows -
+  Continue Watching has the next one); the remote's Stop key there stops and goes Home, as the card's Stop does
+  (Window(Home) sd.go.home, Timers.xml). Play now and an ignored countdown still go on to the next episode.
 """
 import functools
 import importlib.abc
 import sys
 
 import xbmc
+import xbmcgui
 
 TAG = "Six Degrees Custom: POV hook"
 DONE = "_sd_hooked"
 # one playback's state (POV's player, its next-episode thread and the copies list share the interpreter)
-state = {"stopped": False, "ended": False, "nextep_play": False, "cancelled": False, "focus": None}
+state = {"stopped": False, "ended": False, "nextep_play": False, "cancelled": False, "focus": None,
+         "quiet_cancel": False}
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -154,7 +160,14 @@ def hook_sources(mod):
                 cls.nextep_params.clear()
             except Exception:
                 pass
-            return orig(cls, *a, **k)
+            # the whole play flow (copies, playback, the next episodes) runs here: the skin holds its add-on lists'
+            # reloads meanwhile (Window(Home) sd.pov.busy) - Kodi 22 RC loses a load started alongside this Python
+            home = xbmcgui.Window(10000)
+            home.setProperty("sd.pov.busy", "1")
+            try:
+                return orig(cls, *a, **k)
+            finally:
+                home.clearProperty("sd.pov.busy")
         return f
     # classmethods: wrap the bound function and put it back as a classmethod
     raw = src.__dict__.get("factory")
@@ -243,6 +256,17 @@ def hook_episodes(mod):
         return f
     wrap(mod, "nextep_playback_info", next_info)
 
+    def quiet(orig):
+        def f(*a, **k):
+            if state["quiet_cancel"] and a and a[0] == 32736:
+                state["quiet_cancel"] = False
+                return None
+            return orig(*a, **k)
+        return f
+    ku = getattr(mod, "kodi_utils", None)
+    if ku is not None:
+        wrap(ku, "notification", quiet)
+
 
 # --- windows.episodes -----------------------------------------------------------------------------------------
 
@@ -260,7 +284,23 @@ def hook_nextep(mod):
                 log(f"Up Next's card details failed ({e})", xbmc.LOGWARNING)
             return r
         return f
-    subclass(mod, "NextEpisode", {"set_properties": props})
+    def on_action(orig):
+        def f(self, action, *a, **k):
+            try:
+                if getattr(self, "function", "") == "next_ep" and action in getattr(self, "closing_actions", ()):
+                    # Back: no next episode (quietly - POV says "Cancelled" otherwise); Stop: and stop, then Home
+                    state["quiet_cancel"] = True
+                    self.selected, self.closed = "cancel", True
+                    if action == xbmcgui.ACTION_STOP:
+                        xbmcgui.Window(10000).setProperty("sd.go.home", "1")
+                        xbmc.executebuiltin("PlayerControl(Stop)")
+                    self.close()
+                    return None
+            except Exception as e:
+                log(f"Up Next's Back failed ({e})", xbmc.LOGWARNING)
+            return orig(self, action, *a, **k)
+        return f
+    subclass(mod, "NextEpisode", {"set_properties": props, "onAction": on_action})
 
 
 HOOKS = {"modules.player": hook_player, "modules.sources": hook_sources, "windows.sources": hook_results,

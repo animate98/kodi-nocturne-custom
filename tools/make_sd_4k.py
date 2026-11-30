@@ -16,6 +16,19 @@ The skin is laid out at 1920x1080 and Kodi draws it at 3840x2160, so a texture m
    its texture pixels in skin units (bordersize doesn't change that), so it can't be sharper. Each size in use
    gets its own texture, drawn exactly at 2x from the shape in GEOM, and the control loses its border.
    Pills, chips and keys (auto / variable width) keep their border textures.
+3. Rounded corners on every poster and backdrop, whatever the image: Kodi crops a diffuse mask together with an
+   image drawn with aspectratio "scale", so a file a little off its slot's shape (TMDb's Anacondas poster is
+   342 x 486, not 2:3) loses the mask's corners on the cropped sides. Every masked image in a 2:3 (poster) or
+   16:9 (backdrop, tile) slot is drawn "stretch" instead: a few percent of squash on an odd file, never square
+   corners. Square and round slots (cast photos, portraits in a square) keep "scale" - they need the crop.
+
+4. The skin's add-on lists (every <content> from a $VAR): Kodi reloads a list without a sort order whenever
+   playback starts, resumes or stops (guilib/listproviders/DirectoryProvider.cpp, OnEventPublished), so Home's
+   lines reloaded - one more add-on Python - just as POV went on to the next episode, and with two running at
+   once Kodi 22 RC lost the load (the line stayed "updating", and Home waits on it). sortby="playlist" keeps the
+   add-on's own order (a stable sort on a count POV doesn't set) and leaves them alone; each list reloads when its
+   path changes. And a list whose variable comes out empty loaded the root folder (android, bin, dev ...): each such
+   variable ends in an empty folder (extras/empty) instead.
 
 Run after the other generators (it rewrites their output's references):  python3 tools/make_sd_4k.py
 Needs Pillow and numpy.
@@ -46,7 +59,9 @@ GEOM = {"sd/frame_o4.png": (11, 4), "sd/ring_card.png": (17, 5), "sd/ring_card_f
         # Home's collection tiles (tools/make_sd_hub.py): a 12 px corner, the focus frame 4 px out and 4 px thick
         "sd/tile_fill.png": (12, None), "sd/tile_o4.png": (20, 4),
         # and their corner caps: the ground outside the 12 px corners, drawn over a cover of another shape
-        "sd/tile_caps.png": (12, "caps")}
+        "sd/tile_caps.png": (12, "caps"),
+        # Continue Watching's pills (tools/make_sd_hub.py): 32 high, fully round ends
+        "sd/cwpill.png": (16, None)}
 SS = 8   # supersampling
 ORIGINALS = "c50175f"   # the last commit with the 1080 textures
 HIRES = {"sd/box_46x34_fill.png", "sd/box_46x34_o3.png",   # made at 2x already (make_sd_home.py's boxes)
@@ -173,9 +188,80 @@ def num(c, tag):
     return int(m.group(1)) if m else None
 
 
+IMAGE = re.compile(r'<control type="image"(?:(?!</control>).)*?</control>', re.S)
+SHAPES = (1.5, 0.5625)      # slot height / width: posters 2:3, backdrops and tiles 16:9
+
+
+def stretch_masked(texts):
+    """3. masked images in poster / backdrop slots: "stretch", not "scale" (see the docstring)"""
+    changed = 0
+    for f, s in texts.items():
+        def fix(cm):
+            nonlocal changed
+            c = cm.group(0)
+            w, h = num(c, "width"), num(c, "height")
+            if not (w and h) or not re.search(r'<texture[^>]*\sdiffuse="', c):
+                return c
+            if not any(abs(h / w - r) / r < 0.03 for r in SHAPES):
+                return c
+            new = re.sub(r"(<aspectratio[^>]*>)scale(</aspectratio>)", r"\1stretch\2", c)
+            changed += new != c
+            return new
+        new = IMAGE.sub(fix, s)
+        if new != s:
+            texts[f] = new
+            f.write_text(new)
+    print(f"masked posters / backdrops drawn stretch: {changed}")
+
+
+EMPTY = "special://skin/extras/empty/"
+
+
+def lists_box_wide(texts):
+    """4. the add-on lists: no reload on play / stop, and an empty folder for an empty source (see the docstring)"""
+    names, sorted_n = set(), 0
+    for f, s in texts.items():
+        def sort(m):
+            nonlocal sorted_n
+            attrs, val = m.group(1), m.group(2)
+            if "$VAR[" not in val:
+                return m.group(0)
+            names.update(re.findall(r"\$VAR\[(\w+)\]", val))
+            if "sortby=" in attrs:
+                return m.group(0)
+            sorted_n += 1
+            return f'<content{attrs} sortby="playlist">{val}</content>'
+        new = re.sub(r"<content([^>]*)>([^<]+)</content>", sort, s)
+        if new != s:
+            texts[f] = new
+            f.write_text(new)
+    fallback_n = 0
+    for f, s in texts.items():
+        def fallback(m):
+            nonlocal fallback_n
+            name, body = m.group(1), m.group(2)
+            if name not in names:
+                return m.group(0)
+            body2 = re.sub(r"<value>\s*</value>", f"<value>{EMPTY}</value>", body)
+            if not re.search(r"<value>(?!\s*</value>)", body2):
+                body2 = body2.rstrip() + f"\n\t\t<value>{EMPTY}</value>\n\t"
+                if "\n" not in body:
+                    body2 = body2.replace("\n\t\t", "").replace("\n\t", "")
+            if body2 != body:
+                fallback_n += 1
+            return f'<variable name="{name}">{body2}</variable>'
+        new = re.sub(r'<variable name="(\w+)">(.*?)</variable>', fallback, s, flags=re.S)
+        if new != s:
+            texts[f] = new
+            f.write_text(new)
+    print(f"add-on lists: {sorted_n} sorted by playlist order, {fallback_n} sources given an empty-folder fallback")
+
+
 def main():
     files = sorted(XML.glob("*.xml"))
     texts = {f: f.read_text() for f in files}
+    stretch_masked(texts)
+    lists_box_wide(texts)
     # 1. every fixed-size use (texture or diffuse) of each texture, and whether it is ever drawn with a border
     draws, bordered = {}, set()
     for s in texts.values():

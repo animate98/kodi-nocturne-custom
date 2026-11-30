@@ -445,7 +445,7 @@
 					<itemlayout width="160" height="440">
 						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 						<control type="label"><left>13</left><top>8</top><width>134</width><height>120</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><aligny>top</aligny><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>
+						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><aspectratio>stretch</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>
 						<control type="image"><left>69</left><top>283</top><width>22</width><height>22</height><texture colordiffuse="$VAR[C_card]">sd/disc_16.png</texture></control>
 						<control type="image"><left>69</left><top>283</top><width>22</width><height>22</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_24_6.png</texture></control>
 						<control type="label"><left>0</left><top>316</top><width>160</width><height>30</height><align>center</align><font>reg_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$INFO[ListItem.Year]</label></control>
@@ -453,7 +453,7 @@
 					<focusedlayout width="160" height="440">
 						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 						<control type="label"><left>13</left><top>8</top><width>134</width><height>120</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><aligny>top</aligny><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><aspectratio>scale</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>
+						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><aspectratio>stretch</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>
 						<control type="image"><left>69</left><top>283</top><width>22</width><height>22</height><texture colordiffuse="$VAR[C_card]">sd/disc_16.png</texture></control>
 						<control type="image"><left>69</left><top>283</top><width>22</width><height>22</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_24_6.png</texture></control>
 						<control type="label"><left>0</left><top>316</top><width>160</width><height>30</height><align>center</align><font>reg_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$INFO[ListItem.Year]</label></control>
