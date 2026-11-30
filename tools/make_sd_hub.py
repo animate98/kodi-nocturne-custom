@@ -97,7 +97,7 @@ def is_line(n):
 
 def variables(cols):
     last = len(cols) - 1
-    out = [f'\t<expression name="Hub_LineFirst">{is_line(0)}</expression>',
+    out = [f'\t<expression name="Hub_LineFirst">{is_line(0)} | [{is_line(1)} + {CW_EMPTY}]</expression>',
            f'\t<expression name="Hub_LineLast">{is_line(last)}</expression>',
            f'\t<expression name="Hub_Next1Last">{is_line(last - 1)}</expression>',
            f'\t<expression name="Hub_Next2Last">{is_line(last - 2)}</expression>']
@@ -171,6 +171,37 @@ def item(c, f):
 \t\t\t\t</item>'''
 
 
+CONTINUE = {"title": "Continue Watching", "colour": "l_dir", "continue": True}
+CW_EMPTY = "Integer.IsEqual(Container(9940).NumItems,0)"
+
+
+def continue_tile(on):
+    """Continue Watching: the backdrop, how much is left, the episode, and a bar for how far in"""
+    m = "sd/tile_fill_352x198_2x.png"
+    frame = (f'\n\t\t\t\t\t<control type="image"><left>{PAD - 8}</left><top>16</top><width>{TILE_W + 16}</width><height>{TILE_H + 16}</height>'
+             f'<texture colordiffuse="$VAR[C_ink]">sd/tile_o4_368x214_2x.png</texture><visible>$EXP[Hub_InList]</visible></control>') if on else ""
+    zoom = (f'\n\t\t\t\t\t<animation type="Focus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="108" center="{PAD + TILE_W // 2},{24 + TILE_H // 2}" time="240" tween="sine" easing="inout"/></animation>'
+            f'\n\t\t\t\t\t<animation type="Unfocus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="108" end="100" center="{PAD + TILE_W // 2},{24 + TILE_H // 2}" time="240" tween="sine" easing="inout"/></animation>') if on else ""
+    bar_x, bar_y, bar_w = PAD + 16, 24 + TILE_H - 14, TILE_W - 32
+    steps = "".join(f'<animation type="Conditional" condition="String.IsEqual(ListItem.Property(p20),{k})" reversible="false"><effect type="zoom" start="{k * 5},100" end="{k * 5},100" center="{bar_x},{bar_y}" time="0"/></animation>' for k in range(1, 20))
+    return f'''\t\t\t\t<control type="group">{zoom}
+\t\t\t\t\t<control type="image"><left>{PAD - 12}</left><top>16</top><width>{TILE_W + 24}</width><height>{TILE_H + 40}</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
+\t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><texture diffuse="{m}" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
+\t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="{m}">$INFO[ListItem.Art(thumb)]</texture></control>
+\t\t\t\t\t<control type="image"><left>{PAD}</left><top>{24 + TILE_H - 120}</top><width>{TILE_W}</width><height>120</height><texture colordiffuse="DD000000">common/gradient_bottom.png</texture></control>
+\t\t\t\t\t<control type="group"><visible>!String.IsEmpty(ListItem.Property(left))</visible>
+\t\t\t\t\t\t<control type="image"><left>{PAD + TILE_W - 150}</left><top>34</top><width>140</width><height>34</height><texture colordiffuse="CC0E0F12">sd/box_46x34_fill.png</texture></control>
+\t\t\t\t\t\t<control type="label"><left>{PAD + TILE_W - 150}</left><top>34</top><width>140</width><height>34</height><align>center</align><aligny>center</aligny><font>semi_18</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(left)]</label></control>
+\t\t\t\t\t</control>
+\t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 92}</top><width>{TILE_W - 32}</width><height>24</height><font>caps_18</font><textcolor>DDFFFFFF</textcolor><label>$INFO[ListItem.Property(sxe)]</label></control>
+\t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 70}</top><width>{TILE_W - 32}</width><height>34</height><font>xb_24</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+\t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 40}</top><width>{TILE_W - 32}</width><height>22</height><font>semi_16</font><textcolor>BBFFFFFF</textcolor><label>$INFO[ListItem.Property(eptitle)]</label></control>
+\t\t\t\t\t<control type="image"><left>{bar_x}</left><top>{bar_y}</top><width>{bar_w}</width><height>4</height><texture colordiffuse="55FFFFFF">common/white.png</texture></control>
+\t\t\t\t\t<control type="image"><left>{bar_x}</left><top>{bar_y}</top><width>{bar_w}</width><height>4</height><texture colordiffuse="FFFFFFFF">common/white.png</texture>{steps}</control>
+\t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><texture colordiffuse="$VAR[C_ground]">sd/tile_caps_{TILE_W}x{TILE_H}_2x.png</texture></control>{frame}
+\t\t\t\t</control>'''
+
+
 def open_folder():
     acts = ["SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)",
             "SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)",
@@ -181,18 +212,40 @@ def open_folder():
     return "\n".join(f"\t\t\t\t<onclick>{a}</onclick>" for a in acts)
 
 
+def play():
+    """OK on a Continue Watching tile: POV plays it (and resumes from Trakt), through the skin's play hand-off"""
+    acts = ["SetProperty(sd.cw.title,$ESCINFO[ListItem.Label],home)",
+            "SetProperty(sd.cw.poster,$ESCINFO[ListItem.Property(poster)],home)",
+            "SetProperty(sd.cw.facts,$ESCINFO[ListItem.Property(facts)],home)",
+            "SetProperty(sd.playcover,1,home)",       # Home's cover until it plays (PovCover, Includes_PovSources.xml)
+            "SetProperty(pp.play,1,home)",
+            "RunPlugin($INFO[ListItem.Property(path)])"]
+    return "\n".join(f"\t\t\t<onclick>{a}</onclick>" for a in acts)
+
+
 def lists(cols):
     last = len(cols) - 1
     out = []
     for n, c in enumerate(cols):
         me = LIST0 + n
-        nav = [f"<onup>{'9008' if n == 0 else f'SetProperty(sd.hline.hub,{n - 1},home)'}</onup>"]
-        if n:
-            nav.append(f"<onup>SetFocus({me - 1})</onup>")
+        if n == 1:      # above the first collection: Continue Watching, unless it is empty
+            nav = [f'<onup condition="{CW_EMPTY}">9008</onup>',
+                   f'<onup condition="!{CW_EMPTY}">SetProperty(sd.hline.hub,0,home)</onup>',
+                   f'<onup condition="!{CW_EMPTY}">SetFocus({LIST0})</onup>']
+        else:
+            nav = [f"<onup>{'9008' if n == 0 else f'SetProperty(sd.hline.hub,{n - 1},home)'}</onup>"]
+            if n:
+                nav.append(f"<onup>SetFocus({me - 1})</onup>")
         if n < last:
             nav += [f"<ondown>SetProperty(sd.hline.hub,{n + 1},home)</ondown>", f"<ondown>SetFocus({me + 1})</ondown>"]
         else:
             nav.append("<ondown>noop</ondown>")
+        if c.get("continue"):
+            onclick, layout_off, layout_on = play(), continue_tile(False), continue_tile(True)
+            content = "\t\t\t<content target=\"videos\">$VAR[Hub_ContinuePath]</content>"
+        else:
+            onclick, layout_off, layout_on = open_folder(), tile(False, c["colour"]), tile(True, c["colour"])
+            content = "\t\t\t<content>\n" + "\n".join(item(c, f) for f in c["folders"]) + "\n\t\t\t</content>"
         out.append(f'''\t\t<control type="list" id="{me}">
 \t\t\t<left>{SPINE_X + 20}</left><top>{LIST_TOP}</top><width>{1920 - SPINE_X - 20}</width><height>{TILE_H + 60}</height>
 \t\t\t<orientation>horizontal</orientation><scrolltime tween="sine" easing="inout">300</scrolltime>
@@ -200,16 +253,14 @@ def lists(cols):
 \t\t\t<animation effect="fade" start="100" end="0" time="0" condition="!{is_line(n)}">Conditional</animation>
 \t\t\t{"".join(nav)}
 \t\t\t<onback>9008</onback>
-{open_folder()}
+{onclick}
 \t\t\t<itemlayout width="{ITEM_W}" height="{TILE_H + 60}">
-{tile(False, c["colour"])}
+{layout_off}
 \t\t\t</itemlayout>
 \t\t\t<focusedlayout width="{ITEM_W}" height="{TILE_H + 60}">
-{tile(True, c["colour"])}
+{layout_on}
 \t\t\t</focusedlayout>
-\t\t\t<content>
-{chr(10).join(item(c, f) for f in c["folders"])}
-\t\t\t</content>
+{content}
 \t\t</control>''')
     return "\n".join(out)
 
@@ -237,13 +288,18 @@ def next_line(j):
 
 def home_page(cols):
     in_list = " | ".join(f"Control.HasFocus({LIST0 + n})" for n in range(len(cols)))
-    redirect = "\n".join(f'\t\t\t<onfocus condition="{is_line(n)}">SetFocus({LIST0 + n})</onfocus>' for n in range(len(cols)))
+    redirect = "\n".join(
+        [f'\t\t\t<onfocus condition="{is_line(0)} + {CW_EMPTY}">SetProperty(sd.hline.hub,1,home)</onfocus>',
+         f'\t\t\t<onfocus condition="{is_line(0)} + {CW_EMPTY}">SetFocus({LIST0 + 1})</onfocus>',
+         f'\t\t\t<onfocus condition="{is_line(0)} + !{CW_EMPTY}">SetFocus({LIST0})</onfocus>']
+        + [f'\t\t\t<onfocus condition="{is_line(n)}">SetFocus({LIST0 + n})</onfocus>' for n in range(1, len(cols))])
     hx, hy, hw, hh = HERO
     movies_loaded = ("String.IsEqual(Window(Home).Property(sd.loaded.hline),Window(Home).Property(sd.hline)) + "
                      "!Container(9110).IsUpdating")
     return f'''\t<expression name="Hub_InList">{in_list}</expression>
 \t<!-- the personal folders' names / art (helper: sd_hub), once a session, after Movies' line has loaded -->
-\t<variable name="Hub_DataPath"><value condition="String.IsEmpty(Window(Home).Property(sd.hub.loaded)) + String.IsEqual({SECTION},home) + {movies_loaded}">plugin://plugin.video.ppgrid/?mode=sd_hub&amp;s=$INFO[Window(Home).Property(sd.hub.stamp)]</value></variable>
+\t<variable name="Hub_ContinuePath"><value condition="String.IsEqual({SECTION},home) + {movies_loaded}">plugin://plugin.video.ppgrid/?mode=sd_continue&amp;s=$INFO[Window(Home).Property(sd.cw.stamp)]</value></variable>
+\t<variable name="Hub_DataPath"><value condition="String.IsEmpty(Window(Home).Property(sd.hub.loaded)) + String.IsEqual({SECTION},home) + {movies_loaded} + String.IsEqual(Window(Home).Property(sd.loaded.continue),Window(Home).Property(sd.cw.stamp)) + !Container(9940).IsUpdating">plugin://plugin.video.ppgrid/?mode=sd_hub&amp;s=$INFO[Window(Home).Property(sd.hub.stamp)]</value></variable>
 \t<include name="Home_HomePage">
 \t\t<control type="list" id="9938"><left>-20</left><top>-20</top><width>2</width><height>2</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content>$VAR[Hub_DataPath]</content></control>
 \t\t<control type="group">
@@ -258,7 +314,8 @@ def home_page(cols):
 \t\t\t<!-- the folder in focus: its name, its tabs, its hero -->
 \t\t\t<control type="label"><left>122</left><top>{LIST_TOP + TILE_H + 76}</top><width>950</width><height>64</height><aligny>center</aligny><font>disp_52</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Hub_SelLabel]</label></control>
 \t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 146}</top><width>940</width><height>100</height><font>semi_22</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$VAR[Hub_SelTabs]</label></control>
-\t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  open  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList]</visible></control>
+\t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  open  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList] + !{is_line(0)}</visible></control>
+\t\t\t<control type="label"><left>126</left><top>{LIST_TOP + TILE_H + 250}</top><width>940</width><height>30</height><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>OK  play from where you stopped  ·  ▲ ▼  collections</label><visible>$EXP[Hub_InList] + {is_line(0)}</visible></control>
 \t\t\t<control type="group"><visible>$EXP[Hub_HasHero]</visible>
 \t\t\t\t<control type="image"><left>{hx}</left><top>{hy}</top><width>{hw}</width><height>{hh}</height><texture diffuse="sd/tile_fill_{hw}x{hh}_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 \t\t\t\t<control type="image"><left>{hx}</left><top>{hy}</top><width>{hw}</width><height>{hh}</height><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture background="true" diffuse="sd/tile_fill_{hw}x{hh}_2x.png">$VAR[Hub_SelHero]</texture></control>
@@ -298,14 +355,42 @@ def build(cols):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<!-- GENERATED by tools/make_sd_hub.py - edit that script, not this file. Home\'s collections (see the script). -->',
            '<includes>']
-    out += variables(cols)
-    out.append(home_page(cols))
+    lines = [CONTINUE] + cols
+    out += variables(lines)
+    out.append(home_page(lines))
     out.append(f'''\t<!-- the grid's tab row (Custom_1158_PovGrid.xml): a Home folder's catalogs -->
 \t<include name="Hub_TabItems">
 {tab_row(cols)}
 \t</include>''')
     out.append('</includes>')
     return "\n".join(out) + "\n"
+
+
+TIMERS = SKIN / "Timers.xml"
+BEGIN, END = "\t<!-- BEGIN make_sd_hub.py -->\n", "\t<!-- END make_sd_hub.py -->\n"
+TIMER = """\t<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it once playback ends -->
+\t<timer>
+\t\t<name>sd_cw_refresh</name>
+\t\t<start reset="true">Player.HasMedia</start>
+\t\t<stop>!Player.HasMedia</stop>
+\t\t<onstop>SetProperty(sd.cw.stamp,$INFO[System.Time(hh:mm:ss)],home)</onstop>
+\t</timer>
+\t<!-- Home's play cover (PovCover): gone once it plays, or once POV has shown no window for ~3 s (backed out / gave up);
+\t     ~1 s once one of POV's windows has been up (sd.playcover.seen): its windows follow each other with no gap -->
+\t<timer>
+\t\t<name>sd_playcover_seen</name>
+\t\t<start>!String.IsEmpty(Window(Home).Property(sd.playcover)) + String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
+\t\t<onstart>SetProperty(sd.playcover.seen,1,home)</onstart>
+\t\t<stop>!String.IsEmpty(Window(Home).Property(sd.playcover.seen))</stop>
+\t</timer>
+\t<timer>
+\t\t<name>sd_playcover</name>
+\t\t<start reset="true">!String.IsEmpty(Window(Home).Property(sd.playcover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
+\t\t<stop>String.IsEmpty(Window(Home).Property(sd.playcover)) | Player.HasMedia | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml) | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]</stop>
+\t\t<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover,home)</onstop>
+\t\t<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover.seen,home)</onstop>
+\t</timer>
+"""
 
 
 def main():
@@ -315,6 +400,10 @@ def main():
         {"key": f["key"], "title": f["title"], "personal": f["personal"], "tabs": f["tabs"]} for f in c["folders"]]}
         for c in cols]}, indent=1, ensure_ascii=False))
     (SKIN / "Includes_HomeHub.xml").write_text(build(cols))
+    t = TIMERS.read_text()
+    if BEGIN in t:
+        t = t[:t.index(BEGIN)] + t[t.index(END) + len(END):]
+    TIMERS.write_text(t.replace("</timers>", BEGIN + TIMER + END + "</timers>"))
     native_n = sum(1 for c in cols for f in c["folders"] for t, cat, _l in f["tabs"] if native(t, cat))
     total = sum(len(f["tabs"]) for c in cols for f in c["folders"])
     print(f"wrote hub.json and Includes_HomeHub.xml: {len(cols)} collections, "

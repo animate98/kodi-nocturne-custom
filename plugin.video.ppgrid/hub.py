@@ -221,3 +221,75 @@ def xp_check():
     # sd_hub runs again the next time Home's tab shows (a new stamp, so Kodi doesn't reuse the old listing)
     HOME.clearProperty("sd.hub.loaded")
     HOME.setProperty("sd.hub.stamp", str(int(HOME.getProperty("sd.hub.stamp") or 0) + 1))
+
+
+# ---- continue watching ------------------------------------------------------------------------------------------
+def minutes_left(runtime, progress):
+    """'1h 05m left' / '5m left' from a runtime in minutes and a progress %"""
+    if not runtime:
+        return ""
+    m = max(1, round(runtime * (100 - float(progress or 0)) / 100))
+    return f"{m // 60}h {m % 60:02d}m left" if m >= 60 else f"{m}m left"
+
+
+def continue_items(limit=20):
+    """Trakt's paused playback (what Nuvio, POV and Trakt players save), newest first, one entry per film / show:
+    [ListItem] with the backdrop, how much is left, the episode, and POV's play link (POV resumes from Trakt)"""
+    import xbmcgui
+    from indexers import tmdb_api, trakt_api
+    from modules import settings
+    lang = settings.get_language()
+    data = trakt_api.trakt_playback_progress() or []
+    data.sort(key=lambda d: d.get("paused_at") or "", reverse=True)
+    out, seen = [], set()
+    for d in data:
+        kind = d.get("type")
+        try:
+            if kind == "movie":
+                tmdb = d["movie"]["ids"].get("tmdb")
+                if not tmdb or ("m", tmdb) in seen:
+                    continue
+                seen.add(("m", tmdb))
+                meta = tmdb_api.movie_details(tmdb, lang) or {}
+                title = meta.get("title") or d["movie"].get("title", "")
+                runtime = meta.get("runtime") or d["movie"].get("runtime")
+                path = f"plugin://plugin.video.pov/?mode=play_media&mediatype=movie&tmdb_id={tmdb}"
+                li = xbmcgui.ListItem(title)
+                props = {"kind": "movie", "sxe": "", "eptitle": "", "year": str(d["movie"].get("year") or "")}
+            elif kind == "episode":
+                tmdb = d["show"]["ids"].get("tmdb")
+                if not tmdb or ("s", tmdb) in seen:
+                    continue
+                seen.add(("s", tmdb))
+                meta = tmdb_api.tvshow_details(tmdb, lang) or {}
+                ep = d["episode"]
+                s, e = ep.get("season"), ep.get("number")
+                if not s:
+                    continue
+                runtime = ep.get("runtime") or (meta.get("episode_run_time") or [0])[0] or 0
+                title = meta.get("name") or d["show"].get("title", "")
+                path = f"plugin://plugin.video.pov/?mode=play_media&mediatype=episode&tmdb_id={tmdb}&season={s}&episode={e}"
+                li = xbmcgui.ListItem(title)
+                props = {"kind": "episode", "sxe": f"S{s} E{e}", "eptitle": ep.get("title") or "", "year": ""}
+            else:
+                continue
+        except Exception:
+            continue
+        progress = float(d.get("progress") or 0)
+        backdrop = meta.get("backdrop_path")
+        poster = meta.get("poster_path")
+        art = f"https://image.tmdb.org/t/p/w780{backdrop}" if backdrop else (f"https://image.tmdb.org/t/p/w500{poster}" if poster else "")
+        li.setArt({"thumb": art, "icon": art, "fanart": f"https://image.tmdb.org/t/p/w1280{backdrop}" if backdrop else ""})
+        left = minutes_left(runtime, progress)
+        # for Home's preview (the same properties a collection's folder has): a line of details and the backdrop
+        details = "  ·  ".join(x for x in (props["sxe"], props["eptitle"], left) if x)
+        props["poster"] = f"https://image.tmdb.org/t/p/w500{poster}" if poster else ""
+        props["facts"] = "  ·  ".join(x for x in (props["sxe"], props["eptitle"], props["year"]) if x)
+        props.update({"tmdb": str(tmdb), "progress": str(int(progress)), "p20": str(max(1, min(20, round(progress / 5)))),
+                      "left": left, "path": path, "tabs": details,
+                      "hero": f"https://image.tmdb.org/t/p/w1280{backdrop}" if backdrop else ""})
+        li.setProperties(props)
+        out.append((path, li, False))
+        if len(out) >= limit:
+            break
+    return out

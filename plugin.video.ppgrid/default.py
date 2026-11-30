@@ -266,6 +266,20 @@ def sd_hub(handle, params):
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
+def sd_continue(handle, params):
+    """Home's Continue Watching line: Trakt's paused playback (hub.continue_items); marks sd.loaded.continue"""
+    import hub
+    import xbmcgui
+    try:
+        items = hub.continue_items()
+    except Exception:
+        items = []
+    xbmcplugin.addDirectoryItems(handle, items)
+    xbmcplugin.setContent(handle, "videos")
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    xbmcgui.Window(10000).setProperty("sd.loaded.continue", params.get("s", "1"))
+
+
 def sd_xp_check(handle, params):
     """the settings' "Check the link" button (RunPlugin; closes cleanly if opened as a folder instead)"""
     import hub
@@ -275,7 +289,8 @@ def sd_xp_check(handle, params):
 
 
 SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
-             "sd_hub": sd_hub, "sd_xp_check": sd_xp_check}
+             "sd_hub": sd_hub, "sd_xp_check": sd_xp_check,
+             "sd_continue": sd_continue}
 
 ROUTES = {
     "build_movie_list": ("menus.movies", "Menu"),

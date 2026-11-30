@@ -3,11 +3,15 @@
 <includes>
 	<variable name="St_Details">
 		<!-- custom (POV): this film from TMDb through the grid helper; its lines load one at a time -->
-		<value condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;tag=st</value>
+		<value condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEmpty(ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_station&amp;tmdb_id=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=st</value>
+	</variable>
+	<!-- custom (POV): series or film for the grid helper; TMDb numbers the two separately -->
+	<variable name="St_Media">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">tvshows</value>
+		<value>movies</value>
 	</variable>
 	<expression name="St_Match">String.IsEqual(Container(9601).ListItem.Property(sd.tmdb),ListItem.UniqueID(tmdb)) + !String.IsEmpty(ListItem.UniqueID(tmdb))</expression>
 	<variable name="St_Up">
-		<value condition="$EXP[St_Match] + String.IsEqual(ListItem.DBType,tvshow)">$INFO[Container(9601).ListItem.Property(studio.0)]</value>
 		<value condition="$EXP[St_Match]">$INFO[Container(9601).ListItem.Property(director.0)]</value>
 		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Studio]</value>
 		<value>$INFO[ListItem.Director]</value>
@@ -90,13 +94,13 @@
 	<variable name="St_Path_p2_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[St_Cast2Q]%5D%7D$VAR[St_Excl]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
 	<variable name="St_Path_p3_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[St_Cast3Q]%5D%7D$VAR[St_Excl]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
 	<variable name="St_Path_up">
-		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.st),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=dir&amp;id=$INFO[Container(9601).ListItem.Property(director.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;tag=stup</value>
+		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.st),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=dir&amp;id=$INFO[Container(9601).ListItem.Property(director.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stup</value>
 	</variable>
 	<variable name="St_Path_right">
-		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stup),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9601).ListItem.Property(cast.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;tag=stright</value>
+		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stup),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9601).ListItem.Property(cast.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stright</value>
 	</variable>
 	<variable name="St_Path_left">
-		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stdown),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9601).ListItem.Property(cast.1.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;tag=stleft</value>
+		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stdown),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=cast&amp;id=$INFO[Container(9601).ListItem.Property(cast.1.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stleft</value>
 	</variable>
 	<variable name="St_Path_p1">
 		<value></value>
@@ -108,7 +112,7 @@
 		<value></value>
 	</variable>
 	<variable name="St_Path_down">
-		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stright),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=yg&amp;year=$INFO[Container(9601).ListItem.Property(year)]&amp;genre=$INFO[Container(9601).ListItem.Property(genre.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;tag=stdown</value>
+		<value condition="$EXP[St_Match] + String.IsEqual(Window(Home).Property(sd.loaded.stright),ListItem.UniqueID(tmdb))">plugin://plugin.video.ppgrid/?mode=sd_line&amp;kind=yg&amp;year=$INFO[Container(9601).ListItem.Property(year)]&amp;genre=$INFO[Container(9601).ListItem.Property(genre.0.id)]&amp;exclude=$INFO[ListItem.UniqueID(tmdb)]&amp;media=$VAR[St_Media]&amp;tag=stdown</value>
 	</variable>
 	<variable name="St_Name_up"><value>$VAR[St_Up]</value></variable>
 	<variable name="St_Name_right"><value>$VAR[St_Cast0]</value></variable>
@@ -118,6 +122,7 @@
 		<value>$INFO[ListItem.Year]</value>
 	</variable>
 	<variable name="St_KindUp">
+		<value condition="$EXP[St_Match] + String.IsEqual(ListItem.DBType,tvshow)">creator</value>
 		<value condition="String.IsEqual(ListItem.DBType,tvshow)">network</value>
 		<value>director</value>
 	</variable>
@@ -195,16 +200,12 @@
 		<control type="button" id="11"><left>-3000</left><top>-3000</top><width>10</width><height>10</height><texturefocus /><texturenofocus /><label></label></control>
 	</include>
 	<include name="St_Top">
-		<control type="image">
-			<left>64</left><top>66</top><width>44</width><height>44</height>
-			<texture>sd/wordmark.png</texture>
-		</control>
-		<control type="label">
-			<left>122</left><top>64</top><width>290</width><height>48</height>
-			<font>xb_28</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny>
-			<label>$LOCALIZE[31024]</label>
-		</control>
-		<control type="grouplist"><left>420</left><top>72</top><width>1160</width><height>36</height>
+		<!-- custom: no wordmark. Over the map, the map's own route bar (Includes_Route.xml, display only: nothing here
+		     moves the focus onto it); opened from elsewhere (Home, a grid, Search) there is no journey, so a plain
+		     Start -> this film, starting at the poster's left edge (Start's dot at 67, the ring's edge) -->
+		<control type="group"><visible>Window.IsVisible(1160)</visible><include>Map_Route</include></control>
+		<control type="grouplist"><left>65</left><top>72</top><width>1415</width><height>36</height>
+		<visible>!Window.IsVisible(1160)</visible>
 		<orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="group"><width>30</width><height>36</height><control type="image">
 			<left>2</left><top>6</top><width>24</width><height>24</height>

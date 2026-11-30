@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- custom: POV's Up Next pop-up (and its "Skip intro?" / "Still watching?" questions, same window) in Six Degrees'
+	look: a card in the bottom-right corner with the next episode's still, its name and Play / Stop. Back hides it
+	(the next episode still follows when this one ends). POV's buttons: next_ep 11 play / 12 cancel (stop the queue)
+	/ 10 close; the questions 11 yes / 10 no. tikiskins.thumb and .ep_name come from scripts/pov_patch.py.
+	Hand-written; tools/make_sd_4k.py draws the per-size textures it names. -->
+<window>
+	<defaultcontrol always="true">11</defaultcontrol>
+	<controls>
+		<control type="group">
+			<left>976</left><top>754</top><width>880</width><height>262</height>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="fade" start="0" end="100" time="300" tween="cubic" easing="out"/>
+				<effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="fade" start="100" end="0" time="200"/>
+			</animation>
+			<control type="image"><left>0</left><top>0</top><width>880</width><height>262</height><texture colordiffuse="$VAR[C_ground]">sd/rr20_880x262_2x.png</texture></control>
+			<!-- the still (16:9) -->
+			<control type="image"><left>24</left><top>24</top><width>380</width><height>214</height><texture diffuse="sd/tile_fill_380x214_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
+			<control type="image"><left>24</left><top>24</top><width>380</width><height>214</height><aspectratio>stretch</aspectratio><fadetime>200</fadetime><texture background="true" diffuse="sd/tile_fill_380x214_2x.png">$INFO[Window.Property(tikiskins.thumb)]</texture></control>
+			<!-- text -->
+			<control type="label">
+				<left>436</left><top>26</top><width>412</width><height>30</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor>
+				<label>$VAR[UpNext_Kicker]</label>
+			</control>
+			<control type="textbox">
+				<left>436</left><top>60</top><width>412</width><height>76</height><font>xb_28</font><textcolor>$VAR[C_ink]</textcolor>
+				<label>$VAR[UpNext_Title]</label>
+				<autoscroll>false</autoscroll>
+			</control>
+			<control type="label">
+				<left>436</left><top>136</top><width>412</width><height>30</height><font>reg_22</font><textcolor>$VAR[C_ink2]</textcolor>
+				<label>$VAR[UpNext_Sub]</label>
+			</control>
+			<control type="progress" id="5000">
+				<left>436</left><top>176</top><width>412</width><height>6</height>
+				<texturebg border="3,0,3,0" colordiffuse="$VAR[C_hair_strong]">sd/line_h6.png</texturebg>
+				<midtexture border="3,0,3,0" colordiffuse="$VAR[C_ink]">sd/line_h6.png</midtexture>
+				<lefttexture/><righttexture/><overlaytexture/>
+				<reveal>true</reveal>
+			</control>
+			<control type="grouplist">
+				<left>436</left><top>194</top><width>412</width><height>48</height>
+				<orientation>horizontal</orientation><itemgap>16</itemgap><usecontrolwidth>true</usecontrolwidth>
+				<control type="button" id="11">
+					<width>180</width><height>48</height>
+					<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
+					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
+					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
+					<label>$VAR[UpNext_Yes]</label>
+				</control>
+				<control type="button" id="12">
+					<visible>String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)</visible>
+					<width>180</width><height>48</height>
+					<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
+					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
+					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
+					<label>Stop</label>
+					<!-- POV's 12 only drops the next episode; Stop also ends this one -->
+					<onclick>PlayerControl(Stop)</onclick>
+				</control>
+				<control type="button" id="10">
+					<visible>!String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)</visible>
+					<width>180</width><height>48</height>
+					<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
+					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
+					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
+					<label>$VAR[UpNext_No]</label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

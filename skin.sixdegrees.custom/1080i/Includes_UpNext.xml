@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- custom: the words on POV's Up Next card (1080i/episodes.xml). The same window asks "Skip intro?" and
+	"Still watching?" (tikiskins.nextep_function skip_intro / confirm). -->
+<includes>
+	<variable name="UpNext_Kicker">
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),skip_intro)">Intro</value>
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),confirm)">Next up</value>
+		<value>Up next · in $INFO[Player.TimeRemaining(mm:ss)]</value>
+	</variable>
+	<variable name="UpNext_Title">
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),skip_intro)">Skip the intro?</value>
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),confirm)">Still watching?</value>
+		<value condition="!String.IsEmpty(Window.Property(tikiskins.ep_name))">$INFO[Window.Property(tikiskins.ep_name)]</value>
+		<value>$INFO[Window.Property(tikiskins.title)]</value>
+	</variable>
+	<variable name="UpNext_Sub">
+		<value condition="!String.IsEmpty(Window.Property(tikiskins.show))">$INFO[Window.Property(tikiskins.show)] · $INFO[Window.Property(tikiskins.nextep_episode)]</value>
+		<value>$INFO[Window.Property(tikiskins.nextep_episode)]</value>
+	</variable>
+	<variable name="UpNext_Yes">
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),skip_intro)">Skip intro</value>
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),confirm)">Keep going</value>
+		<value>Play now</value>
+	</variable>
+	<variable name="UpNext_No">
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),skip_intro)">Not now</value>
+		<value>Stop here</value>
+	</variable>
+</includes>

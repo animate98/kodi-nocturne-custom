@@ -23,7 +23,9 @@ rm -rf "$TMP"
 # only the deployed skin's keymaps (as its scripts/install_keymap.py keeps them): Passe-partout's OK router opens its
 # window 1160, which in Six Degrees is the map
 case "$SKIN" in
-  skin.sixdegrees.custom) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/nocturne_ok.xml' ;;
+  skin.sixdegrees.custom) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/nocturne_ok.xml'
+    # Back on POV's Resume question -> the copies list (also run once per session by install_keymap.py)
+    ssh -o BatchMode=yes "root@$HOST" "python3 /storage/.kodi/addons/$SKIN/scripts/pov_patch.py >/dev/null || true" ;;
   skin.passepartout.custom) ssh -o BatchMode=yes "root@$HOST" 'rm -f /storage/.kodi/userdata/keymaps/sixdegrees_home.xml' ;;
 esac
 ssh -o BatchMode=yes "root@$HOST" 'systemctl restart kodi'

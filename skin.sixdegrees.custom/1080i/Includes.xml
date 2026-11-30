@@ -12,6 +12,7 @@
 	<include file="Includes_Animations.xml"/>
 	<include file="Includes_Common.xml"/>
 	<include file="Includes_Dialogs.xml"/>
+	<include file="Includes_UpNext.xml"/>
 	<include file="Includes_Settings.xml"/>
 	<include file="Includes_Views.xml"/>
 	<include file="Includes_Home.xml"/>

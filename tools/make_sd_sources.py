@@ -36,7 +36,10 @@ def C(name):
 
 # ---- geometry (the station page: ring 64,162 358x523 / poster 78,176 330x495; text column from 480) ----------
 COL, COL_W = 480, 1376
-ROW_H, LIST_TOP, ROWS = 96, 380, 6
+ROW_H, LIST_TOP, ROWS = 96, 380, 7
+# The picker and the loading screen on their own (not over the station page) sit UP higher: no wordmark or route
+# bar, more room for copies. The geometry above stays the station page's; a slide moves the lot up.
+UP = 104
 DOT_X = 12                       # the line's dots, relative to the row
 CARD_X = 52                      # the selected copy's card starts right of the line
 SCALE = 1.12                     # badge widths: caps_20 is a little wider than Passe-partout's cap_16
@@ -103,7 +106,7 @@ def logo_strip(left, top, on):
 FULL = "!String.IsEmpty(ListItem.Property(tikiskins.perform_full_search))"
 
 
-def row(on):
+def row(on, lid=2000):
     ink = C("on_ink") if on else C("ink")
     body = C("on_ink") if on else C("body")
     soft = C("on_ink") if on else C("ink2")
@@ -116,8 +119,10 @@ def row(on):
     if on:
         dot += (f'\t\t\t\t\t<control type="image"><left>{DOT_X + 7}</left><top>{ROW_H // 2 - 6}</top><width>12</width><height>12</height>'
                 f'<texture colordiffuse="{C("l_lead")}">sd/disc_14.png</texture></control>\n')
-    line = (f'\t\t\t\t\t<control type="image"><left>{DOT_X + 10}</left><top>0</top><width>6</width><height>{ROW_H}</height>'
-            f'<texture colordiffuse="{C("l_lead")}">common/white.png</texture></control>\n')
+    line = (f'\t\t\t\t\t<control type="image"><left>{DOT_X + 10}</left><top>0</top><width>6</width><height>{ROW_H // 2}</height>'
+            f'<texture colordiffuse="{C("l_lead")}">common/white.png</texture><visible>!Integer.IsEqual(ListItem.CurrentItem,1)</visible></control>\n'
+            f'\t\t\t\t\t<control type="image"><left>{DOT_X + 10}</left><top>{ROW_H // 2}</top><width>6</width><height>{ROW_H - ROW_H // 2}</height>'
+            f'<texture colordiffuse="{C("l_lead")}">common/white.png</texture><visible>!Integer.IsEqual(ListItem.CurrentItem,Container({lid}).NumItems)</visible></control>\n')
     return f"""{line}{card}{dot}\t\t\t\t\t<control type="group">
 \t\t\t\t\t\t<visible>!{FULL}</visible>
 \t\t\t\t\t\t<control type="label"><left>{CARD_X + 32}</left><top>12</top><width>170</width><height>42</height><aligny>center</aligny><font>xb_30</font><textcolor>{ink}</textcolor><label>$INFO[ListItem.Property(tikiskins.quality)]</label></control>
@@ -142,22 +147,23 @@ def results_list(lid, style):
 \t\t\t<scrolltime tween="cubic" easing="out">260</scrolltime>
 \t\t\t<visible>String.StartsWith(Window.Property(tikiskins.window_style),{style})</visible>
 \t\t\t<itemlayout width="{COL_W}" height="{ROW_H}">
-{row(False)}
+{row(False, lid)}
 \t\t\t</itemlayout>
 \t\t\t<focusedlayout width="{COL_W}" height="{ROW_H}">
-{row(True)}
+{row(True, lid)}
 \t\t\t</focusedlayout>
 \t\t</control>"""
 
 
 def ring(poster, title):
-    """The station page's poster in its ring (St_Poster), same place and size: 5 px ring, 6 px gap, radii 17 / 12 / 6."""
+    """(No fade-in: these windows open one after another over the same poster, and a fade dimmed it each time.)
+    The station page's poster in its ring (St_Poster), same place and size: 5 px ring, 6 px gap, radii 17 / 12 / 6."""
     return f"""\t\t<control type="image"><left>-8</left><top>112</top><width>502</width><height>667</height><texture border="100" colordiffuse="{C('shadow')}">sd/shadow_big.png</texture></control>
 \t\t<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture border="22" colordiffuse="{C('ground')}">sd/ring_card_fill.png</texture></control>
 \t\t<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture border="22" colordiffuse="{C('ink')}">sd/ring_card.png</texture></control>
 \t\t<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><texture diffuse="sd/mask_330x495.png" colordiffuse="{C('wash')}">common/white.png</texture></control>
 \t\t<control type="label"><left>98</left><top>196</top><width>290</width><height>160</height><font>xb_28</font><textcolor>{C('ink2')}</textcolor><align>left</align><aligny>top</aligny><label>{title}</label><wrapmultiline>true</wrapmultiline></control>
-\t\t<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_330x495.png">{poster}</texture></control>"""
+\t\t<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture background="true" diffuse="sd/mask_330x495.png">{poster}</texture></control>"""
 
 
 def title(label, probe_id):
@@ -185,11 +191,13 @@ def loading_view():
 \t\t\t</control>"""
 
 
+CLOCK = (f'\t\t<control type="label"><left>1500</left><top>64</top><width>356</width><height>48</height><font>xb_30</font>'
+         f'<textcolor>{C("ink")}</textcolor><align>right</align><label>$INFO[System.Time]</label></control>')
+
+
 def page(cap, title_label, facts_label, poster, probe):
-    return f"""\t\t<include>SD_Background</include>
-\t\t<include>SD_BrandAndClock</include>
-\t\t<include>SD_RouteBar</include>
-{ring(poster, title_label)}
+    """the page's own picture (background and clock outside the moving group: see main)"""
+    return f"""{ring(poster, title_label)}
 {caption(cap)}
 {title(title_label, probe)}
 {facts(facts_label)}"""
@@ -197,7 +205,9 @@ def page(cap, title_label, facts_label, poster, probe):
 
 # ---- the hand-off from the station page -------------------------------------------------------------------------
 MORPH = ("[String.IsEqual(Window(Home).Property(pp.play),1) | String.IsEqual(Window(Home).Property(pp.hold),1)"
-         " | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)] + !Player.HasMedia")
+         " | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)] + !Player.HasMedia"
+         # only over the station page: played from elsewhere (Home's Continue Watching), POV's windows draw themselves
+         " + Window.IsVisible(movieinformation)")
 
 
 def morph_includes():
@@ -217,6 +227,31 @@ def morph_includes():
 \t</include>"""
 
 
+def cover_include():
+    """Home's cover while POV plays something chosen on Home (Continue Watching): POV closes a window a moment
+    before it opens the next, and without the station page underneath Home showed through for a few frames. The
+    cover is POV's loading screen as it looks on its own (UP higher), from sd.cw.* (set by the tile); it stays until
+    playback starts or POV has shown nothing for a few seconds (Timers.xml: sd_playcover, tools/make_sd_hub.py)."""
+    H = "Window(Home).Property"
+    return f"""\t<include name="PovCover">
+\t\t<control type="group">
+\t\t\t<visible>!String.IsEmpty({H}(sd.playcover)) + !Player.HasMedia</visible>
+\t\t<include>SD_Background</include>
+{CLOCK}
+\t\t<control type="group">
+\t\t<animation effect="slide" start="0,0" end="0,-{UP}" time="0" condition="true">Conditional</animation>
+{ring(f"$INFO[{H}(sd.cw.poster)]", f"$INFO[{H}(sd.cw.title)]")}
+{title(f"$INFO[{H}(sd.cw.title)]", 9703)}
+\t\t<control type="group"><visible>!Window.IsVisible(progress_media.xml) + !Window.IsVisible(sources_results.xml)</visible>
+{caption("Station  ·  looking for copies")}
+{facts(f"$INFO[{H}(sd.cw.facts)]")}
+{loading_view()}
+\t\t</control>
+\t\t</control>
+\t\t</control>
+\t</include>"""
+
+
 def main():
     W = "Window.Property"
     results = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -228,9 +263,15 @@ def main():
 	<onunload>ClearProperty(pp.play,home)</onunload>
 	<onunload>ClearProperty(pp.hold,home)</onunload>
 	<controls>
+\t\t<include>SD_Background</include>
+{CLOCK}
+\t\t<control type="group">
+\t\t<animation effect="slide" start="0,0" end="0,-{UP}" time="0" condition="true">Conditional</animation>
+\t\t<!-- opened over the station page: from its places up to these -->
+\t\t<animation type="WindowOpen" condition="Window.IsVisible(movieinformation) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="slide" start="0,{UP}" end="0,0" time="320" tween="cubic" easing="out"/></animation>
 {page("Station  ·  choose a copy", f"$INFO[{W}(tikiskins.title)]",
       f"$INFO[{W}(tikiskins.total_results),, copies]$INFO[{W}(tikiskins.scrape_time),  ·  found in , s]  ·  best first",
-      f"$INFO[{W}(tikiskins.poster)]", 9701)}
+      "$VAR[PovPoster_results]", 9701)}
 \t\t<control type="group">
 \t\t\t<animation effect="fade" start="100" end="0" time="200" delay="300">WindowOpen</animation>
 {loading_view()}
@@ -245,6 +286,7 @@ def main():
 \t\t\t\t<label>$INFO[Container(2000).CurrentItem]$INFO[Container(2000).NumItems, of ]</label>
 \t\t\t\t<visible>Control.IsVisible(2000)</visible>
 \t\t\t</control>
+\t\t</control>
 \t\t</control>
 \t</controls>
 </window>
@@ -270,7 +312,14 @@ def main():
 	<controls>
 \t\t<control type="group">
 \t\t\t<visible>!$EXP[PovMorph]</visible>
-{page("Station  ·  looking for copies", f"$INFO[{P}.title)]", f"$INFO[{P}.year)]", f"$INFO[{P}.poster)]", 9702)}
+\t\t\t<include>SD_Background</include>
+{CLOCK}
+\t\t</control>
+\t\t<control type="group">
+\t\t<animation effect="slide" start="0,0" end="0,-{UP}" time="0" condition="!$EXP[PovMorph]">Conditional</animation>
+\t\t<control type="group">
+\t\t\t<visible>!$EXP[PovMorph]</visible>
+{page("Station  ·  looking for copies", f"$INFO[{P}.title)]", f"$INFO[{P}.year)]", "$VAR[PovPoster_progress]", 9702)}
 \t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for copies…</label><visible>!String.IsEqual({P}.buttons),true)</visible></control>
 \t\t\t<control type="image"><left>{COL}</left><top>456</top><width>{COL_W}</width><height>8</height><texture border="4,0,4,0" colordiffuse="{C('hair')}">sd/line_h8.png</texture><visible>!String.IsEqual({P}.buttons),true)</visible></control>
 \t\t</control>
@@ -291,6 +340,7 @@ def main():
 {pill(10, f"$INFO[{P}.true_button)]", 0)}
 {pill(11, f"$INFO[{P}.false_button)]", 320)}
 \t\t</control>
+\t\t</control>
 \t</controls>
 </window>
 """
@@ -300,6 +350,10 @@ def main():
 <includes>
 {variables()}
 {morph_includes()}
+{cover_include()}
+\t<!-- POV's windows over Home's cover: the cover's poster (already loaded, so no empty card while it loads) -->
+\t<variable name="PovPoster_results"><value condition="!String.IsEmpty(Window(Home).Property(sd.playcover))">$INFO[Window(Home).Property(sd.cw.poster)]</value><value>$INFO[Window.Property(tikiskins.poster)]</value></variable>
+\t<variable name="PovPoster_progress"><value condition="!String.IsEmpty(Window(Home).Property(sd.playcover))">$INFO[Window(Home).Property(sd.cw.poster)]</value><value>$INFO[Window.Property(tikiskins.source_progress.poster)]</value></variable>
 </includes>
 """
     (OUT / "sources_results.xml").write_text(results)

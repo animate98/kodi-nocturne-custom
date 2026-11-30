@@ -32,7 +32,14 @@ station page's Play runs POV and turns into the loading view, then POV's source 
 `tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy). The OSD's Player stats page
 (`tools/make_sd_stats.py`) shows live numbers that `scripts/stats.py` reads from the box while it is open: the
 decoder's bitrate over the last minute, frames and drops, the HDMI output and what the TV supports, Wi-Fi and the
-system.
+system. Home's Continue Watching line is your Trakt playback progress. POV's Up Next pop-up is a card in the
+bottom-right corner (`1080i/episodes.xml`): the next episode's still and name, Play now / Stop; Back hides it.
+
+`scripts/pov_patch.py` makes a few small edits to POV's own files (POV 6.11 only; it changes nothing when the lines
+differ, and a POV update replaces them): Back on Resume / Start over returns to the copies list on the chosen copy;
+Up Next ignores a credits time of 0 (the credits databases' "no data"), so it no longer opens at the start of an
+episode; stopping an episode yourself drops the queued next one (it played in a loop); and the Up Next card gets the
+next episode's still. The skin runs it once per Kodi session, and `deploy.sh` runs it too.
 
 ## Layout
 

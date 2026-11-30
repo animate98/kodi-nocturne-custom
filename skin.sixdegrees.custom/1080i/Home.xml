@@ -24,6 +24,7 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.hline))">SetProperty(sd.hline,0,home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.hline.tv))">SetProperty(sd.hline.tv,100,home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(sd.hline.hub))">SetProperty(sd.hline.hub,0,home)</onload>
+	<onload condition="String.IsEmpty(Window(Home).Property(sd.cw.stamp))">SetProperty(sd.cw.stamp,0,home)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(sixdegrees.section),home)">SetFocus(9939)</onload>
 	<onload>SetProperty(sixdegrees.reload,$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<onload>ClearProperty(sixdegrees.homeinit,home)</onload>
@@ -45,5 +46,6 @@
 		<include>CustomRows_Probes</include>
 		<include>Home_NowPlaying</include>
 		<include>Home_TopBar</include>
+		<include>PovCover</include>
 	</controls>
 </window>
