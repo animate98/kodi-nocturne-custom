@@ -112,7 +112,7 @@ def xp_ids(typ, cat, page):
     return out
 
 
-from hub_rules import native  # noqa: E402  (the TMDb / Trakt mapping)
+from hub_rules import folder_service, native  # noqa: E402  (the TMDb / Trakt mapping; streaming services)
 
 
 def available(typ, cat):
@@ -184,16 +184,6 @@ GROUNDS = {"day": (0xF4, 0xF4, 0xF1), "night": (0x16, 0x17, 0x1B)}
 CONTRAST = 3.0
 
 
-def folder_service(fo):
-    """'netflix' for a folder whose catalogs are a streaming service's (streaming_netflix_movies, ...)"""
-    from hub_rules import LOGO_NETWORK
-    for _t, cat, _l in fo.get("tabs", []):
-        m = re.match(r"streaming_([a-z]+?)_(?:latest_|toprated_|originals_)?(?:movies|series)$", cat)
-        if m and m.group(1) in LOGO_NETWORK:
-            return m.group(1)
-    return ""
-
-
 def _lum(c):
     def ch(v):
         v /= 255
@@ -241,7 +231,8 @@ def _fit(img, ground):
 
 def service_logo(svc):
     """logos/<svc>_day.png and _night.png (TMDb's network logo, fitted to each ground); their shared prefix, or ''.
-    Made once; a failed try isn't repeated this Kodi session"""
+    Made once; a failed try isn't repeated this Kodi session. '' (no Pillow, or TMDb failed): the grid falls back to
+    Xperience's white logo for the service (its tile's xplogo), tinted to the theme"""
     from hub_rules import LOGO_NETWORK
     base = os.path.join(LOGOS, svc)
     if os.path.exists(base + "_night.png") and os.path.exists(base + "_day.png"):
@@ -250,8 +241,16 @@ def service_logo(svc):
         return ""
     HOME.setProperty(f"sd.logo.tried.{svc}", "1")
     try:
-        from indexers import tmdb_api
         from PIL import Image
+    except ImportError:
+        # Kodi without Pillow (Android, Windows, macOS...): the grid shows Xperience's white logo instead, tinted
+        if not HOME.getProperty("sd.logo.nopil"):
+            HOME.setProperty("sd.logo.nopil", "1")
+            import xbmc
+            xbmc.log("Grid helper: no Pillow here, the streaming folders use Xperience's logos", xbmc.LOGINFO)
+        return ""
+    try:
+        from indexers import tmdb_api
         import io
         net = tmdb_api.get_tmdb(f"/3/network/{LOGO_NETWORK[svc]}") or {}
         path = net.get("logo_path")
@@ -280,7 +279,7 @@ def sd_hub():
     for c in hub()["collections"]:
         for fo in c["folders"]:
             if not fo.get("personal"):
-                svc = folder_service(fo)
+                svc = folder_service(fo["tabs"])
                 HOME.setProperty(f"sd.hub.{fo['key']}.logo", service_logo(svc) if svc else "")
                 continue
             typ, cat = fo["tabs"][0][0], fo["tabs"][0][1]

@@ -20,7 +20,9 @@ tabs: Home, Movies (where Kodi starts) and Series. The Home tab shows your colle
 export (`tools/make_sd_hub.py`, data in `tools/data/`): each collection is a line of folder tiles, and a folder opens
 the grid with its catalogs as tabs. A streaming service's folder shows that service's logo at the top: the grid helper
 fetches it from TMDb once and keeps a day and a night version on the box (`addon_data/plugin.video.ppgrid/logos`,
-never in the repo), with any part too dark or too pale for the theme recoloured; without one, the folder's name. A catalog that maps onto TMDb / Trakt is built from POV's own calls
+never in the repo), with any part too dark or too pale for the theme recoloured; where that can't be made (Kodi without
+Pillow, e.g. on Android) or TMDb has none (Shudder), Xperience's white logo tinted to the theme; else the folder's
+name. A catalog that maps onto TMDb / Trakt is built from POV's own calls
 (`plugin.video.ppgrid/hub_rules.py`); the rest come from your Xperience add-on. Its link (it carries a token) stays on
 the box: Add-ons → My add-ons → Video add-ons → Passe-partout grid helper → Configure → "Xperience link", then
 "Check the link and refresh Home" (an older `addon_data/plugin.video.ppgrid/xperience.url` file still works). Without a

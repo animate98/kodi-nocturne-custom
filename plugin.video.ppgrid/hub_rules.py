@@ -16,6 +16,22 @@ NETWORK = {"netflix": 213, "prime": 1024, "disney": 2739, "hbo": 3186, "apple": 
            "peacock": 3353}
 # the streaming services' TMDb networks, for the grid's header logo (hub.service_logo); Shudder has none on TMDb
 LOGO_NETWORK = {**NETWORK, "crunchyroll": 1112, "mgm": 6219, "discovery": 4353}
+
+
+def streaming_service(tabs):
+    """'netflix' for a folder whose catalogs ([type, catalogId, label], ...) are a streaming service's
+    (streaming_netflix_movies, ...); '' otherwise"""
+    for tab in tabs:
+        m = re.match(r"streaming_([a-z]+?)_(?:latest_|toprated_|originals_)?(?:movies|series)$", tab[1])
+        if m:
+            return m.group(1)
+    return ""
+
+
+def folder_service(tabs):
+    """the streaming service, when TMDb has its logo (LOGO_NETWORK); '' otherwise"""
+    svc = streaming_service(tabs)
+    return svc if svc in LOGO_NETWORK else ""
 COMPANY = {"a24": 41077, "pixar": 3, "ghibli": 10342, "lucasfilm": 1, "warner": 174,
            "blumhouse": 3172, "universal": 33, "sony": 34, "paramount": 4, "marvel": 420}
 MOVIE_GENRE = {"action": 28, "comedy": 35, "drama": 18, "scifi": 878, "horror": 27, "crime": 80, "fantasy": 14,

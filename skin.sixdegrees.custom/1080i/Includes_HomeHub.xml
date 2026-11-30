@@ -295,6 +295,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -375,6 +376,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Kids Top 10 Movies  ·  Kids Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.netflix.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f0.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.netflix.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_netflix_movies</property>
 					<property name="tx0"></property>
@@ -425,6 +427,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Prime Top 10 Movies  ·  Prime Top 10 Series  ·  Latest Prime Movies  ·  Latest Prime Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.prime_video.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f1.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.prime_video.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_prime_movies</property>
 					<property name="tx0"></property>
@@ -475,6 +478,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.disney_plus.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f2.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.disney_plus.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_disney_movies</property>
 					<property name="tx0"></property>
@@ -525,6 +529,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.hbo_max.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f3.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.hbo_max.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_hbo_movies</property>
 					<property name="tx0"></property>
@@ -575,6 +580,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.apple_tv_plus.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f4.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.apple_tv_plus.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_apple_movies</property>
 					<property name="tx0"></property>
@@ -625,6 +631,7 @@
 					<property name="tabs">Popular Movies  ·  Popular Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.paramount_plus.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f5.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.paramount_plus.logo.webp?v=10</property>
 					<property name="t0">Popular Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_paramount_movies</property>
 					<property name="tx0">1</property>
@@ -675,6 +682,7 @@
 					<property name="tabs">Popular Movies  ·  Popular Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.hulu.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f6.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.hulu.logo.webp?v=10</property>
 					<property name="t0">Popular Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_hulu_movies</property>
 					<property name="tx0"></property>
@@ -725,6 +733,7 @@
 					<property name="tabs">Popular Movies  ·  Popular Series  ·  Top 10 Movies  ·  Top 10 Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series  ·  Originals</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.peacock.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f7.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.peacock.logo.webp?v=10</property>
 					<property name="t0">Popular Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_peacock_movies</property>
 					<property name="tx0"></property>
@@ -774,7 +783,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_shudder_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top 10  ·  Latest Movies  ·  Latest Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.shudder.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.shudder.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_shudder_movies</property>
 					<property name="tx0"></property>
@@ -825,6 +835,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Top 10  ·  Latest Movies  ·  Latest Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.crunchyroll.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f9.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.crunchyroll.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_crunchyroll_movies</property>
 					<property name="tx0"></property>
@@ -875,6 +886,7 @@
 					<property name="tabs">Movies  ·  Latest</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.mgm_plus.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f10.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.mgm_plus.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_mgm_movies</property>
 					<property name="tx0">1</property>
@@ -925,6 +937,7 @@
 					<property name="tabs">Movies  ·  Series  ·  Top 10  ·  Latest Movies  ·  Latest Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.discovery_plus.backdrop.webp?v=20261129</property>
 					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c0f11.logo)]</property>
+					<property name="xplogo">https://cdn.xperience-app.com/covers/logomark/streaming_services.discovery_plus.logo.webp?v=10</property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=streaming_discovery_movies</property>
 					<property name="tx0">1</property>
@@ -981,6 +994,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -1061,6 +1075,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f0.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f0.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f0.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f0.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f0.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_1_movies</property>
 					<property name="tx0">1</property>
@@ -1112,6 +1127,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f1.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f1.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f1.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f1.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f1.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_2_movies</property>
 					<property name="tx0">1</property>
@@ -1163,6 +1179,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f2.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f2.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f2.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f2.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f2.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_3_movies</property>
 					<property name="tx0">1</property>
@@ -1214,6 +1231,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f3.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f3.tab1),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f3.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f3.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_4_movies</property>
 					<property name="tx0">1</property>
@@ -1265,6 +1283,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f4.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f4.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f4.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f4.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f4.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_5_movies</property>
 					<property name="tx0">1</property>
@@ -1316,6 +1335,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f5.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f5.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f5.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f5.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f5.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_6_movies</property>
 					<property name="tx0">1</property>
@@ -1367,6 +1387,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f6.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f6.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f6.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f6.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f6.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_7_movies</property>
 					<property name="tx0">1</property>
@@ -1418,6 +1439,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f7.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f7.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f7.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f7.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f7.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_8_movies</property>
 					<property name="tx0">1</property>
@@ -1469,6 +1491,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f8.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f8.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f8.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f8.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f8.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_9_movies</property>
 					<property name="tx0">1</property>
@@ -1520,6 +1543,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c1f9.tab0),,]$INFO[Window(Home).Property(sd.hub.c1f9.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c1f9.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c1f9.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c1f9.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=recs_recent_10_movies</property>
 					<property name="tx0">1</property>
@@ -1577,6 +1601,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -1657,6 +1682,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f0.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f0.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f0.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f0.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f0.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_1_series</property>
 					<property name="tx0">1</property>
@@ -1708,6 +1734,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f1.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f1.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f1.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f1.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f1.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_2_series</property>
 					<property name="tx0">1</property>
@@ -1759,6 +1786,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f2.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f2.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f2.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f2.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f2.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_3_series</property>
 					<property name="tx0">1</property>
@@ -1810,6 +1838,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f3.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f3.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f3.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f3.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f3.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_4_series</property>
 					<property name="tx0">1</property>
@@ -1861,6 +1890,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f4.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f4.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f4.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f4.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f4.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_5_series</property>
 					<property name="tx0">1</property>
@@ -1912,6 +1942,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f5.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f5.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f5.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f5.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f5.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_6_series</property>
 					<property name="tx0">1</property>
@@ -1963,6 +1994,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f6.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f6.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f6.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f6.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f6.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_7_series</property>
 					<property name="tx0">1</property>
@@ -2014,6 +2046,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f7.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f7.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f7.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f7.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f7.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_8_series</property>
 					<property name="tx0">1</property>
@@ -2065,6 +2098,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f8.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f8.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f8.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f8.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f8.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_9_series</property>
 					<property name="tx0">1</property>
@@ -2116,6 +2150,7 @@
 					<property name="tabs">$INFO[Window(Home).Property(sd.hub.c2f9.tab0),,]$INFO[Window(Home).Property(sd.hub.c2f9.tab1),  ·  ,]$INFO[Window(Home).Property(sd.hub.c2f9.tab2),  ·  ,]</property>
 					<property name="hero">$INFO[Window(Home).Property(sd.hub.c2f9.art)]</property>
 					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">$INFO[Window(Home).Property(sd.hub.c2f9.tab0)]</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=recs_recent_10_series</property>
 					<property name="tx0">1</property>
@@ -2173,6 +2208,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -2252,7 +2288,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=snoak_top100_movies</property>
 					<property name="tabs">Top 100 Today Movies  ·  Top 100 Today Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.for_you.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Top 100 Today Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=snoak_top100_movies</property>
 					<property name="tx0">1</property>
@@ -2302,7 +2339,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trending_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trending.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trending_movies</property>
 					<property name="tx0"></property>
@@ -2352,7 +2390,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=tmdb_popular_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.popular.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=tmdb_popular_movies</property>
 					<property name="tx0"></property>
@@ -2402,7 +2441,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trakt_trending_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_trending.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trakt_trending_movies</property>
 					<property name="tx0"></property>
@@ -2452,7 +2492,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trakt_popular_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_popular.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trakt_popular_movies</property>
 					<property name="tx0">1</property>
@@ -2502,7 +2543,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trakt_anticipated_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_anticipated.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trakt_anticipated_movies</property>
 					<property name="tx0">1</property>
@@ -2552,7 +2594,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trending_imdb_top100_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/trending_popular.imdb_top_100.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trending_imdb_top100_movies</property>
 					<property name="tx0">1</property>
@@ -2602,7 +2645,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trending_most_popular_top20_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/trending_popular.most_popular_top_20.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c3f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=trending_most_popular_top20_movies</property>
 					<property name="tx0">1</property>
@@ -2659,6 +2703,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -2738,7 +2783,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=now_playing_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.in_theaters.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=now_playing_movies</property>
 					<property name="tx0"></property>
@@ -2788,7 +2834,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=upcoming_movies</property>
 					<property name="tabs">Upcoming</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.upcoming_movies.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Upcoming</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=upcoming_movies</property>
 					<property name="tx0"></property>
@@ -2838,7 +2885,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=on_the_air_series</property>
 					<property name="tabs">Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.on_the_air.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Series</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=on_the_air_series</property>
 					<property name="tx0"></property>
@@ -2888,7 +2936,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=airing_today_series</property>
 					<property name="tabs">Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.airing_today.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Series</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=airing_today_series</property>
 					<property name="tx0">1</property>
@@ -2938,7 +2987,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=new_latest_digital_movies</property>
 					<property name="tabs">Latest</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_digital_releases.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Latest</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=new_latest_digital_movies</property>
 					<property name="tx0">1</property>
@@ -2988,7 +3038,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=new_latest_releases_movies</property>
 					<property name="tabs">Movies  ·  Movieleaks Releases</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_releases.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=new_latest_releases_movies</property>
 					<property name="tx0">1</property>
@@ -3038,7 +3089,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=new_latest_bluray_movies</property>
 					<property name="tabs">Latest</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.bluray_4k.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Latest</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=new_latest_bluray_movies</property>
 					<property name="tx0">1</property>
@@ -3088,7 +3140,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=new_latest_airing_shows_series</property>
 					<property name="tabs">Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_airing_shows.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Series</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=new_latest_airing_shows_series</property>
 					<property name="tx0">1</property>
@@ -3138,7 +3191,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=awards_nyt_best_2025</property>
 					<property name="tabs">Movies  ·  Popular 2025 Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.nyt_best_2025.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=awards_nyt_best_2025</property>
 					<property name="tx0">1</property>
@@ -3188,7 +3242,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_146004_movies</property>
 					<property name="tabs">Popular 2026 Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/new_latest.nyt_best_2025.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c4f9.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Popular 2026 Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_146004_movies</property>
 					<property name="tx0">1</property>
@@ -3245,6 +3300,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -3324,7 +3380,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_marvel_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated  ·  Cinematic Universe  ·  Spider-Man  ·  X-Men  ·  Avengers  ·  Animation Movies  ·  Animation Series  ·  Legacy</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.marvel.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_marvel_movies</property>
 					<property name="tx0"></property>
@@ -3374,7 +3431,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_dc_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated  ·  Extended Universe  ·  Universe Movies  ·  Universe Series  ·  Batman  ·  Superman  ·  Animated Movies  ·  Animated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.dc.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_dc_movies</property>
 					<property name="tx0">1</property>
@@ -3424,7 +3482,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_a24_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.a24.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_a24_movies</property>
 					<property name="tx0"></property>
@@ -3474,7 +3533,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_pixar_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.pixar.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_pixar_movies</property>
 					<property name="tx0"></property>
@@ -3524,7 +3584,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_disney_animated_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.disney_animated.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_disney_animated_movies</property>
 					<property name="tx0">1</property>
@@ -3574,7 +3635,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_ghibli_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.ghibli.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_ghibli_movies</property>
 					<property name="tx0"></property>
@@ -3624,7 +3686,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_lucasfilm_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.lucasfilm.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_lucasfilm_movies</property>
 					<property name="tx0"></property>
@@ -3674,7 +3737,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_warner_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.warner_bros.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_warner_movies</property>
 					<property name="tx0"></property>
@@ -3724,7 +3788,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_blumhouse_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.blumhouse.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_blumhouse_movies</property>
 					<property name="tx0"></property>
@@ -3774,7 +3839,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_universal_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.universal.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f9.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_universal_movies</property>
 					<property name="tx0"></property>
@@ -3824,7 +3890,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_sony_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.sony.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f10.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_sony_movies</property>
 					<property name="tx0"></property>
@@ -3874,7 +3941,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_paramount_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/studios.paramount.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c5f11.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=studio_paramount_movies</property>
 					<property name="tx0"></property>
@@ -3931,6 +3999,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -4010,7 +4079,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_2020s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2020s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_2020s_movies</property>
 					<property name="tx0"></property>
@@ -4060,7 +4130,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_2010s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2010s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_2010s_movies</property>
 					<property name="tx0"></property>
@@ -4110,7 +4181,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_2000s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2000s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_2000s_movies</property>
 					<property name="tx0"></property>
@@ -4160,7 +4232,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1990s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1990s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1990s_movies</property>
 					<property name="tx0"></property>
@@ -4210,7 +4283,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1980s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1980s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1980s_movies</property>
 					<property name="tx0"></property>
@@ -4260,7 +4334,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1970s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1970s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1970s_movies</property>
 					<property name="tx0"></property>
@@ -4310,7 +4385,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1960s_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1960s.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=decade_1960s_movies</property>
 					<property name="tx0"></property>
@@ -4360,7 +4436,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_186481_movies</property>
 					<property name="tabs">1950s Movies  ·  Movies  ·  Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1950s_and_before.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c6f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">1950s Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_186481_movies</property>
 					<property name="tx0">1</property>
@@ -4417,6 +4494,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -4496,7 +4574,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_action_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.action.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_action_movies</property>
 					<property name="tx0"></property>
@@ -4546,7 +4625,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_comedy_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.comedy.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_comedy_movies</property>
 					<property name="tx0"></property>
@@ -4596,7 +4676,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_drama_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.drama.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_drama_movies</property>
 					<property name="tx0"></property>
@@ -4646,7 +4727,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_scifi_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.sci_fi.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_scifi_movies</property>
 					<property name="tx0"></property>
@@ -4696,7 +4778,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_233508_movies</property>
 					<property name="tabs">Dreadit’s Top 50 Scariest Movies 2026  ·  Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.horror.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Dreadit’s Top 50 Scariest Movies 2026</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_233508_movies</property>
 					<property name="tx0">1</property>
@@ -4746,7 +4829,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_crime_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.crime.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_crime_movies</property>
 					<property name="tx0"></property>
@@ -4796,7 +4880,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_fantasy_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.fantasy.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_fantasy_movies</property>
 					<property name="tx0"></property>
@@ -4846,7 +4931,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_mystery_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.mystery.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_mystery_movies</property>
 					<property name="tx0"></property>
@@ -4896,7 +4982,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_romance_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.romance.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_romance_movies</property>
 					<property name="tx0"></property>
@@ -4946,7 +5033,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_thriller_movies</property>
 					<property name="tabs">Thriller Movies  ·  Thriller Series  ·  Latest Thriller Movies  ·  Latest Thriller Series  ·  Top Rated Thriller</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.thrillers.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f9.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Thriller Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_thriller_movies</property>
 					<property name="tx0"></property>
@@ -4996,7 +5084,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_94805_movies</property>
 					<property name="tabs">Curiosity Stream Movies  ·  Curiosity Stream Shows  ·  Documentary Movies  ·  Documentary Series  ·  Latest Documentary Movies  ·  Latest Documentary Series  ·  Top Rated Documentary Movies  ·  Top Rated Documentary Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.documentaries.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f10.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Curiosity Stream Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_94805_movies</property>
 					<property name="tx0">1</property>
@@ -5046,7 +5135,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_animation_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.animated.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f11.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_animation_movies</property>
 					<property name="tx0"></property>
@@ -5096,7 +5186,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_bollywood_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.bollywood.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f12.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_bollywood_movies</property>
 					<property name="tx0"></property>
@@ -5146,7 +5237,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_12930_movies</property>
 					<property name="tabs">Best of Western Movies (1970-)  ·  Movies  ·  Series  ·  Classic  ·  Classic Western Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.westerns.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f13.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Best of Western Movies (1970-)</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_12930_movies</property>
 					<property name="tx0">1</property>
@@ -5196,7 +5288,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_sports_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.sports.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f14.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_sports_movies</property>
 					<property name="tx0">1</property>
@@ -5246,7 +5339,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_musicals_movies</property>
 					<property name="tabs">Movies  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.musicals.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f15.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_musicals_movies</property>
 					<property name="tx0"></property>
@@ -5296,7 +5390,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=genre_kdrama_popular_series</property>
 					<property name="tabs">Popular  ·  Latest</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.k_drama.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f16.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Popular</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=genre_kdrama_popular_series</property>
 					<property name="tx0">1</property>
@@ -5346,7 +5441,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_anime_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.anime.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f17.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_anime_movies</property>
 					<property name="tx0"></property>
@@ -5396,7 +5492,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_spy_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.spy.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f18.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_spy_movies</property>
 					<property name="tx0">1</property>
@@ -5446,7 +5543,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_war_movies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.war.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f19.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_war_movies</property>
 					<property name="tx0"></property>
@@ -5496,7 +5594,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_adventure_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.adventure.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f20.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_adventure_movies</property>
 					<property name="tx0"></property>
@@ -5546,7 +5645,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_family_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest Movies  ·  Latest Series  ·  Top Rated Movies  ·  Top Rated Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.family.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f21.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_family_movies</property>
 					<property name="tx0"></property>
@@ -5596,7 +5696,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_history_movies</property>
 					<property name="tabs">Movies  ·  Limited &amp; Anthology  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.history.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f22.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_history_movies</property>
 					<property name="tx0"></property>
@@ -5646,7 +5747,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_romantic_comedy_movies</property>
 					<property name="tabs">Movies  ·  Series  ·  Latest  ·  Top Rated</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_duotone/genres.romantic_comedy.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c7f23.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=genre_romantic_comedy_movies</property>
 					<property name="tx0"></property>
@@ -5703,6 +5805,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -5782,7 +5885,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_plot_twists</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.plot_twists.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_plot_twists</property>
 					<property name="tx0">1</property>
@@ -5832,7 +5936,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_heists</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.heist_movies.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_heists</property>
 					<property name="tx0">1</property>
@@ -5882,7 +5987,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_time_travel</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.time_travel.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_time_travel</property>
 					<property name="tx0">1</property>
@@ -5932,7 +6038,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_superhero</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.superhero.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_superhero</property>
 					<property name="tx0">1</property>
@@ -5982,7 +6089,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_zombies</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.zombies.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_zombies</property>
 					<property name="tx0">1</property>
@@ -6032,7 +6140,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_apocalypse</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/moods_themes.apocalypse.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_apocalypse</property>
 					<property name="tx0">1</property>
@@ -6082,7 +6191,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_serial_killer</property>
 					<property name="tabs">Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.serial_killer.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_serial_killer</property>
 					<property name="tx0">1</property>
@@ -6132,7 +6242,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_whodunnit</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/moods_themes.whodunnit.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_whodunnit</property>
 					<property name="tx0">1</property>
@@ -6182,7 +6293,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_3920_movies</property>
 					<property name="tabs">Space Exploration Movies  ·  Astronomy &amp; Space  ·  Movies  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.outer_space.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Space Exploration Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=mdblist_list_3920_movies</property>
 					<property name="tx0">1</property>
@@ -6232,7 +6344,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_time_loop</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.time_loop.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f9.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_time_loop</property>
 					<property name="tx0">1</property>
@@ -6282,7 +6395,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_mindfuck</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.mindfuck_movies.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f10.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_mindfuck</property>
 					<property name="tx0">1</property>
@@ -6332,7 +6446,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_modern_horror_movies</property>
 					<property name="tabs">Must-See</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.modern_horror.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f11.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Must-See</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_modern_horror_movies</property>
 					<property name="tx0">1</property>
@@ -6382,7 +6497,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_horror_classics_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.horror_classics.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f12.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_horror_classics_movies</property>
 					<property name="tx0">1</property>
@@ -6432,7 +6548,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_true_crime_movies</property>
 					<property name="tabs">Documentaries  ·  Series</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.true_crime.backdrop.webp?v=20261129</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c8f13.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Documentaries</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=themed_true_crime_movies</property>
 					<property name="tx0">1</property>
@@ -6489,6 +6606,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -6568,7 +6686,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_tarantino_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.tarantino.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_tarantino_movies</property>
 					<property name="tx0"></property>
@@ -6618,7 +6737,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_nolan_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.nolan.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_nolan_movies</property>
 					<property name="tx0"></property>
@@ -6668,7 +6788,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_spielberg_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.spielberg.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_spielberg_movies</property>
 					<property name="tx0"></property>
@@ -6718,7 +6839,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_scorsese_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.scorsese.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_scorsese_movies</property>
 					<property name="tx0"></property>
@@ -6768,7 +6890,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_fincher_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.fincher.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_fincher_movies</property>
 					<property name="tx0"></property>
@@ -6818,7 +6941,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_villeneuve_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.villeneuve.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_villeneuve_movies</property>
 					<property name="tx0"></property>
@@ -6868,7 +6992,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_kubrick_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.kubrick.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_kubrick_movies</property>
 					<property name="tx0"></property>
@@ -6918,7 +7043,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_hitchcock_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.hitchcock.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_hitchcock_movies</property>
 					<property name="tx0"></property>
@@ -6968,7 +7094,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_anderson_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.wes_anderson.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_anderson_movies</property>
 					<property name="tx0"></property>
@@ -7018,7 +7145,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_burton_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.burton.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f9.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_burton_movies</property>
 					<property name="tx0"></property>
@@ -7068,7 +7196,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_coen_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.coen.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f10.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_coen_movies</property>
 					<property name="tx0"></property>
@@ -7118,7 +7247,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_del_toro_movies</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/directors.del_toro.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c9f11.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=director_del_toro_movies</property>
 					<property name="tx0"></property>
@@ -7175,6 +7305,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -7254,7 +7385,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_mcu</property>
 					<property name="tabs">Movies  ·  Marvel Universe</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.mcu.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_mcu</property>
 					<property name="tx0">1</property>
@@ -7304,7 +7436,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_harry_potter</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.harry_potter.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_harry_potter</property>
 					<property name="tx0"></property>
@@ -7354,7 +7487,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_lord_of_the_rings</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.lord_of_the_rings.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f2.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_lord_of_the_rings</property>
 					<property name="tx0"></property>
@@ -7404,7 +7538,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_star_wars</property>
 					<property name="tabs">Movies  ·  (Complete Universe)</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.star_wars.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f3.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_star_wars</property>
 					<property name="tx0"></property>
@@ -7454,7 +7589,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_hobbit</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.hobbit.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f4.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_hobbit</property>
 					<property name="tx0"></property>
@@ -7504,7 +7640,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_bond</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.bond.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f5.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_bond</property>
 					<property name="tx0"></property>
@@ -7554,7 +7691,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_mission_impossible</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.mission_impossible.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f6.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_mission_impossible</property>
 					<property name="tx0"></property>
@@ -7604,7 +7742,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_indiana_jones</property>
 					<property name="tabs">Movies  ·  (Complete)</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.indiana_jones.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f7.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_indiana_jones</property>
 					<property name="tx0"></property>
@@ -7654,7 +7793,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_jurassic_park</property>
 					<property name="tabs">Movies  ·  Jurassic (Complete)</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.jurassic_park.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f8.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_jurassic_park</property>
 					<property name="tx0"></property>
@@ -7704,7 +7844,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_fast_furious</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.fast_furious.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f9.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_fast_furious</property>
 					<property name="tx0"></property>
@@ -7754,7 +7895,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_john_wick</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.john_wick.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f10.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_john_wick</property>
 					<property name="tx0"></property>
@@ -7804,7 +7946,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_matrix</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.matrix.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f11.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_matrix</property>
 					<property name="tx0"></property>
@@ -7854,7 +7997,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_spider_man</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.spider_man.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f12.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_spider_man</property>
 					<property name="tx0">1</property>
@@ -7904,7 +8048,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_superman</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.superman.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f13.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_superman</property>
 					<property name="tx0">1</property>
@@ -7954,7 +8099,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_batman</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.batman.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f14.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_batman</property>
 					<property name="tx0">1</property>
@@ -8004,7 +8150,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_star_trek</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.star_trek.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f15.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_star_trek</property>
 					<property name="tx0">1</property>
@@ -8054,7 +8201,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_alien</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.alien.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f16.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_alien</property>
 					<property name="tx0"></property>
@@ -8104,7 +8252,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_terminator</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.terminator.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f17.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_terminator</property>
 					<property name="tx0"></property>
@@ -8154,7 +8303,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_dune</property>
 					<property name="tabs">Movies  ·  Universe</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.dune.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f18.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_dune</property>
 					<property name="tx0"></property>
@@ -8204,7 +8354,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_avatar</property>
 					<property name="tabs">Movies</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/film_collections.avatar.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c10f19.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Movies</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=movie&amp;c=collection_avatar</property>
 					<property name="tx0"></property>
@@ -8261,6 +8412,7 @@
 				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
 				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
 				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
 				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
 				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
@@ -8340,7 +8492,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=reality_top_shows</property>
 					<property name="tabs">Top Reality</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/reality.top_shows.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c11f0.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Top Reality</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=reality_top_shows</property>
 					<property name="tx0">1</property>
@@ -8390,7 +8543,8 @@
 					<property name="first">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=reality_latest_shows</property>
 					<property name="tabs">Latest Reality</property>
 					<property name="hero">https://cdn.xperience-app.com/covers/default/reality.latest_shows.backdrop.webp?v=7</property>
-					<property name="svclogo">$INFO[Window(Home).Property(sd.hub.c11f1.logo)]</property>
+					<property name="svclogo"></property>
+					<property name="xplogo"></property>
 					<property name="t0">Latest Reality</property>
 					<property name="tp0">plugin://plugin.video.ppgrid/?mode=sd_cat&amp;t=series&amp;c=reality_latest_shows</property>
 					<property name="tx0">1</property>

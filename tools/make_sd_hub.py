@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "plugin.video.ppgrid"))
-from hub_rules import native  # noqa: E402
+from hub_rules import folder_service, native, streaming_service  # noqa: E402
 
 DATA = ROOT / "tools/data"
 SKIN = ROOT / "skin.sixdegrees.custom/1080i"
@@ -170,8 +170,12 @@ def item(c, f):
             grid_tabs[f"tx{n}"] = "" if native(typ, cat) else "1"
         else:
             grid_tabs.update({f"t{n}": "", f"tp{n}": "", f"tx{n}": ""})
-    svclogo = "" if f["personal"] else f"$INFO[Window(Home).Property(sd.hub.{k}.logo)]"
-    props = {"key": k, "first": cat_path(typ0, cat0), "tabs": tabs, "hero": hero, "svclogo": svclogo, **grid_tabs,
+    # a streaming service's folder, for the grid's header: its TMDb logo (made on the box, sd.hub.<key>.logo), else
+    # Xperience's white one (also for a service TMDb has none for, e.g. Shudder), else the folder's name
+    svclogo = "" if f["personal"] or not folder_service(f["tabs"]) else f"$INFO[Window(Home).Property(sd.hub.{k}.logo)]"
+    xplogo = "" if f["personal"] or not streaming_service(f["tabs"]) else x(f.get("titleLogoUrl") or "")
+    props = {"key": k, "first": cat_path(typ0, cat0), "tabs": tabs, "hero": hero, "svclogo": svclogo, "xplogo": xplogo,
+             **grid_tabs,
              "logo": x(f.get("titleLogoUrl") or ""), "emoji": x(f.get("coverEmoji") or ""), "kindline": kind,
              "personal": "1" if f["personal"] else "", "colour": f"$VAR[C_{c['colour']}]"}
     p = "".join(f'\n\t\t\t\t\t<property name="{n}">{v}</property>' for n, v in props.items())
@@ -221,7 +225,8 @@ def open_folder():
             "SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)",
             "SetProperty(pp.grid.title,$INFO[ListItem.Label],home)",
             "SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)",
-            "SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)"]
+            "SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)",
+            "SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)"]
     for n in range(TABS_MAX):
         acts += [f"SetProperty(sd.grid.t{n},$ESCINFO[ListItem.Property(t{n})],home)",
                  f"SetProperty(sd.grid.tp{n},$ESCINFO[ListItem.Property(tp{n})],home)",

@@ -216,7 +216,7 @@ def grid():
 		<control type="image"><left>{LEFT}</left><top>246</top><width>{WIDTH}</width><height>6</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">common/white.png</texture></control>
 		</control>
 		<!-- a Home folder: the streaming service's logo (the grid helper fetches it from TMDb, hub.service_logo: a day
-		     and a night version), else the folder's name in its colour; the clock; a hairline under the tabs; the page
+		     and a night version; Xperience's white one where that can't be made), else the folder's name in its colour; the clock; a hairline under the tabs; the page
 		     at the bottom right. The film menu (Options on an Index line) is the remote's Menu key here -->
 		<control type="group">
 		<visible>{FOLDER}</visible>
@@ -226,8 +226,15 @@ def grid():
 			<texture>$VAR[Grid_Logo]</texture>
 			<visible>!String.IsEmpty(Window(Home).Property(sd.grid.logo))</visible>
 		</control>
+		<!-- no TMDb logo on this box (Kodi without Pillow, or TMDb failed): Xperience's white logo, tinted with the ink -->
+		<control type="image">
+			<left>{LEFT}</left><top>56</top><width>420</width><height>60</height>
+			<aspectratio align="left" aligny="center">keep</aspectratio>
+			<texture background="true" colordiffuse="{C('ink')}">$INFO[Window(Home).Property(sd.grid.xplogo)]</texture>
+			<visible>String.IsEmpty(Window(Home).Property(sd.grid.logo)) + !String.IsEmpty(Window(Home).Property(sd.grid.xplogo))</visible>
+		</control>
 		<control type="group">
-			<visible>String.IsEmpty(Window(Home).Property(sd.grid.logo))</visible>
+			<visible>String.IsEmpty(Window(Home).Property(sd.grid.logo)) + String.IsEmpty(Window(Home).Property(sd.grid.xplogo))</visible>
 			<control type="image"><left>{LEFT}</left><top>69</top><width>34</width><height>34</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">sd/disc_34.png</texture></control>
 			<control type="label">
 				<left>{LEFT + 50}</left><top>60</top><width>1300</width><height>52</height><aligny>center</aligny>
