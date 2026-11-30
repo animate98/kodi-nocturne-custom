@@ -45,12 +45,25 @@ def folder(key):
 
 
 # ---- Xperience -----------------------------------------------------------------------------------------------------
-def xp_base():
+def xp_link():
+    """the add-on's link: the setting (Configure on this add-on), else the older xperience.url file"""
+    url = ""
     try:
-        with open(os.path.join(DATA, "xperience.url")) as f:
-            url = f.read().strip()
-    except OSError:
-        return ""
+        url = xbmcaddon.Addon(ME).getSetting("xperience_url")
+    except Exception:
+        pass
+    if not url.strip():
+        try:
+            with open(os.path.join(DATA, "xperience.url")) as f:
+                url = f.read()
+        except OSError:
+            url = ""
+    url = url.strip().replace("stremio://", "https://", 1)
+    return url if url.startswith("https://") else ""
+
+
+def xp_base():
+    url = xp_link()
     return url[: -len("/manifest.json")] if url.endswith("/manifest.json") else url.rstrip("/")
 
 
@@ -190,4 +203,21 @@ def sd_hub():
                 live = names.get(f"{c}|{t}", "")
                 HOME.setProperty(f"sd.hub.{fo['key']}.tab{n}", label if personal_title(live) else "")
     HOME.setProperty("sd.hub.xp", "1" if xp_base() else "")
+    HOME.setProperty("sd.hub.stamp", HOME.getProperty("sd.hub.stamp") or "0")
     HOME.setProperty("sd.hub.loaded", time.strftime("%H:%M:%S"))
+
+
+def xp_check():
+    """the settings' "Check the link" button: fetch the manifest afresh, say what came back, refresh Home's lines"""
+    import shutil
+    shutil.rmtree(os.path.join(DATA, "xpcache"), ignore_errors=True)
+    if not xp_base():
+        msg = "No link set" if not xbmcaddon.Addon(ME).getSetting("xperience_url").strip() else "That doesn't look like an https link"
+    else:
+        m = xp_get("manifest.json", 0) or {}
+        n = len(m.get("catalogs", []))
+        msg = f"Connected: {n} catalogs" if n else "Couldn't reach Xperience with that link"
+    xbmcgui.Dialog().notification("Six Degrees Home", msg, xbmcgui.NOTIFICATION_INFO, 5000)
+    # sd_hub runs again the next time Home's tab shows (a new stamp, so Kodi doesn't reuse the old listing)
+    HOME.clearProperty("sd.hub.loaded")
+    HOME.setProperty("sd.hub.stamp", str(int(HOME.getProperty("sd.hub.stamp") or 0) + 1))

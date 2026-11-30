@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- Six Degrees Custom's Home tab: the user's Xperience catalog add-on (plugin.video.ppgrid/hub.py). The link carries
+     the user's token: it is masked here and stays in this add-on's settings on the box. -->
+<settings>
+	<category label="Six Degrees Home">
+		<setting label="Xperience (your Nuvio collections)" type="lsep" />
+		<setting id="xperience_url" label="Xperience link (ends with /manifest.json)" type="text" option="hidden" default="" />
+		<setting label="Check the link and refresh Home" type="action" action="RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_xp_check)" />
+		<setting label="Paste the link from your phone with a remote app such as Kore (its keyboard can send text)." type="lsep" />
+	</category>
+</settings>

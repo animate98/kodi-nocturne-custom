@@ -266,8 +266,16 @@ def sd_hub(handle, params):
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
+def sd_xp_check(handle, params):
+    """the settings' "Check the link" button (RunPlugin; closes cleanly if opened as a folder instead)"""
+    import hub
+    hub.xp_check()
+    if handle >= 0:
+        xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+
+
 SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
-             "sd_hub": sd_hub}
+             "sd_hub": sd_hub, "sd_xp_check": sd_xp_check}
 
 ROUTES = {
     "build_movie_list": ("menus.movies", "Menu"),

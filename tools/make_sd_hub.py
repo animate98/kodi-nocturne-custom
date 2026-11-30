@@ -243,7 +243,7 @@ def home_page(cols):
                      "!Container(9110).IsUpdating")
     return f'''\t<expression name="Hub_InList">{in_list}</expression>
 \t<!-- the personal folders' names / art (helper: sd_hub), once a session, after Movies' line has loaded -->
-\t<variable name="Hub_DataPath"><value condition="String.IsEmpty(Window(Home).Property(sd.hub.loaded)) + String.IsEqual({SECTION},home) + {movies_loaded}">plugin://plugin.video.ppgrid/?mode=sd_hub</value></variable>
+\t<variable name="Hub_DataPath"><value condition="String.IsEmpty(Window(Home).Property(sd.hub.loaded)) + String.IsEqual({SECTION},home) + {movies_loaded}">plugin://plugin.video.ppgrid/?mode=sd_hub&amp;s=$INFO[Window(Home).Property(sd.hub.stamp)]</value></variable>
 \t<include name="Home_HomePage">
 \t\t<control type="list" id="9938"><left>-20</left><top>-20</top><width>2</width><height>2</height><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/><content>$VAR[Hub_DataPath]</content></control>
 \t\t<control type="group">
