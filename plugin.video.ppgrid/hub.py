@@ -1,0 +1,193 @@
+"""Six Degrees Custom's Home collections: the catalogs behind each folder, the hybrid way.
+
+resources/hub.json (tools/make_sd_hub.py, from a Nuvio "collections" export) lists the collections, their folders
+and each folder's catalogs [type, catalogId]. A catalog that maps cleanly onto TMDb / Trakt is built here from POV's
+own TMDb / Trakt calls (native(): trending, streaming services, studios, decades, genres, directors, collections ...);
+the rest (curated Top 10s, release trackers, themes, MDBList and IMDb lists, the personal "recently watched"
+recommendations) come from the user's Xperience catalog add-on, a Stremio-style service whose address is in
+addon_data/plugin.video.ppgrid/xperience.url on the box only (it carries a token: never logged, never in the repo).
+Without that file, Xperience-only catalogs are left out.
+
+Routes (default.py):
+    ?mode=sd_cat&t=movie|series&c=<catalogId>[&new_page=N]   one page (20) of a catalog, as POV items
+    ?mode=sd_hub                                               the personal folders' names, art and tab names,
+                                                               and whether Xperience is set up -> Window(Home)
+"""
+import hashlib
+import json
+import os
+import re
+import time
+import urllib.request
+
+import xbmcaddon
+import xbmcgui
+import xbmcvfs
+
+ME = "plugin.video.ppgrid"
+DATA = xbmcvfs.translatePath(f"special://profile/addon_data/{ME}/")
+HUB = os.path.join(xbmcvfs.translatePath(f"special://home/addons/{ME}/"), "resources", "hub.json")
+PAGE = 20
+HOME = xbmcgui.Window(10000)
+
+
+def hub():
+    with open(HUB, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def folder(key):
+    for c in hub()["collections"]:
+        for fo in c["folders"]:
+            if fo["key"] == key:
+                return fo
+    return None
+
+
+# ---- Xperience -----------------------------------------------------------------------------------------------------
+def xp_base():
+    try:
+        with open(os.path.join(DATA, "xperience.url")) as f:
+            url = f.read().strip()
+    except OSError:
+        return ""
+    return url[: -len("/manifest.json")] if url.endswith("/manifest.json") else url.rstrip("/")
+
+
+def xp_get(path, ttl):
+    """GET base/path as JSON, cached on disk for ttl seconds (keyed by a hash: the address stays out of file names)"""
+    base = xp_base()
+    if not base:
+        return None
+    cache = os.path.join(DATA, "xpcache")
+    os.makedirs(cache, exist_ok=True)
+    fn = os.path.join(cache, hashlib.sha1(path.encode()).hexdigest() + ".json")
+    if os.path.exists(fn) and time.time() - os.path.getmtime(fn) < ttl:
+        with open(fn, encoding="utf-8") as f:
+            return json.load(f)
+    try:
+        req = urllib.request.Request(f"{base}/{path}", headers={"User-Agent": "Kodi"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except Exception:
+        if os.path.exists(fn):                      # stale beats nothing
+            with open(fn, encoding="utf-8") as f:
+                return json.load(f)
+        return None
+    with open(fn, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    return data
+
+
+def xp_names():
+    m = xp_get("manifest.json", 6 * 3600) or {}
+    return {f'{c["id"]}|{c["type"]}': c.get("name", "") for c in m.get("catalogs", [])}
+
+
+def xp_ids(typ, cat, page):
+    skip = (page - 1) * PAGE
+    path = f"catalog/{typ}/{cat}" + (f"/skip={skip}" if skip else "") + ".json"
+    data = xp_get(path, 3 * 3600) or {}
+    out = []
+    for m in data.get("metas", [])[:PAGE]:
+        i = str(m.get("imdb_id") or m.get("id") or "")
+        if i.startswith("tt"):
+            out.append(("imdb_id", i))
+        elif i.startswith("tmdb:"):
+            out.append(("tmdb_id", i[5:]))
+    return out
+
+
+from hub_rules import native  # noqa: E402  (the TMDb / Trakt mapping)
+
+
+def available(typ, cat):
+    return bool(native(typ, cat)) or bool(xp_base())
+
+
+def native_ids(how, page):
+    from indexers import tmdb_api
+    from caches.main_cache import cache_object
+    if how[0] == "tmdb":
+        data = tmdb_api.tmdb_media_discover(how[1], page) or {}
+        return [("tmdb_id", str(r["id"])) for r in data.get("results", []) if r.get("poster_path")]
+    if how[0] == "director":
+        person = tmdb_api.tmdb_people_full_info(how[1]) or {}
+        crew = [c for c in person.get("combined_credits", {}).get("crew", [])
+                if c.get("job") == "Director" and c.get("media_type") == "movie" and c.get("poster_path")]
+        crew.sort(key=lambda c: c.get("popularity") or 0, reverse=True)
+        seen, ids = set(), []
+        for c in crew:
+            if c["id"] not in seen:
+                seen.add(c["id"])
+                ids.append(("tmdb_id", str(c["id"])))
+        return ids[(page - 1) * PAGE: page * PAGE]
+    if how[0] == "collection":
+        if page > 1:
+            return []
+        found = tmdb_api.tmdb_movies_search_collections(how[1], 1) or {}
+        res = found.get("results", [])
+        # the franchise's own collection ("Alien Collection", not "Alien Sharks Collection")
+        want = how[1].lower()
+        pick = next((r for r in res if (r.get("name") or "").lower() == f"{want} collection"), None) or \
+            next((r for r in res if (r.get("name") or "").lower().startswith(want)), None)
+        if not pick:
+            return []
+        col = cache_object(tmdb_api.get_tmdb, f"sd_collection_{pick['id']}", f"/3/collection/{pick['id']}?language=en-US",
+                           expiration=168) or {}
+        parts = sorted(col.get("parts", []), key=lambda p: p.get("release_date") or "9999")
+        return [("tmdb_id", str(p["id"])) for p in parts if p.get("poster_path")]
+    return []
+
+
+def ids_for(typ, cat, page):
+    """the page's ids: native first; Xperience for the rest, and when a native list comes back empty"""
+    how = native(typ, cat)
+    ids = []
+    if how and how[0] != "pov":
+        try:
+            ids = native_ids(how, page)
+        except Exception:
+            ids = []
+    if not ids and not how:
+        ids = xp_ids(typ, cat, page)
+    elif not ids and how and how[0] != "pov" and page == 1:
+        ids = xp_ids(typ, cat, page)
+    return how, ids
+
+
+# ---- the personal folders -----------------------------------------------------------------------------------------
+def personal_title(name):
+    """'More Like Casino Royale' -> 'Casino Royale'"""
+    m = re.match(r"(?:More Like|Same Director as|Same Creator as|Same Writer as)\s+(.*)$", name or "")
+    return m.group(1).strip() if m else ""
+
+
+def sd_hub():
+    """the personal folders (recently watched #n): their title and a backdrop, as Window(Home) sd.hub.<key>.*"""
+    from indexers import tmdb_api
+    names = xp_names() if xp_base() else {}
+    for c in hub()["collections"]:
+        for fo in c["folders"]:
+            if not fo.get("personal"):
+                continue
+            typ, cat = fo["tabs"][0][0], fo["tabs"][0][1]
+            title = personal_title(names.get(f"{cat}|{typ}", ""))
+            HOME.setProperty(f"sd.hub.{fo['key']}.label", title)
+            art = ""
+            if title:
+                try:
+                    find = tmdb_api.tmdb_movies_search(title, 1) if typ == "movie" else tmdb_api.tmdb_tv_search(title, 1)
+                    hit = next((r for r in (find or {}).get("results", []) if r.get("backdrop_path")), None)
+                    if hit:
+                        art = f"https://image.tmdb.org/t/p/w780{hit['backdrop_path']}"
+                except Exception:
+                    pass
+            HOME.setProperty(f"sd.hub.{fo['key']}.art", art)
+            # the tab names are the short ones (More like this / Same director ...): the tile names the film; a tab
+            # shows only while Xperience has that list (it names it after the film)
+            for n, (t, c, label) in enumerate(fo["tabs"]):
+                live = names.get(f"{c}|{t}", "")
+                HOME.setProperty(f"sd.hub.{fo['key']}.tab{n}", label if personal_title(live) else "")
+    HOME.setProperty("sd.hub.xp", "1" if xp_base() else "")
+    HOME.setProperty("sd.hub.loaded", time.strftime("%H:%M:%S"))

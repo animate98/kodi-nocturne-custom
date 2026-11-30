@@ -525,7 +525,7 @@
 			<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus />
 			<onfocus>SetProperty(sixdegrees.section,home,home)</onfocus>
 			<onleft>9007</onleft><onright>9001</onright>
-			<ondown>noop</ondown>
+			<ondown>9939</ondown>
 		</control>
 		<control type="label"><left>800</left><top>62</top><width>84</width><height>48</height><font>xb_26</font><textcolor>$VAR[C_on_ink]</textcolor><aligny>center</aligny><label>Home</label><visible>Control.HasFocus(9008)</visible></control>
 		<control type="label"><left>800</left><top>62</top><width>84</width><height>48</height><font>xb_26</font><textcolor>$VAR[C_ink]</textcolor><aligny>center</aligny><label>Home</label><visible>!Control.HasFocus(9008) + [String.IsEqual(Window(Home).Property(sixdegrees.section),home)]</visible></control>
@@ -555,55 +555,6 @@
 		<control type="label"><left>1045</left><top>62</top><width>87</width><height>48</height><font>xb_26</font><textcolor>$VAR[C_ink]</textcolor><aligny>center</aligny><label>Series</label><visible>!Control.HasFocus(9002) + [String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows)]</visible></control>
 		<control type="label"><left>1045</left><top>62</top><width>87</width><height>48</height><font>semi_26</font><textcolor>$VAR[C_ink2]</textcolor><aligny>center</aligny><label>Series</label><visible>!Control.HasFocus(9002) + ![String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows)]</visible></control>
 		<control type="image"><left>1045</left><top>116</top><width>75</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_ink]">sd/line_h6.png</texture><visible>String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows)</visible></control>
-	</include>
-	<include name="Home_HomePage">
-		<control type="group">
-			<visible>$EXP[Home_Is_home]</visible>
-			<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="300"/><effect type="slide" start="0,24" end="0,0" time="400" tween="cubic" easing="out"/></animation>
-			<control type="label"><left>0</left><top>300</top><width>1920</width><height>84</height><align>center</align><aligny>center</aligny><font>disp_60</font><textcolor>$VAR[C_ink]</textcolor><label>Home is where the heart is...</label></control>
-			<control type="label"><left>0</left><top>388</top><width>1920</width><height>40</height><align>center</align><aligny>center</aligny><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>Still working on this part</label></control>
-			<!-- the line so far: a dashed track up to the new station, pencilled in beyond it -->
-			<control type="image"><left>260</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>316</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>372</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>428</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>484</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>540</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>596</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>652</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>708</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>764</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>820</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>876</left><top>637</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>
-			<control type="image"><left>1016</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1072</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1128</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1184</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1240</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1296</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1352</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1408</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1464</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1520</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1576</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1632</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>1688</left><top>638</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-			<control type="image"><left>318</left><top>628</top><width>24</width><height>24</height><texture colordiffuse="$VAR[C_card]">sd/disc_18.png</texture></control>
-			<control type="image"><left>318</left><top>628</top><width>24</width><height>24</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_18_5.png</texture></control>
-			<control type="label"><left>180</left><top>664</top><width>300</width><height>30</height><align>center</align><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>Movies</label></control>
-			<control type="image"><left>598</left><top>628</top><width>24</width><height>24</height><texture colordiffuse="$VAR[C_card]">sd/disc_18.png</texture></control>
-			<control type="image"><left>598</left><top>628</top><width>24</width><height>24</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_18_5.png</texture></control>
-			<control type="label"><left>460</left><top>664</top><width>300</width><height>30</height><align>center</align><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>Series</label></control>
-			<!-- the station under construction: a ring that breathes, and a hazard-striped sign -->
-			<control type="image"><left>930</left><top>610</top><width>60</width><height>60</height><texture colordiffuse="$VAR[C_l_dir]">sd/disc_34.png</texture>
-				<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion)" loop="true" reversible="false"><effect type="zoom" start="60" end="160" center="960,640" time="1800" tween="sine" easing="out"/><effect type="fade" start="45" end="0" time="1800"/></animation>
-			</control>
-			<control type="image"><left>943</left><top>623</top><width>34</width><height>34</height><texture colordiffuse="$VAR[C_card]">sd/disc_34.png</texture></control>
-			<control type="image"><left>943</left><top>623</top><width>34</width><height>34</height><texture colordiffuse="$VAR[C_l_dir]">sd/ring_34_8.png</texture></control>
-			<control type="label"><left>660</left><top>674</top><width>600</width><height>34</height><align>center</align><font>capsxb_22</font><textcolor>$VAR[C_l_dir]</textcolor><label>Next stop: Home</label></control>
-			<control type="label"><left>560</left><top>712</top><width>800</width><height>30</height><align>center</align><font>reg_20</font><textcolor>$VAR[C_ink3]</textcolor><label>Continue watching, quick actions and a few surprises are on their way.</label></control>
-			<control type="label"><left>0</left><top>960</top><width>1920</width><height>30</height><align>center</align><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>Meanwhile, the Movies and Series lines are running</label></control>
-		</control>
 	</include>
 	<include name="Home_MiniMap">
 		<control type="group">

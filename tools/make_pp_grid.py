@@ -57,7 +57,8 @@ def loaded(k):
 
 
 def full(k):
-    return f"Integer.IsGreater(Container({pid(k)}).NumItems,{PER_PAGE - 1})"
+    # "there may be a next page": 15 or more of 20 (POV drops a title it can't build, so a full page can show 18-19)
+    return f"Integer.IsGreater(Container({pid(k)}).NumItems,{PER_PAGE - 6})"
 
 
 PAGES = range(1, MAX_PAGES + 1)

@@ -112,6 +112,7 @@
 		<value condition="$EXP[Home_IsCustom]">A line of your own. OK rides it to its terminus.</value>
 		<value condition="$EXP[Home_Is_tvshows]">Pick a first series. From there, every direction on the remote is a connection.</value>
 		<value condition="$EXP[Home_Is_music]">Pick a first album. From there, every direction on the remote is a connection.</value>
+		<value condition="$EXP[Home_Is_home]">Your collections. OK opens one.</value>
 		<value>Pick the first station. Explore from there.</value>
 	</variable>
 	<!-- custom (POV): Home's start lists, in order (Kodi 22 RC: one Python call at a time) -->
@@ -349,7 +350,7 @@
 		<control type="label"><left>1500</left><top>62</top><width>356</width><height>48</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><label>$INFO[System.Time]</label></control>
 	</include>
 	<include name="Home_Headline">
-		<control type="group"><visible>!$EXP[Home_Is_home]</visible>
+		<control type="group">
 		<control type="label">
 			<left>60</left><top>40</top><width>760</width><height>72</height>
 			<font>disp_60</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny>

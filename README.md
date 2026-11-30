@@ -16,7 +16,12 @@ from POV; Music is hidden. OK opens Kodi's info page, its Play runs POV, Back st
 lines come from TMDb through the grid helper (`plugin.video.ppgrid`, modes `sd_station` / `sd_line`): Up the
 director's films, Right the lead actor's, Left the second star's, Down the same year and genre - most popular
 first, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start together). Home has three
-tabs: Home (a placeholder for now), Movies (where Kodi starts) and Series. Movies and Series thread every POV list
+tabs: Home, Movies (where Kodi starts) and Series. The Home tab shows your collections from a Nuvio / Xperience
+export (`tools/make_sd_hub.py`, data in `tools/data/`): each collection is a line of folder tiles, and a folder opens
+the grid with its catalogs as tabs. A catalog that maps onto TMDb / Trakt is built from POV's own calls
+(`plugin.video.ppgrid/hub_rules.py`); the rest come from your Xperience add-on, whose address (it carries a token)
+lives only on the box, in `userdata/addon_data/plugin.video.ppgrid/xperience.url`. Without it, Home shows the native
+catalogs only. Movies and Series thread every POV list
 on a vertical spine (`tools/make_sd_home.py`): Up / Down change lines, Left / Right browse, OK boards the map,
 Play/Pause or Info opens the station page, and resting 5 s on a title previews its four lines. Series board a
 series map (Up: the creator). Index lists POV's film lists, each opening a 2 x 10 grid; Search searches POV. The

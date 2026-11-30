@@ -18,8 +18,8 @@ seeall=1: a "See all" station at the end, which opens that list a page at a time
 plugin call at a time: Kodi 22 RC). A line with nothing on it says so; button 9108 holds the focus there, so Up /
 Down still work. List 9110 keeps its id: the preview timer and the boarding (OK) work as before.
 
-Also here: Home_Tabs (the Home / Movies / Series words), Home_HomePage (Home's "still in progress" page) and the
-timers (Timers.xml, between the BEGIN / END marks).
+Also here: Home_Tabs (the Home / Movies / Series words) and the timers (Timers.xml, between the BEGIN / END marks).
+Home's own page, the user's collections, is tools/make_sd_hub.py's.
 
 Run from the repo root:  python3 tools/make_sd_home.py
 """
@@ -277,7 +277,7 @@ def tabs_include():
 \t\t\t<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus />
 \t\t\t<onfocus>SetProperty(sixdegrees.section,{sec},home)</onfocus>
 \t\t\t<onleft>{left}</onleft><onright>{right}</onright>
-\t\t\t{down if sec != "home" else "<ondown>noop</ondown>"}
+\t\t\t{down if sec != "home" else "<ondown>9939</ondown>"}
 \t\t</control>
 \t\t<control type="label"><left>{x + 16}</left><top>{TAB_Y}</top><width>{w + 12}</width><height>48</height><font>xb_26</font><textcolor>$VAR[C_on_ink]</textcolor><aligny>center</aligny><label>{word}</label><visible>Control.HasFocus({cid})</visible></control>
 \t\t<control type="label"><left>{x + 16}</left><top>{TAB_Y}</top><width>{w + 12}</width><height>48</height><font>xb_26</font><textcolor>$VAR[C_ink]</textcolor><aligny>center</aligny><label>{word}</label><visible>!Control.HasFocus({cid}) + [{on}]</visible></control>
@@ -286,46 +286,6 @@ def tabs_include():
         x += w + 32 + TAB_GAP
     out.append('\t</include>')
     return "\n".join(out)
-
-
-# ---- Home's page, for now ---------------------------------------------------------------------------------------
-def home_page():
-    """'Home is where the heart is...': a station still being built. A dashed line runs in from the left to a
-    station that pulses, with a construction sign; the line beyond it is only pencilled in."""
-    cy, cx = 640, 960
-    dashes = []
-    for i, x in enumerate(range(260, cx - 40, 56)):
-        dashes.append(f'\t\t\t<control type="image"><left>{x}</left><top>{cy - 3}</top><width>36</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[C_l_route]">sd/line_h6.png</texture></control>')
-    pencil = []
-    for x in range(cx + 56, 1700, 56):
-        pencil.append(f'\t\t\t<control type="image"><left>{x}</left><top>{cy - 2}</top><width>20</width><height>4</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>')
-    # stations already open along the way (small) and the one being built (pulsing)
-    stops = []
-    for x, name in ((330, "Movies"), (610, "Series")):
-        stops.append(f'''\t\t\t<control type="image"><left>{x - 12}</left><top>{cy - 12}</top><width>24</width><height>24</height><texture colordiffuse="$VAR[C_card]">sd/disc_18.png</texture></control>
-\t\t\t<control type="image"><left>{x - 12}</left><top>{cy - 12}</top><width>24</width><height>24</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_18_5.png</texture></control>
-\t\t\t<control type="label"><left>{x - 150}</left><top>{cy + 24}</top><width>300</width><height>30</height><align>center</align><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>{name}</label></control>''')
-    return f'''\t<include name="Home_HomePage">
-\t\t<control type="group">
-\t\t\t<visible>$EXP[Home_Is_home]</visible>
-\t\t\t<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="300"/><effect type="slide" start="0,24" end="0,0" time="400" tween="cubic" easing="out"/></animation>
-\t\t\t<control type="label"><left>0</left><top>300</top><width>1920</width><height>84</height><align>center</align><aligny>center</aligny><font>disp_60</font><textcolor>$VAR[C_ink]</textcolor><label>Home is where the heart is...</label></control>
-\t\t\t<control type="label"><left>0</left><top>388</top><width>1920</width><height>40</height><align>center</align><aligny>center</aligny><font>reg_24</font><textcolor>$VAR[C_ink2]</textcolor><label>Still working on this part</label></control>
-\t\t\t<!-- the line so far: a dashed track up to the new station, pencilled in beyond it -->
-{chr(10).join(dashes)}
-{chr(10).join(pencil)}
-{chr(10).join(stops)}
-\t\t\t<!-- the station under construction: a ring that breathes, and a hazard-striped sign -->
-\t\t\t<control type="image"><left>{cx - 30}</left><top>{cy - 30}</top><width>60</width><height>60</height><texture colordiffuse="$VAR[C_l_dir]">sd/disc_34.png</texture>
-\t\t\t\t<animation type="Conditional" condition="!Skin.HasSetting(sixdegrees.reducemotion)" loop="true" reversible="false"><effect type="zoom" start="60" end="160" center="{cx},{cy}" time="1800" tween="sine" easing="out"/><effect type="fade" start="45" end="0" time="1800"/></animation>
-\t\t\t</control>
-\t\t\t<control type="image"><left>{cx - 17}</left><top>{cy - 17}</top><width>34</width><height>34</height><texture colordiffuse="$VAR[C_card]">sd/disc_34.png</texture></control>
-\t\t\t<control type="image"><left>{cx - 17}</left><top>{cy - 17}</top><width>34</width><height>34</height><texture colordiffuse="$VAR[C_l_dir]">sd/ring_34_8.png</texture></control>
-\t\t\t<control type="label"><left>{cx - 300}</left><top>{cy + 34}</top><width>600</width><height>34</height><align>center</align><font>capsxb_22</font><textcolor>$VAR[C_l_dir]</textcolor><label>Next stop: Home</label></control>
-\t\t\t<control type="label"><left>{cx - 400}</left><top>{cy + 72}</top><width>800</width><height>30</height><align>center</align><font>reg_20</font><textcolor>$VAR[C_ink3]</textcolor><label>Continue watching, quick actions and a few surprises are on their way.</label></control>
-\t\t\t<control type="label"><left>0</left><top>960</top><width>1920</width><height>30</height><align>center</align><font>caps_18</font><textcolor>$VAR[C_ink3]</textcolor><label>Meanwhile, the Movies and Series lines are running</label></control>
-\t\t</control>
-\t</include>'''
 
 
 # ---- the preview's mini map -------------------------------------------------------------------------------------
@@ -382,7 +342,7 @@ def build():
            '<!-- GENERATED by tools/make_sd_home.py - edit that script, not this file. Home\'s lines, tabs, Home page and mini map (see the script). -->',
            '<includes>']
     out += variables()
-    out += [lines_include(), tabs_include(), home_page(), minimap(), '</includes>']
+    out += [lines_include(), tabs_include(), minimap(), '</includes>']
     return "\n".join(out) + "\n"
 
 

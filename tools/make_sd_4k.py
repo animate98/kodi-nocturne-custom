@@ -42,7 +42,11 @@ GEOM = {"sd/frame_o4.png": (11, 4), "sd/ring_card.png": (17, 5), "sd/ring_card_f
         "sd/ring_focus.png": (21, 6), "sd/ringf_6.png": (19, 6), "sd/ringf_7.png": (19, 7),
         "sd/ringf_fill.png": (19, None), "sd/rr20.png": (20, None),
         # drawn only per size (no 1080 original): the station page's focused synopsis card
-        "sd/card_fill.png": (16, None), "sd/card_o3.png": (16, 3)}
+        "sd/card_fill.png": (16, None), "sd/card_o3.png": (16, 3),
+        # Home's collection tiles (tools/make_sd_hub.py): a 12 px corner, the focus frame 4 px out and 4 px thick
+        "sd/tile_fill.png": (12, None), "sd/tile_o4.png": (20, 4),
+        # and their corner caps: the ground outside the 12 px corners, drawn over a cover of another shape
+        "sd/tile_caps.png": (12, "caps")}
 SS = 8   # supersampling
 ORIGINALS = "c50175f"   # the last commit with the 1080 textures
 HIRES = {"sd/box_46x34_fill.png", "sd/box_46x34_o3.png"}   # made at 2x already (make_sd_home.py's boxes)
@@ -85,7 +89,10 @@ def rrect(w, h, r, stroke=None, k=2):
     im = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, W - 1, H - 1], R, fill=255)
-    if stroke:
+    if stroke == "caps":                      # the inverse: only what lies outside the rounded corners
+        from PIL import ImageChops
+        im = ImageChops.invert(im)
+    elif stroke:
         t = stroke * k * SS
         d.rounded_rectangle([t, t, W - 1 - t, H - 1 - t], max(R - t, 0), fill=0)
     a = im.resize((w * k, h * k), Image.BOX)

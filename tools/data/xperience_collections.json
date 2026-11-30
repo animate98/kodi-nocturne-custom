@@ -1,0 +1,3400 @@
+[
+ {
+  "title": "Streaming",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Netflix",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.netflix.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.netflix.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.netflix.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.netflix.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_netflix_movies"
+     ],
+     [
+      "series",
+      "streaming_netflix_series"
+     ],
+     [
+      "movie",
+      "snoak_netflix_top10_movies"
+     ],
+     [
+      "series",
+      "snoak_netflix_top10_series"
+     ],
+     [
+      "movie",
+      "fp_netflix_kids_top10_movies"
+     ],
+     [
+      "series",
+      "fp_netflix_kids_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_netflix_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_netflix_series"
+     ],
+     [
+      "movie",
+      "streaming_netflix_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_netflix_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_netflix_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Prime Video",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.prime_video.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.prime_video.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.prime_video.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.prime_video.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_prime_movies"
+     ],
+     [
+      "series",
+      "streaming_prime_series"
+     ],
+     [
+      "movie",
+      "snoak_prime_top10_movies"
+     ],
+     [
+      "series",
+      "snoak_prime_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_prime_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_prime_series"
+     ],
+     [
+      "movie",
+      "streaming_prime_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_prime_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_prime_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Disney+",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.disney_plus.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.disney_plus.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.disney_plus.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.disney_plus.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_disney_movies"
+     ],
+     [
+      "series",
+      "streaming_disney_series"
+     ],
+     [
+      "movie",
+      "snoak_disney_top10_movies"
+     ],
+     [
+      "series",
+      "snoak_disney_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_disney_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_disney_series"
+     ],
+     [
+      "movie",
+      "streaming_disney_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_disney_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_disney_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "HBO Max",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.hbo_max.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.hbo_max.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.hbo_max.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.hbo_max.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_hbo_movies"
+     ],
+     [
+      "series",
+      "streaming_hbo_series"
+     ],
+     [
+      "movie",
+      "snoak_hbo_top10_movies"
+     ],
+     [
+      "series",
+      "snoak_hbo_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_hbo_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_hbo_series"
+     ],
+     [
+      "movie",
+      "streaming_hbo_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_hbo_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_hbo_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Apple TV+",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.apple_tv_plus.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.apple_tv_plus.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.apple_tv_plus.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.apple_tv_plus.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_apple_movies"
+     ],
+     [
+      "series",
+      "streaming_apple_series"
+     ],
+     [
+      "movie",
+      "snoak_apple_top10_movies"
+     ],
+     [
+      "series",
+      "snoak_apple_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_apple_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_apple_series"
+     ],
+     [
+      "movie",
+      "streaming_apple_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_apple_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_apple_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Paramount+",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.paramount_plus.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.paramount_plus.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.paramount_plus.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.paramount_plus.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_paramount_movies"
+     ],
+     [
+      "series",
+      "streaming_paramount_series"
+     ],
+     [
+      "movie",
+      "snoak_paramount_top10_movies"
+     ],
+     [
+      "series",
+      "snoak_paramount_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_paramount_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_paramount_series"
+     ],
+     [
+      "movie",
+      "streaming_paramount_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_paramount_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_paramount_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Hulu",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.hulu.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.hulu.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.hulu.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.hulu.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_hulu_movies"
+     ],
+     [
+      "series",
+      "streaming_hulu_series"
+     ],
+     [
+      "movie",
+      "fp_hulu_top10_movies"
+     ],
+     [
+      "series",
+      "fp_hulu_top10_series"
+     ],
+     [
+      "movie",
+      "snoak_latest_hulu_movies"
+     ],
+     [
+      "series",
+      "snoak_latest_hulu_series"
+     ],
+     [
+      "movie",
+      "streaming_hulu_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_hulu_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_hulu_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Peacock",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.peacock.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.peacock.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.peacock.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.peacock.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_peacock_movies"
+     ],
+     [
+      "series",
+      "streaming_peacock_series"
+     ],
+     [
+      "movie",
+      "fp_peacock_top10_movies"
+     ],
+     [
+      "series",
+      "kb_peacock_top50_series"
+     ],
+     [
+      "movie",
+      "streaming_peacock_latest_movies"
+     ],
+     [
+      "series",
+      "streaming_peacock_latest_series"
+     ],
+     [
+      "movie",
+      "streaming_peacock_toprated_movies"
+     ],
+     [
+      "series",
+      "streaming_peacock_toprated_series"
+     ],
+     [
+      "series",
+      "streaming_peacock_originals_series"
+     ]
+    ]
+   },
+   {
+    "title": "Shudder",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.shudder.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.shudder.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.shudder.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.shudder.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_shudder_movies"
+     ],
+     [
+      "series",
+      "streaming_shudder_series"
+     ],
+     [
+      "movie",
+      "kb_shudder_top50"
+     ],
+     [
+      "movie",
+      "streaming_shudder_latest_movies"
+     ],
+     [
+      "series",
+      "streaming_shudder_latest_series"
+     ]
+    ]
+   },
+   {
+    "title": "Crunchyroll",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.crunchyroll.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.crunchyroll.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.crunchyroll.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.crunchyroll.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_crunchyroll_movies"
+     ],
+     [
+      "series",
+      "streaming_crunchyroll_series"
+     ],
+     [
+      "series",
+      "kb_crunchyroll_top50_series"
+     ],
+     [
+      "movie",
+      "streaming_crunchyroll_latest_movies"
+     ],
+     [
+      "series",
+      "streaming_crunchyroll_latest_series"
+     ]
+    ]
+   },
+   {
+    "title": "MGM+",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.mgm_plus.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.mgm_plus.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.mgm_plus.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.mgm_plus.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_mgm_movies"
+     ],
+     [
+      "movie",
+      "streaming_mgm_latest_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Discovery+",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.discovery_plus.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/streaming_services.discovery_plus.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.discovery_plus.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/streaming_services.discovery_plus.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "streaming_discovery_movies"
+     ],
+     [
+      "series",
+      "streaming_discovery_series"
+     ],
+     [
+      "series",
+      "fp_discovery_top10_series"
+     ],
+     [
+      "movie",
+      "streaming_discovery_latest_movies"
+     ],
+     [
+      "series",
+      "streaming_discovery_latest_series"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Recently Watched Movies",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Recently Watched Movie #1",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_1_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_1_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_1_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #2",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_2_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_2_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_2_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #3",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_3_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_3_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_3_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #4",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_4_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_4_director_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #5",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_5_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_5_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_5_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #6",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_6_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_6_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_6_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #7",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_7_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_7_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_7_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #8",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_8_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_8_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_8_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #9",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_9_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_9_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_9_writer_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Movie #10",
+    "coverImageUrl": null,
+    "coverEmoji": "🎬",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "recs_recent_10_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_10_director_movies"
+     ],
+     [
+      "movie",
+      "recs_recent_10_writer_movies"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Recently Watched Series",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Recently Watched Series #1",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_1_series"
+     ],
+     [
+      "series",
+      "recs_recent_1_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_1_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #2",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_2_series"
+     ],
+     [
+      "series",
+      "recs_recent_2_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_2_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #3",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_3_series"
+     ],
+     [
+      "series",
+      "recs_recent_3_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_3_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #4",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_4_series"
+     ],
+     [
+      "series",
+      "recs_recent_4_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_4_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #5",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_5_series"
+     ],
+     [
+      "series",
+      "recs_recent_5_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_5_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #6",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_6_series"
+     ],
+     [
+      "series",
+      "recs_recent_6_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_6_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #7",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_7_series"
+     ],
+     [
+      "series",
+      "recs_recent_7_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_7_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #8",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_8_series"
+     ],
+     [
+      "series",
+      "recs_recent_8_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_8_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #9",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_9_series"
+     ],
+     [
+      "series",
+      "recs_recent_9_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_9_writer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Recently Watched Series #10",
+    "coverImageUrl": null,
+    "coverEmoji": "📺",
+    "focusGifUrl": null,
+    "heroBackdropUrl": null,
+    "titleLogoUrl": null,
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "recs_recent_10_series"
+     ],
+     [
+      "series",
+      "recs_recent_10_director_series"
+     ],
+     [
+      "series",
+      "recs_recent_10_writer_series"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Trending",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "For You (Top 100 Today)",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.for_you.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.for_you.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.for_you.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.for_you.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "snoak_top100_movies"
+     ],
+     [
+      "series",
+      "snoak_top100_series"
+     ]
+    ]
+   },
+   {
+    "title": "Trending",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trending.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trending.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trending.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trending.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "trending_movies"
+     ],
+     [
+      "series",
+      "trending_series"
+     ]
+    ]
+   },
+   {
+    "title": "Popular",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.popular.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.popular.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.popular.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.popular.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "tmdb_popular_movies"
+     ],
+     [
+      "series",
+      "tmdb_popular_series"
+     ]
+    ]
+   },
+   {
+    "title": "Trakt Trending",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_trending.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_trending.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_trending.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_trending.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "trakt_trending_movies"
+     ],
+     [
+      "series",
+      "trakt_trending_series"
+     ]
+    ]
+   },
+   {
+    "title": "Trakt Popular",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_popular.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_popular.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_popular.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_popular.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "trakt_popular_movies"
+     ],
+     [
+      "series",
+      "trakt_popular_series"
+     ]
+    ]
+   },
+   {
+    "title": "Trakt Anticipated",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_anticipated.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_anticipated.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_anticipated.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_anticipated.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "trakt_anticipated_movies"
+     ],
+     [
+      "series",
+      "trakt_anticipated_series"
+     ]
+    ]
+   },
+   {
+    "title": "IMDb Most Popular",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/trending_popular.imdb_top_100.webp?v=8",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/trending_popular.imdb_top_100.focus.gif?v=8",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/trending_popular.imdb_top_100.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/trending_popular.imdb_top_100.logo.webp?v=8",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "trending_imdb_top100_movies"
+     ],
+     [
+      "series",
+      "trending_imdb_top100_series"
+     ]
+    ]
+   },
+   {
+    "title": "Most Popular (Top 20)",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/trending_popular.most_popular_top_20.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/trending_popular.most_popular_top_20.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/trending_popular.most_popular_top_20.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/trending_popular.most_popular_top_20.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "trending_most_popular_top20_movies"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "New & Latest",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "In Theaters",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.in_theaters.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.in_theaters.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.in_theaters.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "now_playing_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Upcoming Movies",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.upcoming_movies.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.upcoming_movies.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.upcoming_movies.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "upcoming_movies"
+     ]
+    ]
+   },
+   {
+    "title": "On The Air",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.on_the_air.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.on_the_air.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.on_the_air.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "on_the_air_series"
+     ]
+    ]
+   },
+   {
+    "title": "Airing Today",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.airing_today.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.airing_today.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.airing_today.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "airing_today_series"
+     ]
+    ]
+   },
+   {
+    "title": "Digital Releases",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_digital_releases.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_digital_releases.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.latest_digital_releases.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "new_latest_digital_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Latest Releases",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_releases.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_releases.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.latest_releases.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "new_latest_releases_movies"
+     ],
+     [
+      "movie",
+      "new_latest_movieleaks_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Blu-ray Releases",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.bluray_4k.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.bluray_4k.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.bluray_4k.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "new_latest_bluray_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Airing Shows",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_airing_shows.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_airing_shows.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.latest_airing_shows.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "new_latest_airing_shows_series"
+     ]
+    ]
+   },
+   {
+    "title": "NYT Best of 2025",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.nyt_best_2025.webp?v=20261129",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.nyt_best_2025.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.nyt_best_2025.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "awards_nyt_best_2025"
+     ],
+     [
+      "movie",
+      "mdblist_list_92337_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Best of 2026",
+    "coverImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT_vsOierlnpjE80LOzrRDX_aVikV5vjGuODDDOJvVAw&s=10",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/new_latest.nyt_best_2025.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/new_latest.nyt_best_2025.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "mdblist_list_146004_movies"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Studios",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Marvel",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.marvel.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.marvel.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.marvel.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.marvel.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_marvel_movies"
+     ],
+     [
+      "series",
+      "studio_marvel_series"
+     ],
+     [
+      "movie",
+      "studio_marvel_toprated_movies"
+     ],
+     [
+      "movie",
+      "collection_mcu"
+     ],
+     [
+      "movie",
+      "studio_marvel_spiderman_movies"
+     ],
+     [
+      "movie",
+      "studio_marvel_xmen_movies"
+     ],
+     [
+      "movie",
+      "studio_marvel_avengers_movies"
+     ],
+     [
+      "movie",
+      "studio_marvel_animation_movies"
+     ],
+     [
+      "series",
+      "studio_marvel_animation_series"
+     ],
+     [
+      "movie",
+      "studio_marvel_legacy_movies"
+     ]
+    ]
+   },
+   {
+    "title": "DC",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.dc.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.dc.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.dc.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.dc.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_dc_movies"
+     ],
+     [
+      "series",
+      "studio_dc_series"
+     ],
+     [
+      "movie",
+      "studio_dc_toprated_movies"
+     ],
+     [
+      "movie",
+      "studio_dc_dceu_movies"
+     ],
+     [
+      "movie",
+      "studio_dcu_movies"
+     ],
+     [
+      "series",
+      "studio_dcu_series"
+     ],
+     [
+      "movie",
+      "studio_dc_batman_movies"
+     ],
+     [
+      "movie",
+      "studio_dc_superman_movies"
+     ],
+     [
+      "movie",
+      "studio_dc_animation_movies"
+     ],
+     [
+      "series",
+      "studio_dc_animation_series"
+     ]
+    ]
+   },
+   {
+    "title": "A24",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.a24.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.a24.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.a24.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.a24.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_a24_movies"
+     ],
+     [
+      "series",
+      "studio_a24_series"
+     ]
+    ]
+   },
+   {
+    "title": "Pixar",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.pixar.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.pixar.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.pixar.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.pixar.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_pixar_movies"
+     ],
+     [
+      "series",
+      "studio_pixar_series"
+     ]
+    ]
+   },
+   {
+    "title": "Disney Animated",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.disney_animated.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.disney_animated.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.disney_animated.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.disney_animated.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_disney_animated_movies"
+     ],
+     [
+      "series",
+      "studio_disney_animated_series"
+     ],
+     [
+      "movie",
+      "studio_disney_animated_latest_movies"
+     ],
+     [
+      "movie",
+      "studio_disney_animated_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Studio Ghibli",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.ghibli.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.ghibli.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.ghibli.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.ghibli.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_ghibli_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Lucasfilm",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.lucasfilm.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.lucasfilm.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.lucasfilm.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.lucasfilm.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_lucasfilm_movies"
+     ],
+     [
+      "series",
+      "studio_lucasfilm_series"
+     ],
+     [
+      "movie",
+      "studio_lucasfilm_latest_movies"
+     ],
+     [
+      "movie",
+      "studio_lucasfilm_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Warner Bros",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.warner_bros.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.warner_bros.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.warner_bros.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.warner_bros.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_warner_movies"
+     ],
+     [
+      "series",
+      "studio_warner_series"
+     ],
+     [
+      "movie",
+      "studio_warner_latest_movies"
+     ],
+     [
+      "movie",
+      "studio_warner_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Blumhouse",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.blumhouse.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.blumhouse.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.blumhouse.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.blumhouse.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_blumhouse_movies"
+     ],
+     [
+      "series",
+      "studio_blumhouse_series"
+     ]
+    ]
+   },
+   {
+    "title": "Universal Pictures",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.universal.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.universal.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.universal.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.universal.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_universal_movies"
+     ],
+     [
+      "series",
+      "studio_universal_series"
+     ],
+     [
+      "movie",
+      "studio_universal_latest_movies"
+     ],
+     [
+      "movie",
+      "studio_universal_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Sony Pictures",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.sony.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.sony.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.sony.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.sony.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_sony_movies"
+     ],
+     [
+      "series",
+      "studio_sony_series"
+     ],
+     [
+      "movie",
+      "studio_sony_latest_movies"
+     ],
+     [
+      "movie",
+      "studio_sony_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Paramount Pictures",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/studios.paramount.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/studios.paramount.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.paramount.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/studios.paramount.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "studio_paramount_movies"
+     ],
+     [
+      "series",
+      "studio_paramount_series"
+     ],
+     [
+      "movie",
+      "studio_paramount_latest_movies"
+     ],
+     [
+      "movie",
+      "studio_paramount_toprated_movies"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Decades",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "2020s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2020s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2020s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2020s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2020s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_2020s_movies"
+     ],
+     [
+      "series",
+      "decade_2020s_series"
+     ],
+     [
+      "movie",
+      "decade_2020s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_2020s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "2010s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2010s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2010s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2010s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2010s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_2010s_movies"
+     ],
+     [
+      "series",
+      "decade_2010s_series"
+     ],
+     [
+      "movie",
+      "decade_2010s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_2010s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "2000s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2000s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2000s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2000s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.2000s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_2000s_movies"
+     ],
+     [
+      "series",
+      "decade_2000s_series"
+     ],
+     [
+      "movie",
+      "decade_2000s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_2000s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "1990s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1990s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1990s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1990s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1990s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_1990s_movies"
+     ],
+     [
+      "series",
+      "decade_1990s_series"
+     ],
+     [
+      "movie",
+      "decade_1990s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_1990s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "1980s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1980s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1980s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1980s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1980s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_1980s_movies"
+     ],
+     [
+      "series",
+      "decade_1980s_series"
+     ],
+     [
+      "movie",
+      "decade_1980s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_1980s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "1970s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1970s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1970s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1970s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1970s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_1970s_movies"
+     ],
+     [
+      "series",
+      "decade_1970s_series"
+     ],
+     [
+      "movie",
+      "decade_1970s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_1970s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "1960s",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1960s.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1960s.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1960s.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1960s.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "decade_1960s_movies"
+     ],
+     [
+      "series",
+      "decade_1960s_series"
+     ],
+     [
+      "movie",
+      "decade_1960s_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_1960s_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "1950s & Before",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1950s_and_before.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1950s_and_before.focus.webp?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1950s_and_before.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/by_decade.1950s_and_before.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "mdblist_list_186481_movies"
+     ],
+     [
+      "movie",
+      "decade_1950s_and_before_movies"
+     ],
+     [
+      "series",
+      "decade_1950s_and_before_series"
+     ],
+     [
+      "movie",
+      "decade_1950s_and_before_toprated_movies"
+     ],
+     [
+      "series",
+      "decade_1950s_and_before_toprated_series"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Genres",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Action",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.action.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.action.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.action.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_action_movies"
+     ],
+     [
+      "series",
+      "genre_action_series"
+     ],
+     [
+      "movie",
+      "genre_action_latest_movies"
+     ],
+     [
+      "series",
+      "genre_action_latest_series"
+     ],
+     [
+      "movie",
+      "genre_action_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_action_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Comedy",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.comedy.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.comedy.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.comedy.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_comedy_movies"
+     ],
+     [
+      "series",
+      "genre_comedy_series"
+     ],
+     [
+      "movie",
+      "genre_comedy_latest_movies"
+     ],
+     [
+      "series",
+      "genre_comedy_latest_series"
+     ],
+     [
+      "movie",
+      "genre_comedy_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_comedy_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Drama",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.drama.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.drama.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.drama.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_drama_movies"
+     ],
+     [
+      "series",
+      "genre_drama_series"
+     ],
+     [
+      "movie",
+      "genre_drama_latest_movies"
+     ],
+     [
+      "series",
+      "genre_drama_latest_series"
+     ],
+     [
+      "movie",
+      "genre_drama_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_drama_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Sci-Fi",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.sci_fi.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.sci_fi.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.sci_fi.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_scifi_movies"
+     ],
+     [
+      "series",
+      "genre_scifi_series"
+     ],
+     [
+      "movie",
+      "genre_scifi_latest_movies"
+     ],
+     [
+      "series",
+      "genre_scifi_latest_series"
+     ],
+     [
+      "movie",
+      "genre_scifi_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_scifi_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Horror",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.horror.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.horror.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.horror.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "mdblist_list_233508_movies"
+     ],
+     [
+      "movie",
+      "genre_horror_movies"
+     ],
+     [
+      "series",
+      "genre_horror_series"
+     ],
+     [
+      "movie",
+      "genre_horror_latest_movies"
+     ],
+     [
+      "series",
+      "genre_horror_latest_series"
+     ],
+     [
+      "movie",
+      "genre_horror_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Crime",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.crime.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.crime.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.crime.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_crime_movies"
+     ],
+     [
+      "series",
+      "genre_crime_series"
+     ],
+     [
+      "movie",
+      "genre_crime_latest_movies"
+     ],
+     [
+      "series",
+      "genre_crime_latest_series"
+     ],
+     [
+      "movie",
+      "genre_crime_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_crime_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Fantasy",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.fantasy.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.fantasy.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.fantasy.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_fantasy_movies"
+     ],
+     [
+      "series",
+      "genre_fantasy_series"
+     ],
+     [
+      "movie",
+      "genre_fantasy_latest_movies"
+     ],
+     [
+      "series",
+      "genre_fantasy_latest_series"
+     ],
+     [
+      "movie",
+      "genre_fantasy_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_fantasy_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Mystery",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.mystery.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.mystery.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.mystery.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_mystery_movies"
+     ],
+     [
+      "series",
+      "genre_mystery_series"
+     ],
+     [
+      "movie",
+      "genre_mystery_latest_movies"
+     ],
+     [
+      "series",
+      "genre_mystery_latest_series"
+     ],
+     [
+      "movie",
+      "genre_mystery_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_mystery_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Romance",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.romance.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.romance.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.romance.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_romance_movies"
+     ],
+     [
+      "series",
+      "genre_romance_series"
+     ],
+     [
+      "movie",
+      "genre_romance_latest_movies"
+     ],
+     [
+      "series",
+      "genre_romance_latest_series"
+     ],
+     [
+      "movie",
+      "genre_romance_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_romance_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Thrillers",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.thrillers.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.thrillers.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.thrillers.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_thriller_movies"
+     ],
+     [
+      "series",
+      "genre_thriller_series"
+     ],
+     [
+      "movie",
+      "genre_thriller_latest_movies"
+     ],
+     [
+      "series",
+      "genre_thriller_latest_series"
+     ],
+     [
+      "movie",
+      "genre_thriller_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Documentaries",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.documentaries.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.documentaries.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.documentaries.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "mdblist_list_94805_movies"
+     ],
+     [
+      "series",
+      "mdblist_list_94806_series"
+     ],
+     [
+      "movie",
+      "genre_documentary_movies"
+     ],
+     [
+      "series",
+      "genre_documentary_series"
+     ],
+     [
+      "movie",
+      "genre_documentary_latest_movies"
+     ],
+     [
+      "series",
+      "genre_documentary_latest_series"
+     ],
+     [
+      "movie",
+      "genre_documentary_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_documentary_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Animated",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.animated.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.animated.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.animated.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_animation_movies"
+     ],
+     [
+      "series",
+      "genre_animation_series"
+     ],
+     [
+      "movie",
+      "genre_animation_latest_movies"
+     ],
+     [
+      "series",
+      "genre_animation_latest_series"
+     ],
+     [
+      "movie",
+      "genre_animation_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_animation_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Bollywood",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.bollywood.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.bollywood.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.bollywood.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_bollywood_movies"
+     ],
+     [
+      "series",
+      "genre_bollywood_series"
+     ],
+     [
+      "movie",
+      "genre_bollywood_latest_movies"
+     ],
+     [
+      "series",
+      "genre_bollywood_latest_series"
+     ],
+     [
+      "movie",
+      "genre_bollywood_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_bollywood_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Westerns",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.westerns.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.westerns.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.westerns.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "mdblist_list_12930_movies"
+     ],
+     [
+      "movie",
+      "genre_westerns_movies"
+     ],
+     [
+      "series",
+      "genre_westerns_series"
+     ],
+     [
+      "movie",
+      "mdblist_list_36743_movies"
+     ],
+     [
+      "series",
+      "mdblist_list_67777_series"
+     ]
+    ]
+   },
+   {
+    "title": "Sports",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.sports.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.sports.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.sports.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_sports_movies"
+     ],
+     [
+      "series",
+      "genre_sports_series"
+     ]
+    ]
+   },
+   {
+    "title": "Musicals",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.musicals.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.musicals.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.musicals.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_musicals_movies"
+     ],
+     [
+      "movie",
+      "genre_musicals_latest_movies"
+     ],
+     [
+      "movie",
+      "genre_musicals_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "K-Drama",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.k_drama.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.k_drama.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.k_drama.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "genre_kdrama_popular_series"
+     ],
+     [
+      "series",
+      "genre_kdrama_latest_series"
+     ]
+    ]
+   },
+   {
+    "title": "Anime",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.anime.webp?v=2",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.anime.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.anime.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_anime_movies"
+     ],
+     [
+      "series",
+      "genre_anime_series"
+     ]
+    ]
+   },
+   {
+    "title": "Spy Thrillers",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.spy.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.spy.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.spy.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_spy_movies"
+     ],
+     [
+      "series",
+      "genre_spy_series"
+     ]
+    ]
+   },
+   {
+    "title": "War",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.war.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.war.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.war.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_war_movies"
+     ],
+     [
+      "series",
+      "genre_war_series"
+     ]
+    ]
+   },
+   {
+    "title": "Adventure",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.adventure.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.adventure.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.adventure.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_adventure_movies"
+     ],
+     [
+      "series",
+      "genre_adventure_series"
+     ],
+     [
+      "movie",
+      "genre_adventure_latest_movies"
+     ],
+     [
+      "series",
+      "genre_adventure_latest_series"
+     ],
+     [
+      "movie",
+      "genre_adventure_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_adventure_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "Family",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.family.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.family.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.family.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_family_movies"
+     ],
+     [
+      "series",
+      "genre_family_series"
+     ],
+     [
+      "movie",
+      "genre_family_latest_movies"
+     ],
+     [
+      "series",
+      "genre_family_latest_series"
+     ],
+     [
+      "movie",
+      "genre_family_toprated_movies"
+     ],
+     [
+      "series",
+      "genre_family_toprated_series"
+     ]
+    ]
+   },
+   {
+    "title": "History",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.history.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.history.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.history.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_history_movies"
+     ],
+     [
+      "series",
+      "genre_limited_series"
+     ],
+     [
+      "movie",
+      "genre_history_latest_movies"
+     ],
+     [
+      "movie",
+      "genre_history_toprated_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Romantic Comedy",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/genres.romantic_comedy.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.romantic_comedy.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/genres.romantic_comedy.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "genre_romantic_comedy_movies"
+     ],
+     [
+      "series",
+      "genre_romantic_comedy_series"
+     ],
+     [
+      "movie",
+      "genre_romantic_comedy_latest_movies"
+     ],
+     [
+      "movie",
+      "genre_romantic_comedy_toprated_movies"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Themes",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Plot Twists",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.plot_twists.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.plot_twists.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.plot_twists.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_plot_twists"
+     ]
+    ]
+   },
+   {
+    "title": "Heist",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.heist_movies.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.heist_movies.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.heist_movies.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_heists"
+     ],
+     [
+      "series",
+      "themed_heist_series"
+     ]
+    ]
+   },
+   {
+    "title": "Time Travel",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.time_travel.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.time_travel.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.time_travel.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_time_travel"
+     ],
+     [
+      "series",
+      "themed_time_travel_series"
+     ]
+    ]
+   },
+   {
+    "title": "Superhero",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.superhero.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.superhero.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.superhero.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_superhero"
+     ],
+     [
+      "series",
+      "themed_superhero_series"
+     ]
+    ]
+   },
+   {
+    "title": "Zombies",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.zombies.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.zombies.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.zombies.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_zombies"
+     ],
+     [
+      "series",
+      "themed_zombies_series"
+     ]
+    ]
+   },
+   {
+    "title": "Apocalypse",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/moods_themes.apocalypse.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/moods_themes.apocalypse.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/moods_themes.apocalypse.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_apocalypse"
+     ],
+     [
+      "series",
+      "themed_apocalypse_series"
+     ]
+    ]
+   },
+   {
+    "title": "Serial Killer",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.serial_killer.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.serial_killer.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.serial_killer.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_serial_killer"
+     ],
+     [
+      "series",
+      "themed_serial_killer_series"
+     ]
+    ]
+   },
+   {
+    "title": "Whodunnit",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/moods_themes.whodunnit.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/moods_themes.whodunnit.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/moods_themes.whodunnit.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_whodunnit"
+     ]
+    ]
+   },
+   {
+    "title": "Outer Space",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.outer_space.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.outer_space.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.outer_space.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "mdblist_list_3920_movies"
+     ],
+     [
+      "movie",
+      "mdblist_list_2905_movies"
+     ],
+     [
+      "movie",
+      "themed_outer_space_movies"
+     ],
+     [
+      "series",
+      "themed_outer_space_series"
+     ]
+    ]
+   },
+   {
+    "title": "Time Loop",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.time_loop.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.time_loop.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.time_loop.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_time_loop"
+     ]
+    ]
+   },
+   {
+    "title": "Mindfuck",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.mindfuck_movies.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.mindfuck_movies.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.mindfuck_movies.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_mindfuck"
+     ]
+    ]
+   },
+   {
+    "title": "Modern Horror",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.modern_horror.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.modern_horror.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.modern_horror.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_modern_horror_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Horror Classics",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.horror_classics.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.horror_classics.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.horror_classics.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_horror_classics_movies"
+     ]
+    ]
+   },
+   {
+    "title": "True Crime",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.true_crime.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.true_crime.backdrop.webp?v=20261129",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/themed_curated.true_crime.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "themed_true_crime_movies"
+     ],
+     [
+      "series",
+      "themed_true_crime_series"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Directors",
+  "viewMode": "TABBED_GRID",
+  "folders": [
+   {
+    "title": "Quentin Tarantino",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.tarantino.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.tarantino.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.tarantino.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_tarantino_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Christopher Nolan",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.nolan.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.nolan.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.nolan.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_nolan_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Steven Spielberg",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.spielberg.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.spielberg.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.spielberg.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_spielberg_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Martin Scorsese",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.scorsese.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.scorsese.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.scorsese.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_scorsese_movies"
+     ]
+    ]
+   },
+   {
+    "title": "David Fincher",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.fincher.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.fincher.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.fincher.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_fincher_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Denis Villeneuve",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.villeneuve.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.villeneuve.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.villeneuve.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_villeneuve_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Stanley Kubrick",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.kubrick.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.kubrick.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.kubrick.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_kubrick_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Alfred Hitchcock",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.hitchcock.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.hitchcock.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.hitchcock.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_hitchcock_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Wes Anderson",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.wes_anderson.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.wes_anderson.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.wes_anderson.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_anderson_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Tim Burton",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.burton.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.burton.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.burton.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_burton_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Coen Brothers",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.coen.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.coen.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.coen.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_coen_movies"
+     ]
+    ]
+   },
+   {
+    "title": "Guillermo del Toro",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/directors.del_toro.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/directors.del_toro.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/gallery_mono/directors.del_toro.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "director_del_toro_movies"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Film Collections",
+  "viewMode": "FOLLOW_LAYOUT",
+  "folders": [
+   {
+    "title": "Marvel Cinematic Universe",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.mcu.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.mcu.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.mcu.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_mcu"
+     ],
+     [
+      "movie",
+      "collection_marvel_universe_mdb"
+     ]
+    ]
+   },
+   {
+    "title": "Harry Potter",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.harry_potter.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.harry_potter.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.harry_potter.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_harry_potter"
+     ]
+    ]
+   },
+   {
+    "title": "Lord of the Rings",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.lord_of_the_rings.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/film_collections.lord_of_the_rings.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.lord_of_the_rings.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.lord_of_the_rings.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_lord_of_the_rings"
+     ]
+    ]
+   },
+   {
+    "title": "Star Wars",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.star_wars.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.star_wars.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.star_wars.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_star_wars"
+     ],
+     [
+      "movie",
+      "collection_universe_star_wars"
+     ]
+    ]
+   },
+   {
+    "title": "The Hobbit",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.hobbit.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.hobbit.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.hobbit.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_hobbit"
+     ]
+    ]
+   },
+   {
+    "title": "James Bond",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.bond.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/film_collections.bond.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.bond.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.bond.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_bond"
+     ]
+    ]
+   },
+   {
+    "title": "Mission Impossible",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.mission_impossible.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.mission_impossible.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.mission_impossible.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_mission_impossible"
+     ]
+    ]
+   },
+   {
+    "title": "Indiana Jones",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.indiana_jones.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.indiana_jones.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.indiana_jones.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_indiana_jones"
+     ],
+     [
+      "movie",
+      "collection_universe_indiana_jones"
+     ]
+    ]
+   },
+   {
+    "title": "Jurassic Park",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.jurassic_park.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.jurassic_park.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.jurassic_park.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_jurassic_park"
+     ],
+     [
+      "movie",
+      "collection_universe_jurassic"
+     ]
+    ]
+   },
+   {
+    "title": "Fast & Furious",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.fast_furious.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/film_collections.fast_furious.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.fast_furious.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.fast_furious.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_fast_furious"
+     ]
+    ]
+   },
+   {
+    "title": "John Wick",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.john_wick.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.john_wick.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.john_wick.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_john_wick"
+     ]
+    ]
+   },
+   {
+    "title": "The Matrix",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.matrix.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/film_collections.matrix.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.matrix.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.matrix.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_matrix"
+     ]
+    ]
+   },
+   {
+    "title": "Spider-Man",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.spider_man.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/film_collections.spider_man.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.spider_man.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.spider_man.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_spider_man"
+     ]
+    ]
+   },
+   {
+    "title": "Superman",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.superman.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.superman.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.superman.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_superman"
+     ]
+    ]
+   },
+   {
+    "title": "Batman",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.batman.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": "https://cdn.xperience-app.com/covers/default/film_collections.batman.focus.gif?v=7",
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.batman.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.batman.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_batman"
+     ]
+    ]
+   },
+   {
+    "title": "Star Trek",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.star_trek.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.star_trek.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.star_trek.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_star_trek"
+     ]
+    ]
+   },
+   {
+    "title": "Alien",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.alien.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.alien.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.alien.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_alien"
+     ]
+    ]
+   },
+   {
+    "title": "Terminator",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.terminator.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.terminator.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.terminator.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_terminator"
+     ]
+    ]
+   },
+   {
+    "title": "Dune",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.dune.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.dune.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.dune.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_dune"
+     ],
+     [
+      "movie",
+      "collection_universe_dune"
+     ]
+    ]
+   },
+   {
+    "title": "Avatar",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/film_collections.avatar.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/film_collections.avatar.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/logomark/film_collections.avatar.logo.webp?v=10",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "movie",
+      "collection_avatar"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Reality",
+  "viewMode": "FOLLOW_LAYOUT",
+  "folders": [
+   {
+    "title": "Top Reality Shows",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/reality.top_shows.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/reality.top_shows.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/reality.top_shows.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "reality_top_shows"
+     ]
+    ]
+   },
+   {
+    "title": "Latest Reality Shows",
+    "coverImageUrl": "https://cdn.xperience-app.com/covers/default/reality.latest_shows.webp?v=7",
+    "coverEmoji": null,
+    "focusGifUrl": null,
+    "heroBackdropUrl": "https://cdn.xperience-app.com/covers/default/reality.latest_shows.backdrop.webp?v=7",
+    "titleLogoUrl": "https://cdn.xperience-app.com/covers/default/reality.latest_shows.logo.webp?v=7",
+    "tileShape": "LANDSCAPE",
+    "catalogs": [
+     [
+      "series",
+      "reality_latest_shows"
+     ]
+    ]
+   }
+  ]
+ }
+]

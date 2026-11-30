@@ -1,0 +1,3263 @@
+{
+ "collections": [
+  {
+   "title": "Streaming",
+   "folders": [
+    {
+     "key": "c0f0",
+     "title": "Netflix",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_netflix_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_netflix_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "snoak_netflix_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "snoak_netflix_top10_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "fp_netflix_kids_top10_movies",
+       "Kids Top 10 Movies"
+      ],
+      [
+       "series",
+       "fp_netflix_kids_top10_series",
+       "Kids Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_netflix_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_netflix_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_netflix_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_netflix_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_netflix_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f1",
+     "title": "Prime Video",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_prime_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_prime_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "snoak_prime_top10_movies",
+       "Prime Top 10 Movies"
+      ],
+      [
+       "series",
+       "snoak_prime_top10_series",
+       "Prime Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_prime_movies",
+       "Latest Prime Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_prime_series",
+       "Latest Prime Series"
+      ],
+      [
+       "movie",
+       "streaming_prime_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_prime_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_prime_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f2",
+     "title": "Disney+",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_disney_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_disney_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "snoak_disney_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "snoak_disney_top10_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_disney_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_disney_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_disney_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_disney_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_disney_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f3",
+     "title": "HBO Max",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_hbo_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_hbo_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "snoak_hbo_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "snoak_hbo_top10_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_hbo_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_hbo_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_hbo_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_hbo_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_hbo_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f4",
+     "title": "Apple TV+",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_apple_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_apple_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "snoak_apple_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "snoak_apple_top10_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_apple_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_apple_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_apple_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_apple_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_apple_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f5",
+     "title": "Paramount+",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_paramount_movies",
+       "Popular Movies"
+      ],
+      [
+       "series",
+       "streaming_paramount_series",
+       "Popular Series"
+      ],
+      [
+       "movie",
+       "snoak_paramount_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "snoak_paramount_top10_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_paramount_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_paramount_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_paramount_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_paramount_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_paramount_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f6",
+     "title": "Hulu",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_hulu_movies",
+       "Popular Movies"
+      ],
+      [
+       "series",
+       "streaming_hulu_series",
+       "Popular Series"
+      ],
+      [
+       "movie",
+       "fp_hulu_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "fp_hulu_top10_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "snoak_latest_hulu_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "snoak_latest_hulu_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_hulu_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_hulu_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_hulu_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f7",
+     "title": "Peacock",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_peacock_movies",
+       "Popular Movies"
+      ],
+      [
+       "series",
+       "streaming_peacock_series",
+       "Popular Series"
+      ],
+      [
+       "movie",
+       "fp_peacock_top10_movies",
+       "Top 10 Movies"
+      ],
+      [
+       "series",
+       "kb_peacock_top50_series",
+       "Top 10 Series"
+      ],
+      [
+       "movie",
+       "streaming_peacock_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "streaming_peacock_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "streaming_peacock_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "streaming_peacock_toprated_series",
+       "Top Rated Series"
+      ],
+      [
+       "series",
+       "streaming_peacock_originals_series",
+       "Originals"
+      ]
+     ]
+    },
+    {
+     "key": "c0f8",
+     "title": "Shudder",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_shudder_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_shudder_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "kb_shudder_top50",
+       "Top 10"
+      ],
+      [
+       "movie",
+       "streaming_shudder_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "streaming_shudder_latest_series",
+       "Latest Series"
+      ]
+     ]
+    },
+    {
+     "key": "c0f9",
+     "title": "Crunchyroll",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_crunchyroll_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_crunchyroll_series",
+       "Series"
+      ],
+      [
+       "series",
+       "kb_crunchyroll_top50_series",
+       "Top 10"
+      ],
+      [
+       "movie",
+       "streaming_crunchyroll_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "streaming_crunchyroll_latest_series",
+       "Latest Series"
+      ]
+     ]
+    },
+    {
+     "key": "c0f10",
+     "title": "MGM+",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_mgm_movies",
+       "Movies"
+      ],
+      [
+       "movie",
+       "streaming_mgm_latest_movies",
+       "Latest"
+      ]
+     ]
+    },
+    {
+     "key": "c0f11",
+     "title": "Discovery+",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "streaming_discovery_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "streaming_discovery_series",
+       "Series"
+      ],
+      [
+       "series",
+       "fp_discovery_top10_series",
+       "Top 10"
+      ],
+      [
+       "movie",
+       "streaming_discovery_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "streaming_discovery_latest_series",
+       "Latest Series"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recently Watched Movies",
+   "folders": [
+    {
+     "key": "c1f0",
+     "title": "Recently Watched Movie #1",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_1_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_1_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_1_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f1",
+     "title": "Recently Watched Movie #2",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_2_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_2_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_2_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f2",
+     "title": "Recently Watched Movie #3",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_3_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_3_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_3_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f3",
+     "title": "Recently Watched Movie #4",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_4_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_4_director_movies",
+       "Same director"
+      ]
+     ]
+    },
+    {
+     "key": "c1f4",
+     "title": "Recently Watched Movie #5",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_5_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_5_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_5_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f5",
+     "title": "Recently Watched Movie #6",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_6_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_6_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_6_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f6",
+     "title": "Recently Watched Movie #7",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_7_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_7_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_7_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f7",
+     "title": "Recently Watched Movie #8",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_8_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_8_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_8_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f8",
+     "title": "Recently Watched Movie #9",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_9_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_9_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_9_writer_movies",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c1f9",
+     "title": "Recently Watched Movie #10",
+     "personal": true,
+     "tabs": [
+      [
+       "movie",
+       "recs_recent_10_movies",
+       "More like this"
+      ],
+      [
+       "movie",
+       "recs_recent_10_director_movies",
+       "Same director"
+      ],
+      [
+       "movie",
+       "recs_recent_10_writer_movies",
+       "Same writer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recently Watched Series",
+   "folders": [
+    {
+     "key": "c2f0",
+     "title": "Recently Watched Series #1",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_1_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_1_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_1_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f1",
+     "title": "Recently Watched Series #2",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_2_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_2_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_2_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f2",
+     "title": "Recently Watched Series #3",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_3_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_3_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_3_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f3",
+     "title": "Recently Watched Series #4",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_4_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_4_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_4_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f4",
+     "title": "Recently Watched Series #5",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_5_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_5_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_5_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f5",
+     "title": "Recently Watched Series #6",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_6_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_6_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_6_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f6",
+     "title": "Recently Watched Series #7",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_7_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_7_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_7_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f7",
+     "title": "Recently Watched Series #8",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_8_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_8_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_8_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f8",
+     "title": "Recently Watched Series #9",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_9_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_9_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_9_writer_series",
+       "Same writer"
+      ]
+     ]
+    },
+    {
+     "key": "c2f9",
+     "title": "Recently Watched Series #10",
+     "personal": true,
+     "tabs": [
+      [
+       "series",
+       "recs_recent_10_series",
+       "More like this"
+      ],
+      [
+       "series",
+       "recs_recent_10_director_series",
+       "Same creator"
+      ],
+      [
+       "series",
+       "recs_recent_10_writer_series",
+       "Same writer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trending",
+   "folders": [
+    {
+     "key": "c3f0",
+     "title": "For You (Top 100 Today)",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "snoak_top100_movies",
+       "Top 100 Today Movies"
+      ],
+      [
+       "series",
+       "snoak_top100_series",
+       "Top 100 Today Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f1",
+     "title": "Trending",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "trending_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "trending_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f2",
+     "title": "Popular",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "tmdb_popular_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "tmdb_popular_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f3",
+     "title": "Trakt Trending",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "trakt_trending_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "trakt_trending_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f4",
+     "title": "Trakt Popular",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "trakt_popular_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "trakt_popular_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f5",
+     "title": "Trakt Anticipated",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "trakt_anticipated_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "trakt_anticipated_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f6",
+     "title": "IMDb Most Popular",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "trending_imdb_top100_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "trending_imdb_top100_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c3f7",
+     "title": "Most Popular (Top 20)",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "trending_most_popular_top20_movies",
+       "Movies"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "New & Latest",
+   "folders": [
+    {
+     "key": "c4f0",
+     "title": "In Theaters",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "now_playing_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c4f1",
+     "title": "Upcoming Movies",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "upcoming_movies",
+       "Upcoming"
+      ]
+     ]
+    },
+    {
+     "key": "c4f2",
+     "title": "On The Air",
+     "personal": false,
+     "tabs": [
+      [
+       "series",
+       "on_the_air_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c4f3",
+     "title": "Airing Today",
+     "personal": false,
+     "tabs": [
+      [
+       "series",
+       "airing_today_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c4f4",
+     "title": "Digital Releases",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "new_latest_digital_movies",
+       "Latest"
+      ]
+     ]
+    },
+    {
+     "key": "c4f5",
+     "title": "Latest Releases",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "new_latest_releases_movies",
+       "Movies"
+      ],
+      [
+       "movie",
+       "new_latest_movieleaks_movies",
+       "Movieleaks Releases"
+      ]
+     ]
+    },
+    {
+     "key": "c4f6",
+     "title": "Blu-ray Releases",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "new_latest_bluray_movies",
+       "Latest"
+      ]
+     ]
+    },
+    {
+     "key": "c4f7",
+     "title": "Airing Shows",
+     "personal": false,
+     "tabs": [
+      [
+       "series",
+       "new_latest_airing_shows_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c4f8",
+     "title": "NYT Best of 2025",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "awards_nyt_best_2025",
+       "Movies"
+      ],
+      [
+       "movie",
+       "mdblist_list_92337_movies",
+       "Popular 2025 Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c4f9",
+     "title": "Best of 2026",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "mdblist_list_146004_movies",
+       "Popular 2026 Movies"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Studios",
+   "folders": [
+    {
+     "key": "c5f0",
+     "title": "Marvel",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_marvel_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_marvel_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_marvel_toprated_movies",
+       "Top Rated"
+      ],
+      [
+       "movie",
+       "collection_mcu",
+       "Cinematic Universe"
+      ],
+      [
+       "movie",
+       "studio_marvel_spiderman_movies",
+       "Spider-Man"
+      ],
+      [
+       "movie",
+       "studio_marvel_xmen_movies",
+       "X-Men"
+      ],
+      [
+       "movie",
+       "studio_marvel_avengers_movies",
+       "Avengers"
+      ],
+      [
+       "movie",
+       "studio_marvel_animation_movies",
+       "Animation Movies"
+      ],
+      [
+       "series",
+       "studio_marvel_animation_series",
+       "Animation Series"
+      ],
+      [
+       "movie",
+       "studio_marvel_legacy_movies",
+       "Legacy"
+      ]
+     ]
+    },
+    {
+     "key": "c5f1",
+     "title": "DC",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_dc_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_dc_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_dc_toprated_movies",
+       "Top Rated"
+      ],
+      [
+       "movie",
+       "studio_dc_dceu_movies",
+       "Extended Universe"
+      ],
+      [
+       "movie",
+       "studio_dcu_movies",
+       "Universe Movies"
+      ],
+      [
+       "series",
+       "studio_dcu_series",
+       "Universe Series"
+      ],
+      [
+       "movie",
+       "studio_dc_batman_movies",
+       "Batman"
+      ],
+      [
+       "movie",
+       "studio_dc_superman_movies",
+       "Superman"
+      ],
+      [
+       "movie",
+       "studio_dc_animation_movies",
+       "Animated Movies"
+      ],
+      [
+       "series",
+       "studio_dc_animation_series",
+       "Animated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c5f2",
+     "title": "A24",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_a24_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_a24_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c5f3",
+     "title": "Pixar",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_pixar_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_pixar_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c5f4",
+     "title": "Disney Animated",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_disney_animated_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_disney_animated_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_disney_animated_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "studio_disney_animated_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c5f5",
+     "title": "Studio Ghibli",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_ghibli_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c5f6",
+     "title": "Lucasfilm",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_lucasfilm_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_lucasfilm_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_lucasfilm_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "studio_lucasfilm_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c5f7",
+     "title": "Warner Bros",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_warner_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_warner_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_warner_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "studio_warner_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c5f8",
+     "title": "Blumhouse",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_blumhouse_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_blumhouse_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c5f9",
+     "title": "Universal Pictures",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_universal_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_universal_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_universal_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "studio_universal_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c5f10",
+     "title": "Sony Pictures",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_sony_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_sony_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_sony_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "studio_sony_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c5f11",
+     "title": "Paramount Pictures",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "studio_paramount_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "studio_paramount_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "studio_paramount_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "studio_paramount_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Decades",
+   "folders": [
+    {
+     "key": "c6f0",
+     "title": "2020s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_2020s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_2020s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_2020s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_2020s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f1",
+     "title": "2010s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_2010s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_2010s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_2010s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_2010s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f2",
+     "title": "2000s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_2000s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_2000s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_2000s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_2000s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f3",
+     "title": "1990s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_1990s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_1990s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_1990s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_1990s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f4",
+     "title": "1980s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_1980s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_1980s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_1980s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_1980s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f5",
+     "title": "1970s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_1970s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_1970s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_1970s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_1970s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f6",
+     "title": "1960s",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "decade_1960s_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_1960s_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_1960s_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_1960s_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c6f7",
+     "title": "1950s & Before",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "mdblist_list_186481_movies",
+       "1950s Movies"
+      ],
+      [
+       "movie",
+       "decade_1950s_and_before_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "decade_1950s_and_before_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "decade_1950s_and_before_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "decade_1950s_and_before_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Genres",
+   "folders": [
+    {
+     "key": "c7f0",
+     "title": "Action",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_action_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_action_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_action_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_action_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_action_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_action_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f1",
+     "title": "Comedy",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_comedy_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_comedy_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_comedy_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_comedy_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_comedy_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_comedy_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f2",
+     "title": "Drama",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_drama_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_drama_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_drama_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_drama_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_drama_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_drama_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f3",
+     "title": "Sci-Fi",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_scifi_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_scifi_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_scifi_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_scifi_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_scifi_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_scifi_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f4",
+     "title": "Horror",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "mdblist_list_233508_movies",
+       "Dreadit’s Top 50 Scariest Movies 2026"
+      ],
+      [
+       "movie",
+       "genre_horror_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_horror_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_horror_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_horror_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_horror_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c7f5",
+     "title": "Crime",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_crime_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_crime_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_crime_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_crime_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_crime_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_crime_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f6",
+     "title": "Fantasy",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_fantasy_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_fantasy_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_fantasy_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_fantasy_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_fantasy_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_fantasy_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f7",
+     "title": "Mystery",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_mystery_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_mystery_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_mystery_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_mystery_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_mystery_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_mystery_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f8",
+     "title": "Romance",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_romance_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_romance_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_romance_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_romance_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_romance_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_romance_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f9",
+     "title": "Thrillers",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_thriller_movies",
+       "Thriller Movies"
+      ],
+      [
+       "series",
+       "genre_thriller_series",
+       "Thriller Series"
+      ],
+      [
+       "movie",
+       "genre_thriller_latest_movies",
+       "Latest Thriller Movies"
+      ],
+      [
+       "series",
+       "genre_thriller_latest_series",
+       "Latest Thriller Series"
+      ],
+      [
+       "movie",
+       "genre_thriller_toprated_movies",
+       "Top Rated Thriller"
+      ]
+     ]
+    },
+    {
+     "key": "c7f10",
+     "title": "Documentaries",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "mdblist_list_94805_movies",
+       "Curiosity Stream Movies"
+      ],
+      [
+       "series",
+       "mdblist_list_94806_series",
+       "Curiosity Stream Shows"
+      ],
+      [
+       "movie",
+       "genre_documentary_movies",
+       "Documentary Movies"
+      ],
+      [
+       "series",
+       "genre_documentary_series",
+       "Documentary Series"
+      ],
+      [
+       "movie",
+       "genre_documentary_latest_movies",
+       "Latest Documentary Movies"
+      ],
+      [
+       "series",
+       "genre_documentary_latest_series",
+       "Latest Documentary Series"
+      ],
+      [
+       "movie",
+       "genre_documentary_toprated_movies",
+       "Top Rated Documentary Movies"
+      ],
+      [
+       "series",
+       "genre_documentary_toprated_series",
+       "Top Rated Documentary Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f11",
+     "title": "Animated",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_animation_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_animation_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_animation_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_animation_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_animation_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_animation_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f12",
+     "title": "Bollywood",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_bollywood_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_bollywood_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_bollywood_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_bollywood_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_bollywood_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_bollywood_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f13",
+     "title": "Westerns",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "mdblist_list_12930_movies",
+       "Best of Western Movies (1970-)"
+      ],
+      [
+       "movie",
+       "genre_westerns_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_westerns_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "mdblist_list_36743_movies",
+       "Classic"
+      ],
+      [
+       "series",
+       "mdblist_list_67777_series",
+       "Classic Western Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f14",
+     "title": "Sports",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_sports_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_sports_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f15",
+     "title": "Musicals",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_musicals_movies",
+       "Movies"
+      ],
+      [
+       "movie",
+       "genre_musicals_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "genre_musicals_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c7f16",
+     "title": "K-Drama",
+     "personal": false,
+     "tabs": [
+      [
+       "series",
+       "genre_kdrama_popular_series",
+       "Popular"
+      ],
+      [
+       "series",
+       "genre_kdrama_latest_series",
+       "Latest"
+      ]
+     ]
+    },
+    {
+     "key": "c7f17",
+     "title": "Anime",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_anime_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_anime_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f18",
+     "title": "Spy Thrillers",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_spy_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_spy_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f19",
+     "title": "War",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_war_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_war_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f20",
+     "title": "Adventure",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_adventure_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_adventure_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_adventure_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_adventure_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_adventure_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_adventure_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f21",
+     "title": "Family",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_family_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_family_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_family_latest_movies",
+       "Latest Movies"
+      ],
+      [
+       "series",
+       "genre_family_latest_series",
+       "Latest Series"
+      ],
+      [
+       "movie",
+       "genre_family_toprated_movies",
+       "Top Rated Movies"
+      ],
+      [
+       "series",
+       "genre_family_toprated_series",
+       "Top Rated Series"
+      ]
+     ]
+    },
+    {
+     "key": "c7f22",
+     "title": "History",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_history_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_limited_series",
+       "Limited & Anthology"
+      ],
+      [
+       "movie",
+       "genre_history_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "genre_history_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    },
+    {
+     "key": "c7f23",
+     "title": "Romantic Comedy",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "genre_romantic_comedy_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "genre_romantic_comedy_series",
+       "Series"
+      ],
+      [
+       "movie",
+       "genre_romantic_comedy_latest_movies",
+       "Latest"
+      ],
+      [
+       "movie",
+       "genre_romantic_comedy_toprated_movies",
+       "Top Rated"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Themes",
+   "folders": [
+    {
+     "key": "c8f0",
+     "title": "Plot Twists",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_plot_twists",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c8f1",
+     "title": "Heist",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_heists",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_heist_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f2",
+     "title": "Time Travel",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_time_travel",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_time_travel_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f3",
+     "title": "Superhero",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_superhero",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_superhero_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f4",
+     "title": "Zombies",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_zombies",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_zombies_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f5",
+     "title": "Apocalypse",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_apocalypse",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_apocalypse_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f6",
+     "title": "Serial Killer",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_serial_killer",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_serial_killer_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f7",
+     "title": "Whodunnit",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_whodunnit",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c8f8",
+     "title": "Outer Space",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "mdblist_list_3920_movies",
+       "Space Exploration Movies"
+      ],
+      [
+       "movie",
+       "mdblist_list_2905_movies",
+       "Astronomy & Space"
+      ],
+      [
+       "movie",
+       "themed_outer_space_movies",
+       "Movies"
+      ],
+      [
+       "series",
+       "themed_outer_space_series",
+       "Series"
+      ]
+     ]
+    },
+    {
+     "key": "c8f9",
+     "title": "Time Loop",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_time_loop",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c8f10",
+     "title": "Mindfuck",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_mindfuck",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c8f11",
+     "title": "Modern Horror",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_modern_horror_movies",
+       "Must-See"
+      ]
+     ]
+    },
+    {
+     "key": "c8f12",
+     "title": "Horror Classics",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_horror_classics_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c8f13",
+     "title": "True Crime",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "themed_true_crime_movies",
+       "Documentaries"
+      ],
+      [
+       "series",
+       "themed_true_crime_series",
+       "Series"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Directors",
+   "folders": [
+    {
+     "key": "c9f0",
+     "title": "Quentin Tarantino",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_tarantino_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f1",
+     "title": "Christopher Nolan",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_nolan_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f2",
+     "title": "Steven Spielberg",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_spielberg_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f3",
+     "title": "Martin Scorsese",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_scorsese_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f4",
+     "title": "David Fincher",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_fincher_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f5",
+     "title": "Denis Villeneuve",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_villeneuve_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f6",
+     "title": "Stanley Kubrick",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_kubrick_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f7",
+     "title": "Alfred Hitchcock",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_hitchcock_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f8",
+     "title": "Wes Anderson",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_anderson_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f9",
+     "title": "Tim Burton",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_burton_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f10",
+     "title": "Coen Brothers",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_coen_movies",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c9f11",
+     "title": "Guillermo del Toro",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "director_del_toro_movies",
+       "Movies"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Film Collections",
+   "folders": [
+    {
+     "key": "c10f0",
+     "title": "Marvel Cinematic Universe",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_mcu",
+       "Movies"
+      ],
+      [
+       "movie",
+       "collection_marvel_universe_mdb",
+       "Marvel Universe"
+      ]
+     ]
+    },
+    {
+     "key": "c10f1",
+     "title": "Harry Potter",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_harry_potter",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f2",
+     "title": "Lord of the Rings",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_lord_of_the_rings",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f3",
+     "title": "Star Wars",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_star_wars",
+       "Movies"
+      ],
+      [
+       "movie",
+       "collection_universe_star_wars",
+       "(Complete Universe)"
+      ]
+     ]
+    },
+    {
+     "key": "c10f4",
+     "title": "The Hobbit",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_hobbit",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f5",
+     "title": "James Bond",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_bond",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f6",
+     "title": "Mission Impossible",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_mission_impossible",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f7",
+     "title": "Indiana Jones",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_indiana_jones",
+       "Movies"
+      ],
+      [
+       "movie",
+       "collection_universe_indiana_jones",
+       "(Complete)"
+      ]
+     ]
+    },
+    {
+     "key": "c10f8",
+     "title": "Jurassic Park",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_jurassic_park",
+       "Movies"
+      ],
+      [
+       "movie",
+       "collection_universe_jurassic",
+       "Jurassic (Complete)"
+      ]
+     ]
+    },
+    {
+     "key": "c10f9",
+     "title": "Fast & Furious",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_fast_furious",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f10",
+     "title": "John Wick",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_john_wick",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f11",
+     "title": "The Matrix",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_matrix",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f12",
+     "title": "Spider-Man",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_spider_man",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f13",
+     "title": "Superman",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_superman",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f14",
+     "title": "Batman",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_batman",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f15",
+     "title": "Star Trek",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_star_trek",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f16",
+     "title": "Alien",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_alien",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f17",
+     "title": "Terminator",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_terminator",
+       "Movies"
+      ]
+     ]
+    },
+    {
+     "key": "c10f18",
+     "title": "Dune",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_dune",
+       "Movies"
+      ],
+      [
+       "movie",
+       "collection_universe_dune",
+       "Universe"
+      ]
+     ]
+    },
+    {
+     "key": "c10f19",
+     "title": "Avatar",
+     "personal": false,
+     "tabs": [
+      [
+       "movie",
+       "collection_avatar",
+       "Movies"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reality",
+   "folders": [
+    {
+     "key": "c11f0",
+     "title": "Top Reality Shows",
+     "personal": false,
+     "tabs": [
+      [
+       "series",
+       "reality_top_shows",
+       "Top Reality"
+      ]
+     ]
+    },
+    {
+     "key": "c11f1",
+     "title": "Latest Reality Shows",
+     "personal": false,
+     "tabs": [
+      [
+       "series",
+       "reality_latest_shows",
+       "Latest Reality"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

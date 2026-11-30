@@ -33,6 +33,7 @@ _Addon = xbmcaddon.Addon
 xbmcaddon.Addon = lambda id="", *a, **k: _Addon(id or POV)
 
 sys.path.insert(0, xbmcvfs.translatePath(f"special://home/addons/{POV}/resources/lib"))
+sys.path.insert(0, xbmcvfs.translatePath("special://home/addons/plugin.video.ppgrid/"))   # hub.py
 
 from urllib.parse import parse_qsl  # noqa: E402
 from modules import kodi_utils  # noqa: E402
@@ -214,7 +215,59 @@ def sd_surprise(handle, params):
         xbmcgui.Window(10000).setProperty(f"sd.loaded.{params['tag']}", params.get("stamp", "1"))
 
 
-SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise}
+def build_typed(handle, typed):
+    """POV items for [(id_type, id), ...] (tmdb_id / imdb_id mixed), in this order"""
+    if is_tv():
+        from menus.tvshows import Menu
+        mode = "build_tvshow_list"
+    else:
+        from menus.movies import Menu
+        mode = "build_movie_list"
+    built = {}
+    for id_type in ("tmdb_id", "imdb_id"):
+        sub = [i for t, i in typed if t == id_type]
+        if not sub:
+            continue
+        menu = Menu({"mode": mode, "action": "sd_map", "list": sub, "id_type": id_type})
+        items = menu.worker() if is_tv() else menu.build_movies_results()
+        for item in items:
+            built[(id_type, int(item[1].getProperty("pov_sort_order") or 0))] = item
+    order, seen = [], {"tmdb_id": 0, "imdb_id": 0}
+    for t, _i in typed:
+        item = built.get((t, seen[t]))
+        seen[t] += 1
+        if item:
+            order.append(item)
+    add_items(handle, order)
+
+
+def sd_cat(handle, params):
+    """one page of a Home collection's catalog (hub.py: native TMDb / Trakt, else Xperience)"""
+    import hub
+    typ, cat = params.get("t", "movie"), params.get("c", "")
+    page = int(params.get("new_page", "1") or 1)
+    PARAMS["media"] = "tvshows" if typ == "series" else "movies"
+    how, ids = hub.ids_for(typ, cat, page)
+    if how and how[0] == "pov":
+        module = __import__("menus.tvshows" if how[1] == "build_tvshow_list" else "menus.movies", fromlist=["Menu"])
+        p = {"mode": how[1], "action": how[2]}
+        if page > 1:
+            p["new_page"] = str(page)
+        module.Menu(p).run()
+        return
+    if ids:
+        build_typed(handle, ids)
+    end(handle)
+
+
+def sd_hub(handle, params):
+    import hub
+    hub.sd_hub()
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+
+
+SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
+             "sd_hub": sd_hub}
 
 ROUTES = {
     "build_movie_list": ("menus.movies", "Menu"),

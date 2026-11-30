@@ -33,4 +33,5 @@
 	<include file="Includes_PovGrid.xml"/>
 	<include file="Includes_Route.xml"/>
 	<include file="Includes_HomeLines.xml"/>
+	<include file="Includes_HomeHub.xml"/>
 </includes>

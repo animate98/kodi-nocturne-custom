@@ -33,6 +33,37 @@ LISTS = [
 ]
 
 
+FOLDER = "!String.IsEmpty(Window(Home).Property(sd.grid.folder))"   # opened from a Home collection's folder (tools/make_sd_hub.py): tabs
+
+
+def tab_row(options_down):
+    """a Home folder's catalogs as tabs (static items: Includes_HomeHub.xml, include Hub_TabItems)"""
+    def lay(on):
+        sel = "String.IsEqual(ListItem.Property(path),Window(Home).Property(pp.grid.base))"
+        pill = (f'<control type="image"><left>4</left><top>0</top><width>232</width><height>48</height><texture border="24" colordiffuse="{C("ink")}">sd/pill_48.png</texture><visible>Control.HasFocus(9775)</visible></control>'
+                f'<control type="image"><left>4</left><top>0</top><width>232</width><height>48</height><texture border="24" colordiffuse="{C("ink")}">sd/pill_48_o3.png</texture><visible>!Control.HasFocus(9775) + {sel}</visible></control>') if on else \
+               f'<control type="image"><left>4</left><top>0</top><width>232</width><height>48</height><texture border="24" colordiffuse="{C("ink")}">sd/pill_48_o3.png</texture><visible>{sel}</visible></control>'
+        text = (f'<control type="label"><left>16</left><top>0</top><width>208</width><height>48</height><align>center</align><aligny>center</aligny><font>semi_22</font><textcolor>{C("on_ink")}</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9775)</visible></control>'
+                f'<control type="label"><left>16</left><top>0</top><width>208</width><height>48</height><align>center</align><aligny>center</aligny><font>semi_22</font><textcolor>{C("ink")}</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9775)</visible></control>') if on else \
+               f'<control type="label"><left>16</left><top>0</top><width>208</width><height>48</height><align>center</align><aligny>center</aligny><font>semi_22</font><textcolor>{C("ink2")}</textcolor><label>$INFO[ListItem.Label]</label></control>'
+        return pill + text
+    return f"""\t\t<!-- a Home folder's catalogs (the line's tabs): OK shows that catalog -->
+\t\t<control type="list" id="9775">
+\t\t\t<left>{LEFT - 4}</left><top>222</top><width>{WIDTH + 8}</width><height>48</height>
+\t\t\t<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime>
+\t\t\t<visible>{FOLDER}</visible>
+\t\t\t<onup>9771</onup>
+{options_down}
+\t\t\t<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(path)],home)</onclick>
+\t\t\t<onclick>SetProperty(pp.grid.page,1,home)</onclick>
+\t\t\t<itemlayout width="240" height="48">{lay(False)}</itemlayout>
+\t\t\t<focusedlayout width="240" height="48">{lay(True)}</focusedlayout>
+\t\t\t<content>
+\t\t\t\t<include>Hub_TabItems</include>
+\t\t\t</content>
+\t\t</control>"""
+
+
 def C(name):
     return f"$VAR[C_{name}]"
 
@@ -80,7 +111,8 @@ def panel(k):
 \t\t\t\t<effect type="fade" start="100" end="0" {G.T}/>
 \t\t\t</animation>
 \t\t\t<animation effect="fade" start="100" end="0" time="0" condition="Container({me}).IsUpdating | !{G.loaded(k)}">Conditional</animation>
-\t\t\t<onup>9771</onup>
+\t\t\t<onup condition="{FOLDER}">9775</onup>
+\t\t\t<onup condition="!{FOLDER}">9771</onup>
 \t\t\t<ondown>noop</ondown>
 {nav}\t\t\t<onclick>Action(Info)</onclick>
 \t\t\t<itemlayout width="{CELL_W}" height="{CELL_H}">
@@ -118,6 +150,7 @@ def grid():
 <window id="1158">
 	<defaultcontrol always="true">{G.PANELS[1]}</defaultcontrol>
 {focus_cur}
+	<onunload>ClearProperty(sd.grid.folder,home)</onunload>
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>SD_Background</include>
@@ -127,10 +160,13 @@ def grid():
 			<font>semi_24</font><textcolor>{C('ink2')}</textcolor><focusedcolor>{C('on_ink')}</focusedcolor><align>center</align><aligny>center</aligny>
 			<texturefocus border="24" colordiffuse="{C('ink')}">sd/pill_48.png</texturefocus><texturenofocus/>
 			<label>Options</label>
+			<ondown condition="{FOLDER}">9775</ondown>
 {options_down}
 			<onclick>Action(ContextMenu)</onclick>
 		</control>
-		<!-- the line's name in its colour, and the page -->
+		<!-- the line's name in its colour, and the page (up a little when a Home folder's tabs are below) -->
+		<control type="group">
+		<animation effect="slide" start="0,0" end="0,-40" time="0" condition="{FOLDER}">Conditional</animation>
 		<control type="image"><left>{LEFT}</left><top>184</top><width>34</width><height>34</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">sd/disc_34.png</texture></control>
 		<control type="label">
 			<left>{LEFT + 50}</left><top>176</top><width>1300</width><height>52</height><aligny>center</aligny>
@@ -143,6 +179,8 @@ def grid():
 			<label>Page $INFO[{G.PAGE}]</label>
 		</control>
 		<control type="image"><left>{LEFT}</left><top>246</top><width>{WIDTH}</width><height>6</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">common/white.png</texture></control>
+		</control>
+{tab_row(options_down.replace(chr(9) * 3 + "<ondown", chr(9) * 3 + "<ondown"))}
 		<!-- previous / next page -->
 		<control type="image">
 			<left>8</left><top>{mid + 40}</top><width>40</width><height>40</height><texture colordiffuse="{C('ink2')}">sd/tri_left.png</texture>
