@@ -11,7 +11,8 @@ Without that file, Xperience-only catalogs are left out.
 Routes (default.py):
     ?mode=sd_cat&t=movie|series&c=<catalogId>[&new_page=N]   one page (20) of a catalog, as POV items
     ?mode=sd_hub                                               the personal folders' names, art and tab names,
-                                                               and whether Xperience is set up -> Window(Home)
+                                                               the streaming folders' logos, and whether
+                                                               Xperience is set up -> Window(Home)
 """
 import hashlib
 import json
@@ -176,6 +177,102 @@ def personal_title(name):
     return m.group(1).strip() if m else ""
 
 
+# ---- the streaming services' logos (the grid's header) -------------------------------------------------------------
+LOGOS = os.path.join(DATA, "logos")
+# the skin's grounds (colors/defaults.xml: ground, n_ground) and the contrast a logo's every part needs on them
+GROUNDS = {"day": (0xF4, 0xF4, 0xF1), "night": (0x16, 0x17, 0x1B)}
+CONTRAST = 3.0
+
+
+def folder_service(fo):
+    """'netflix' for a folder whose catalogs are a streaming service's (streaming_netflix_movies, ...)"""
+    from hub_rules import LOGO_NETWORK
+    for _t, cat, _l in fo.get("tabs", []):
+        m = re.match(r"streaming_([a-z]+?)_(?:latest_|toprated_|originals_)?(?:movies|series)$", cat)
+        if m and m.group(1) in LOGO_NETWORK:
+            return m.group(1)
+    return ""
+
+
+def _lum(c):
+    def ch(v):
+        v /= 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * ch(c[0]) + 0.7152 * ch(c[1]) + 0.0722 * ch(c[2])
+
+
+def _fit(img, ground):
+    """the logo for this ground: parts it can't be read on get the theme's ink (grey / black / white parts) or move
+    toward it (coloured ones) just far enough; parts already readable keep the brand's colour"""
+    lg = _lum(ground)
+    dark = lg < 0.5
+    ink = (0xE3, 0xE2, 0xDF) if dark else (0x15, 0x16, 0x1A)
+
+    def ok(c):
+        a, b = _lum(c), lg
+        return (max(a, b) + 0.05) / (min(a, b) + 0.05) >= CONTRAST
+    memo = {}
+
+    def fix(c):
+        if c in memo:
+            return memo[c]
+        out = c
+        if not ok(c):
+            hi, lo = max(c), min(c)
+            if hi == 0 or (hi - lo) / hi < 0.25:
+                out = ink
+            else:
+                for n in range(1, 11):
+                    t = n / 10
+                    out = tuple(round(v + (i - v) * t) for v, i in zip(c, ink))
+                    if ok(out):
+                        break
+        memo[c] = out
+        return out
+    px = img.load()
+    w, h = img.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a:
+                px[x, y] = fix((r, g, b)) + (a,)
+    return img
+
+
+def service_logo(svc):
+    """logos/<svc>_day.png and _night.png (TMDb's network logo, fitted to each ground); their shared prefix, or ''.
+    Made once; a failed try isn't repeated this Kodi session"""
+    from hub_rules import LOGO_NETWORK
+    base = os.path.join(LOGOS, svc)
+    if os.path.exists(base + "_night.png") and os.path.exists(base + "_day.png"):
+        return base
+    if svc not in LOGO_NETWORK or HOME.getProperty(f"sd.logo.tried.{svc}"):
+        return ""
+    HOME.setProperty(f"sd.logo.tried.{svc}", "1")
+    try:
+        from indexers import tmdb_api
+        from PIL import Image
+        import io
+        net = tmdb_api.get_tmdb(f"/3/network/{LOGO_NETWORK[svc]}") or {}
+        path = net.get("logo_path")
+        if not path:
+            return ""
+        with urllib.request.urlopen(f"https://image.tmdb.org/t/p/w500{path}", timeout=15) as r:
+            raw = r.read()
+        os.makedirs(LOGOS, exist_ok=True)
+        src = Image.open(io.BytesIO(raw)).convert("RGBA")
+        bbox = src.getbbox()
+        if bbox:
+            src = src.crop(bbox)
+        for name, ground in GROUNDS.items():
+            _fit(src.copy(), ground).save(f"{base}_{name}.png")
+        return base
+    except Exception as e:
+        import xbmc
+        xbmc.log(f"Grid helper: no logo for {svc} ({e})", xbmc.LOGWARNING)
+        return ""
+
+
 def sd_hub():
     """the personal folders (recently watched #n): their title and a backdrop, as Window(Home) sd.hub.<key>.*"""
     from indexers import tmdb_api
@@ -183,6 +280,8 @@ def sd_hub():
     for c in hub()["collections"]:
         for fo in c["folders"]:
             if not fo.get("personal"):
+                svc = folder_service(fo)
+                HOME.setProperty(f"sd.hub.{fo['key']}.logo", service_logo(svc) if svc else "")
                 continue
             typ, cat = fo["tabs"][0][0], fo["tabs"][0][1]
             title = personal_title(names.get(f"{cat}|{typ}", ""))

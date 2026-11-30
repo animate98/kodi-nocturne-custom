@@ -18,7 +18,9 @@ director's films, Right the lead actor's, Left the second star's, Down the same 
 first, loaded one line at a time (Kodi 22 RC crashes when several add-on Pythons start together). Home has three
 tabs: Home, Movies (where Kodi starts) and Series. The Home tab shows your collections from a Nuvio / Xperience
 export (`tools/make_sd_hub.py`, data in `tools/data/`): each collection is a line of folder tiles, and a folder opens
-the grid with its catalogs as tabs. A catalog that maps onto TMDb / Trakt is built from POV's own calls
+the grid with its catalogs as tabs. A streaming service's folder shows that service's logo at the top: the grid helper
+fetches it from TMDb once and keeps a day and a night version on the box (`addon_data/plugin.video.ppgrid/logos`,
+never in the repo), with any part too dark or too pale for the theme recoloured; without one, the folder's name. A catalog that maps onto TMDb / Trakt is built from POV's own calls
 (`plugin.video.ppgrid/hub_rules.py`); the rest come from your Xperience add-on. Its link (it carries a token) stays on
 the box: Add-ons → My add-ons → Video add-ons → Passe-partout grid helper → Configure → "Xperience link", then
 "Check the link and refresh Home" (an older `addon_data/plugin.video.ppgrid/xperience.url` file still works). Without a
@@ -35,11 +37,14 @@ decoder's bitrate over the last minute, frames and drops, the HDMI output and wh
 system. Home's Continue Watching line is your Trakt playback progress. POV's Up Next pop-up is a card in the
 bottom-right corner (`1080i/episodes.xml`): the next episode's still and name, Play now / Stop; Back hides it.
 
-`scripts/pov_patch.py` makes a few small edits to POV's own files (POV 6.11 only; it changes nothing when the lines
-differ, and a POV update replaces them): Back on Resume / Start over returns to the copies list on the chosen copy;
-Up Next ignores a credits time of 0 (the credits databases' "no data"), so it no longer opens at the start of an
-episode; stopping an episode yourself drops the queued next one (it played in a loop); and the Up Next card gets the
-next episode's still. The skin runs it once per Kodi session, and `deploy.sh` runs it too.
+Six Degrees Custom's fixes to POV live in the grid helper, `plugin.video.ppgrid/sd_pov_hooks.py`, and wrap POV's
+functions by name while it runs rather than editing its code: Back on Resume / Start over returns to the copies list on
+the chosen copy; Up Next ignores a credits time of 0 (the credits databases' "no data") or one in the first half of the
+episode, so it no longer opens at the start; stopping an episode yourself drops the queued next one (it played in a
+loop); and the Up Next card gets the next episode's still. POV loads them through one import line at the top of its
+`resources/lib/router.py`, which `pov_inject.py` adds; a POV update replaces that file, so the grid helper checks for
+the line on every call (before any play) and `deploy.sh` runs it too. If a POV update renames something a fix wraps,
+that fix turns off and says so in the log ("POV hook"); POV runs as it is.
 
 ## Layout
 

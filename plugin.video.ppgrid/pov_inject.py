@@ -1,21 +1,25 @@
-# Small fixes to POV's own files, each file only where its lines are exactly as expected (POV 6.11); a POV update
-# that changes them is left alone, and the update's files simply replace the edit. Run by install_keymap.py (once
-# per Kodi session) and deploy.sh.
-# - Back on the Resume / Start over question returns to the copies list, on the copy that was chosen (POV ends the
-#   whole play there).
-# - Up Next: a credits time of 0 (the databases' "no data") or one in the first half of the episode is ignored, so
-#   the pop-up keeps to POV's own timing instead of opening at the start.
-# - Stopping an episode yourself drops the queued next episode (POV played it, and the one after, in a loop);
-#   it still follows when the episode ends on its own or on Up Next's Play.
-# - Up Next gets the next episode's still (tikiskins.thumb), its name (tikiskins.ep_name) and the series'
-#   (tikiskins.show) for the skin's card (1080i/episodes.xml).
+# Loads Six Degrees Custom's fixes to POV (sd_pov_hooks.py, next to this file) into POV: one import at the top of
+# POV's resources/lib/router.py, which doesn't depend on POV's version. The fixes wrap POV's functions by name while it
+# runs; one a POV update no longer has is skipped and logged. An update replaces router.py, so the grid helper
+# (default.py) checks for the line on every call - a quick read, before any play - and deploy.sh runs this too.
+# The first time, it also undoes the line edits the skin's old scripts/pov_patch.py made (OLD_EDITS), where present.
 import os
 
 POV = "/storage/.kodi/addons/plugin.video.pov/resources/lib/"
+HOOK_MARK = "# sixdegrees: hooks"
+# the old edits' marks
 MARK = "# sixdegrees: back to the list"
 MARK2 = "# sixdegrees: up next"
+HOOK = (HOOK_MARK + " (added by plugin.video.ppgrid/pov_inject.py; the fixes are in its sd_pov_hooks.py)\n"
+        "try:\n"
+        "\timport sys, xbmcvfs\n"
+        "\t_sd = xbmcvfs.translatePath('special://home/addons/plugin.video.ppgrid')\n"
+        "\tif _sd not in sys.path: sys.path.append(_sd)\n"
+        "\timport sd_pov_hooks\n"
+        "except Exception: pass\n")
 
-EDITS = {
+# the line edits of earlier versions (the original text, the edited text), undone where found
+OLD_EDITS = {
     "modules/player.py": [
         ("\t\t\tif bookmark == 'cancel': return progress_media() if callable(progress_media) else None\n",
          "\t\t\tif bookmark == 'cancel': return (progress_media() if callable(progress_media) else None) or 'cancel'  %s\n" % MARK),
@@ -44,8 +48,7 @@ EDITS = {
 }
 
 
-# a second set, applied on its own (files the first set has already changed keep that change)
-EDITS2 = {
+OLD_EDITS2 = {
     "indexers/segments.py": [
         ("\t\t\tif outro_start is not None:\n\t\t\t\tresult['credits'] = int(outro_start)\n",
          "\t\t\tif outro_start:  %s\n\t\t\t\tresult['credits'] = int(outro_start)\n" % MARK2, 1),
@@ -87,7 +90,8 @@ EDITS2 = {
 }
 
 
-def apply(edits_by_file, mark):
+
+def undo(edits_by_file):
     done = []
     for rel, edits in edits_by_file.items():
         path = POV + rel
@@ -96,21 +100,30 @@ def apply(edits_by_file, mark):
                 text = f.read()
         except OSError:
             continue
-        if mark in text:
-            continue
-        if not all(text.count(e[0]) == (e[2] if len(e) > 2 else 1) for e in edits):
-            continue
+        new_text = text
         for e in edits:
-            text = text.replace(e[0], e[1])
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
-        done.append(rel)
+            new_text = new_text.replace(e[1], e[0])
+        if new_text != text:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new_text)
+            done.append(rel + " (old edit undone)")
     return done
 
 
 def patch():
-    return apply(EDITS, MARK) + apply(EDITS2, MARK2)
-
+    """[] when POV already loads the hooks (the usual case: one small read)"""
+    path = POV + "router.py"
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return []
+    if HOOK_MARK in text:
+        return []
+    done = undo(OLD_EDITS2) + undo(OLD_EDITS)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(HOOK + text)
+    return done + ["router.py (hooks loaded)"]
 
 if __name__ == "__main__":
     print(patch())

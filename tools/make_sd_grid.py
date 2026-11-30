@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_pp_grid as G  # noqa: E402  (paging: role(), path_var(), page_is(), loaded(), full(), PANELS ...)
+import make_sd_hub as H  # noqa: E402  (TABS_MAX: the tab row's buttons)
 
 OUT = Path(__file__).resolve().parent.parent / "skin.sixdegrees.custom/1080i"
 HELPER = "plugin://plugin.video.ppgrid/?mode=build_movie_list&amp;action="
@@ -33,35 +34,58 @@ LISTS = [
 ]
 
 
+TAB0 = 9800        # the tab buttons 9800 + n
+TABS_TOP = 152     # a folder page: the logo above, the tabs and a hairline (200), the grid {LIFT} px higher
+LIFT = 30
 FOLDER = "!String.IsEmpty(Window(Home).Property(sd.grid.folder))"   # opened from a Home collection's folder (tools/make_sd_hub.py): tabs
 
 
+def tab_selected(n):
+    return f"String.IsEqual(Window(Home).Property(sd.grid.tp{n}),Window(Home).Property(pp.grid.base))"
+
+
 def tab_row(options_down):
-    """a Home folder's catalogs as tabs (static items: Includes_HomeHub.xml, include Hub_TabItems)"""
-    def lay(on):
-        sel = "String.IsEqual(ListItem.Property(path),Window(Home).Property(pp.grid.base))"
-        pill = (f'<control type="image"><left>4</left><top>0</top><width>232</width><height>48</height><texture border="24" colordiffuse="{C("ink")}">sd/pill_48.png</texture><visible>Control.HasFocus(9775)</visible></control>'
-                f'<control type="image"><left>4</left><top>0</top><width>232</width><height>48</height><texture border="24" colordiffuse="{C("ink")}">sd/pill_48_o3.png</texture><visible>!Control.HasFocus(9775) + {sel}</visible></control>') if on else \
-               f'<control type="image"><left>4</left><top>0</top><width>232</width><height>48</height><texture border="24" colordiffuse="{C("ink")}">sd/pill_48_o3.png</texture><visible>{sel}</visible></control>'
-        text = (f'<control type="label"><left>16</left><top>0</top><width>208</width><height>48</height><align>center</align><aligny>center</aligny><font>semi_22</font><textcolor>{C("on_ink")}</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9775)</visible></control>'
-                f'<control type="label"><left>16</left><top>0</top><width>208</width><height>48</height><align>center</align><aligny>center</aligny><font>semi_22</font><textcolor>{C("ink")}</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9775)</visible></control>') if on else \
-               f'<control type="label"><left>16</left><top>0</top><width>208</width><height>48</height><align>center</align><aligny>center</aligny><font>semi_22</font><textcolor>{C("ink2")}</textcolor><label>$INFO[ListItem.Label]</label></control>'
-        return pill + text
+    """a Home folder's catalogs as tabs at their own width: one button per tab, filled from the folder's tile when it
+    opens (tools/make_sd_hub.py, open_folder: sd.grid.t<n> label, tp<n> catalog, tx<n> only from Xperience). The
+    current tab in full ink, underlined in the folder's colour; the focused one underlined in ink"""
+    buttons = []
+    for n in range(H.TABS_MAX):
+        downs = options_down.replace("\t\t\t<ondown", "\t\t\t\t<ondown")
+        buttons.append(f"""\t\t\t<control type="button" id="{TAB0 + n}">
+\t\t\t\t<width>auto</width><height>48</height><textoffsetx>0</textoffsetx>
+\t\t\t\t<font>semi_24</font><align>left</align><aligny>center</aligny>
+\t\t\t\t<textcolor>$VAR[Grid_TabInk{n}]</textcolor><focusedcolor>{C('ink')}</focusedcolor>
+\t\t\t\t<texturefocus border="0,0,0,4" colordiffuse="{C('ink')}">sd/tab_line.png</texturefocus>
+\t\t\t\t<texturenofocus border="0,0,0,4" colordiffuse="$VAR[Grid_TabLine{n}]">sd/tab_line.png</texturenofocus>
+\t\t\t\t<label>$INFO[Window(Home).Property(sd.grid.t{n})]</label>
+\t\t\t\t<visible>!String.IsEmpty(Window(Home).Property(sd.grid.t{n})) + [String.IsEmpty(Window(Home).Property(sd.grid.tx{n})) | !String.IsEmpty(Window(Home).Property(sd.hub.xp))]</visible>
+\t\t\t\t<onup>noop</onup>
+{downs}
+\t\t\t\t<onclick>SetProperty(pp.grid.base,$INFO[Window(Home).Property(sd.grid.tp{n})],home)</onclick>
+\t\t\t\t<onclick>SetProperty(pp.grid.page,1,home)</onclick>
+\t\t\t</control>""")
     return f"""\t\t<!-- a Home folder's catalogs (the line's tabs): OK shows that catalog -->
-\t\t<control type="list" id="9775">
-\t\t\t<left>{LEFT - 4}</left><top>222</top><width>{WIDTH + 8}</width><height>48</height>
-\t\t\t<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime>
+\t\t<control type="grouplist" id="9775">
+\t\t\t<left>{LEFT}</left><top>{TABS_TOP}</top><width>{WIDTH}</width><height>48</height>
+\t\t\t<orientation>horizontal</orientation><itemgap>48</itemgap><usecontrolwidth>true</usecontrolwidth>
+\t\t\t<scrolltime tween="cubic" easing="out">200</scrolltime>
 \t\t\t<visible>{FOLDER}</visible>
-\t\t\t<onup>9771</onup>
-{options_down}
-\t\t\t<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(path)],home)</onclick>
-\t\t\t<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-\t\t\t<itemlayout width="240" height="48">{lay(False)}</itemlayout>
-\t\t\t<focusedlayout width="240" height="48">{lay(True)}</focusedlayout>
-\t\t\t<content>
-\t\t\t\t<include>Hub_TabItems</include>
-\t\t\t</content>
+{chr(10).join(buttons)}
 \t\t</control>"""
+
+
+def tab_vars():
+    out = []
+    for n in range(H.TABS_MAX):
+        out.append(f"""\t<variable name="Grid_TabInk{n}">
+\t\t<value condition="{tab_selected(n)}">{C('ink')}</value>
+\t\t<value>{C('ink2')}</value>
+\t</variable>
+\t<variable name="Grid_TabLine{n}">
+\t\t<value condition="{tab_selected(n)}">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+\t\t<value>00FFFFFF</value>
+\t</variable>""")
+    return "\n".join(out)
 
 
 def C(name):
@@ -76,10 +100,18 @@ CELL_H = PH + 40
 TOP = 300
 
 
-def poster(art):
-    return f"""<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height><texture diffuse="sd/mask_164x246.png" colordiffuse="{C('wash')}">common/white.png</texture></control>
+def poster(art, focused=False):
+    """the poster on its wash; unfocused, the title shows until it loads. The focused copy is a second image that
+    loads anew the first time a poster is focused: no title under it (it flashed), and loaded at once from the
+    texture the unfocused poster already has (no background load, no fade)"""
+    wash = f"""<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height><texture diffuse="sd/mask_164x246.png" colordiffuse="{C('wash')}">common/white.png</texture></control>"""
+    if focused:
+        return wash + f"""
+\t\t\t\t\t<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height><aspectratio>scale</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">{art}</texture></control>"""
+    return wash + f"""
 \t\t\t\t\t<control type="label"><left>10</left><top>10</top><width>{PW - 20}</width><height>{PH - 20}</height><font>semi_20</font><textcolor>{C('ink2')}</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
 \t\t\t\t\t<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_164x246.png">{art}</texture></control>"""
+
 
 
 def panel(k):
@@ -87,13 +119,17 @@ def panel(k):
     P, COLS = G.PAGES, G.COLS
     right = [f'<onright condition="{G.page_is(n)} + {G.full(k)} + {G.loaded(nxt_k)}">SetProperty(pp.grid.page,{n + 1},home)</onright>'
              for n in P if n % 3 == k and n < G.MAX_PAGES]
-    right += [f'<onright condition="{G.full(k)} + {G.loaded(nxt_k)} + Integer.IsEqual(Container({me}).CurrentItem,{r * COLS + COLS})">'
+    # the end of row r: its 10th poster, or the page's last one when the row is short (POV drops a title it can't
+    # build, so a page can hold 18-19) - otherwise the page turned but focus stayed on the hidden panel
+    right += [f'<onright condition="{G.full(k)} + {G.loaded(nxt_k)} + {G.row_end(me, r)}">'
               f'SetFocus({G.pid(nxt_k)},{r * COLS},absolute)</onright>' for r in range(G.ROWS)]
     left = [f'<onleft condition="{G.page_is(n)} + {G.loaded(prv_k)}">SetProperty(pp.grid.page,{n - 1},home)</onleft>'
             for n in P if n % 3 == k and n > 1]
     left += [f'<onleft condition="!{G.page_is(1)} + {G.loaded(prv_k)} + Integer.IsEqual(Container({me}).CurrentItem,{r * COLS + 1})">'
              f'SetFocus({G.pid(prv_k)},{r * COLS + COLS - 1},absolute)</onleft>' for r in range(G.ROWS)]
     nav = "".join(f"\t\t\t{t}\n" for t in right + ["<onright>noop</onright>"] + left + ["<onleft>noop</onleft>"])
+    tab_ups = "".join(f'\t\t\t<onup condition="{FOLDER} + {tab_selected(n)}">SetFocus({TAB0 + n})</onup>\n'
+                      for n in range(H.TABS_MAX))
     px = (CELL_W - PW) // 2
     cx, cy = px + PW // 2, 20 + PH // 2
     return f"""\t\t<!-- panel {k}: pages n with n % 3 == {k} -->
@@ -112,7 +148,7 @@ def panel(k):
 \t\t\t</animation>
 \t\t\t<animation effect="fade" start="100" end="0" time="0" condition="Container({me}).IsUpdating | !{G.loaded(k)}">Conditional</animation>
 \t\t\t<onup condition="{FOLDER}">9775</onup>
-\t\t\t<onup condition="!{FOLDER}">9771</onup>
+{tab_ups}\t\t\t<onup condition="!{FOLDER}">9771</onup>
 \t\t\t<ondown>noop</ondown>
 {nav}\t\t\t<onclick>Action(Info)</onclick>
 \t\t\t<itemlayout width="{CELL_W}" height="{CELL_H}">
@@ -128,7 +164,7 @@ def panel(k):
 \t\t\t\t\t\t<effect type="zoom" start="100" end="110" center="{cx - px},{cy - 20}" time="240" tween="cubic" easing="out"/>
 \t\t\t\t\t</animation>
 \t\t\t\t\t<control type="image"><left>-22</left><top>-16</top><width>{PW + 44}</width><height>{PH + 44}</height><texture border="40" colordiffuse="{C('shadow')}">sd/shadow_card.png</texture><visible>Control.HasFocus({me})</visible></control>
-\t\t\t\t\t{poster('$VAR[PovGrid_Art]')}
+\t\t\t\t\t{poster('$VAR[PovGrid_Art]', focused=True)}
 \t\t\t\t\t<control type="image"><left>-8</left><top>-8</top><width>{PW + 16}</width><height>{PH + 16}</height><texture border="14" colordiffuse="{C('ink')}">sd/frame_o4.png</texture><visible>Control.HasFocus({me})</visible></control>
 \t\t\t\t</control>
 \t\t\t</focusedlayout>
@@ -154,19 +190,18 @@ def grid():
 	<include>Anim_WindowOpenClose</include>
 	<controls>
 		<include>SD_Background</include>
+		<!-- an Index line: the brand, Options, the line's name in its colour and the page -->
+		<control type="group">
+		<visible>!{FOLDER}</visible>
 		<include>SD_BrandAndClock</include>
 		<control type="button" id="9771">
 			<left>1500</left><top>58</top><width>200</width><height>48</height>
 			<font>semi_24</font><textcolor>{C('ink2')}</textcolor><focusedcolor>{C('on_ink')}</focusedcolor><align>center</align><aligny>center</aligny>
 			<texturefocus border="24" colordiffuse="{C('ink')}">sd/pill_48.png</texturefocus><texturenofocus/>
 			<label>Options</label>
-			<ondown condition="{FOLDER}">9775</ondown>
 {options_down}
 			<onclick>Action(ContextMenu)</onclick>
 		</control>
-		<!-- the line's name in its colour, and the page (up a little when a Home folder's tabs are below) -->
-		<control type="group">
-		<animation effect="slide" start="0,0" end="0,-40" time="0" condition="{FOLDER}">Conditional</animation>
 		<control type="image"><left>{LEFT}</left><top>184</top><width>34</width><height>34</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">sd/disc_34.png</texture></control>
 		<control type="label">
 			<left>{LEFT + 50}</left><top>176</top><width>1300</width><height>52</height><aligny>center</aligny>
@@ -180,23 +215,58 @@ def grid():
 		</control>
 		<control type="image"><left>{LEFT}</left><top>246</top><width>{WIDTH}</width><height>6</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">common/white.png</texture></control>
 		</control>
-{tab_row(options_down.replace(chr(9) * 3 + "<ondown", chr(9) * 3 + "<ondown"))}
-		<!-- previous / next page -->
+		<!-- a Home folder: the streaming service's logo (the grid helper fetches it from TMDb, hub.service_logo: a day
+		     and a night version), else the folder's name in its colour; the clock; a hairline under the tabs; the page
+		     at the bottom right. The film menu (Options on an Index line) is the remote's Menu key here -->
+		<control type="group">
+		<visible>{FOLDER}</visible>
 		<control type="image">
-			<left>8</left><top>{mid + 40}</top><width>40</width><height>40</height><texture colordiffuse="{C('ink2')}">sd/tri_left.png</texture>
+			<left>{LEFT}</left><top>56</top><width>420</width><height>60</height>
+			<aspectratio align="left" aligny="center">keep</aspectratio>
+			<texture>$VAR[Grid_Logo]</texture>
+			<visible>!String.IsEmpty(Window(Home).Property(sd.grid.logo))</visible>
+		</control>
+		<control type="group">
+			<visible>String.IsEmpty(Window(Home).Property(sd.grid.logo))</visible>
+			<control type="image"><left>{LEFT}</left><top>69</top><width>34</width><height>34</height><texture colordiffuse="$INFO[Window(Home).Property(sd.grid.colour)]">sd/disc_34.png</texture></control>
+			<control type="label">
+				<left>{LEFT + 50}</left><top>60</top><width>1300</width><height>52</height><aligny>center</aligny>
+				<font>disp_44</font><textcolor>{C('ink')}</textcolor>
+				<label>$INFO[Window(Home).Property(pp.grid.title)]</label>
+			</control>
+		</control>
+		<control type="label"><left>1500</left><top>64</top><width>356</width><height>48</height><font>xb_30</font><textcolor>{C('ink')}</textcolor><align>right</align><label>$INFO[System.Time]</label></control>
+		<control type="image"><left>{LEFT}</left><top>{TABS_TOP + 48}</top><width>{WIDTH}</width><height>2</height><texture colordiffuse="{C('hair')}">common/white.png</texture></control>
+		<control type="label">
+			<left>1356</left><top>{TOP + CELL_H * 2 + 150}</top><width>500</width><height>36</height><align>right</align>
+			<font>semi_26</font><textcolor>{C('ink2')}</textcolor>
+			<label>Page $INFO[{G.PAGE}]</label>
+		</control>
+		</control>
+{tab_row(options_down)}
+		<!-- previous / next page: Passe-partout's chevrons (media/sd/chevron_*.png) at half its size, 60 x 60 (the stroke
+		     about 16 x 49), centred in the 64 px margins -->
+		<control type="image">
+			<left>{32 - 30}</left><top>{mid + 30}</top><width>60</width><height>60</height><aspectratio>keep</aspectratio>
+			<texture colordiffuse="{C('ink2')}">sd/chevron_left.png</texture>
+			<animation effect="slide" start="0,0" end="0,-{LIFT}" time="0" condition="{FOLDER}">Conditional</animation>
 			<visible>!{G.page_is(1)} + !String.IsEmpty({G.PAGE})</visible>
 		</control>
 		<control type="image">
-			<left>1872</left><top>{mid + 40}</top><width>40</width><height>40</height><texture colordiffuse="{C('ink2')}">sd/tri_right.png</texture>
+			<left>{1888 - 30}</left><top>{mid + 30}</top><width>60</width><height>60</height><aspectratio>keep</aspectratio>
+			<texture colordiffuse="{C('ink2')}">sd/chevron_right.png</texture>
+			<animation effect="slide" start="0,0" end="0,-{LIFT}" time="0" condition="{FOLDER}">Conditional</animation>
 			<visible>{cur_full}</visible>
 		</control>
 		<control type="group">
 			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<animation effect="slide" start="0,0" end="0,-{LIFT}" time="0" condition="{FOLDER}">Conditional</animation>
 {chr(10).join(panel(k) for k in range(3))}
 		</control>
 		<control type="label">
 			<left>{LEFT}</left><top>{TOP + 200}</top><width>{WIDTH}</width><height>60</height><align>center</align><aligny>center</aligny>
 			<font>semi_26</font><textcolor>{C('ink2')}</textcolor><label>Loading the line…</label>
+			<animation effect="slide" start="0,0" end="0,-{LIFT}" time="0" condition="{FOLDER}">Conditional</animation>
 			<visible>{cur_waiting} + !String.IsEmpty({G.BASE})</visible>
 		</control>
 		<!-- the station in focus -->
@@ -289,6 +359,12 @@ def main():
 \t\t<value>$INFO[ListItem.Art(poster)]</value>
 \t</variable>
 {chr(10).join(G.path_var(k) for k in range(3))}
+\t<!-- a Home folder's header logo: logos/<service>_night.png / _day.png on the box (hub.service_logo) -->
+\t<variable name="Grid_Logo">
+\t\t<value condition="Skin.HasSetting(sd.night)">$INFO[Window(Home).Property(sd.grid.logo),,_night.png]</value>
+\t\t<value>$INFO[Window(Home).Property(sd.grid.logo),,_day.png]</value>
+\t</variable>
+{tab_vars()}
 </includes>
 """)
     print("wrote Custom_1158_PovGrid.xml, Custom_1159_PovIndex.xml, Includes_PovGrid.xml")

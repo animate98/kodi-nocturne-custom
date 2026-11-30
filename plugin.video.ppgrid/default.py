@@ -23,6 +23,7 @@ import re
 import sys
 
 import xbmcaddon
+import xbmc
 import xbmcplugin
 import xbmcvfs
 
@@ -223,6 +224,8 @@ def build_typed(handle, typed):
     else:
         from menus.movies import Menu
         mode = "build_movie_list"
+    # each built item back to its id (POV numbers its items from 1, and drops one it can't build): by the item's own
+    # TMDb / IMDb id, else by POV's position (pov_sort_order, 1-based)
     built = {}
     for id_type in ("tmdb_id", "imdb_id"):
         sub = [i for t, i in typed if t == id_type]
@@ -230,14 +233,19 @@ def build_typed(handle, typed):
             continue
         menu = Menu({"mode": mode, "action": "sd_map", "list": sub, "id_type": id_type})
         items = menu.worker() if is_tv() else menu.build_movies_results()
+        uid = "tmdb" if id_type == "tmdb_id" else "imdb"
         for item in items:
-            built[(id_type, int(item[1].getProperty("pov_sort_order") or 0))] = item
-    order, seen = [], {"tmdb_id": 0, "imdb_id": 0}
-    for t, _i in typed:
-        item = built.get((t, seen[t]))
-        seen[t] += 1
-        if item:
-            order.append(item)
+            li = item[1]
+            got = li.getUniqueID(uid) or li.getVideoInfoTag().getUniqueID(uid)
+            if got:
+                built[(id_type, str(got))] = item
+            else:
+                try:
+                    pos = int(li.getProperty("pov_sort_order"))
+                    built.setdefault((id_type, sub[pos - 1]), item)
+                except (ValueError, IndexError):
+                    pass
+    order = [built[(t, str(i))] for t, i in typed if (t, str(i)) in built]
     add_items(handle, order)
 
 
@@ -299,6 +307,12 @@ ROUTES = {
 
 params = dict(parse_qsl(sys.argv[2][1:]))
 PARAMS.update(params)
+try:   # Six Degrees Custom's fixes to POV: POV loads them from sd_pov_hooks.py; after a POV update, add that again
+    import pov_inject
+    for done in pov_inject.patch():
+        xbmc.log(f"Grid helper: POV {done}", xbmc.LOGINFO)
+except Exception as e:
+    xbmc.log(f"Grid helper: POV's fixes not loaded ({e})", xbmc.LOGWARNING)
 if is_tv():
     patch_tv()
 if params.get("query"):   # Six Degrees Custom's search passes its URL-encoded query in JSON quotes

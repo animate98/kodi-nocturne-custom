@@ -49,7 +49,9 @@ GEOM = {"sd/frame_o4.png": (11, 4), "sd/ring_card.png": (17, 5), "sd/ring_card_f
         "sd/tile_caps.png": (12, "caps")}
 SS = 8   # supersampling
 ORIGINALS = "c50175f"   # the last commit with the 1080 textures
-HIRES = {"sd/box_46x34_fill.png", "sd/box_46x34_o3.png"}   # made at 2x already (make_sd_home.py's boxes)
+HIRES = {"sd/box_46x34_fill.png", "sd/box_46x34_o3.png",   # made at 2x already (make_sd_home.py's boxes)
+         "sd/chevron_left.png", "sd/chevron_right.png",   # Passe-partout's page chevrons (240 px for 120)
+         "sd/tab_line.png"}   # the grid's tab underline: a 4 px border on a 48 px button (border pixels = skin units)
 
 
 def original(rel):

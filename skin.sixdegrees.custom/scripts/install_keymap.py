@@ -37,12 +37,3 @@ for name in files:
 if changed:
     xbmc.executebuiltin("Action(reloadkeymaps)")
 
-# Back on POV's Resume question returns to the copies list (scripts/pov_patch.py)
-try:
-    import sys
-    sys.path.insert(0, xbmcvfs.translatePath("special://skin/scripts/"))
-    import pov_patch
-    for rel in pov_patch.patch():
-        xbmc.log(f"Six Degrees Custom: POV {rel} updated (Back on Resume returns to the copies list)", xbmc.LOGINFO)
-except Exception as e:
-    xbmc.log(f"Six Degrees Custom: POV edit skipped ({e})", xbmc.LOGWARNING)

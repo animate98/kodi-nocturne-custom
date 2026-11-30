@@ -2,7 +2,7 @@
 <!-- custom: POV's Up Next pop-up (and its "Skip intro?" / "Still watching?" questions, same window) in Six Degrees'
 	look: a card in the bottom-right corner with the next episode's still, its name and Play / Stop. Back hides it
 	(the next episode still follows when this one ends). POV's buttons: next_ep 11 play / 12 cancel (stop the queue)
-	/ 10 close; the questions 11 yes / 10 no. tikiskins.thumb and .ep_name come from scripts/pov_patch.py.
+	/ 10 close; the questions 11 yes / 10 no. tikiskins.thumb, .ep_name and .show come from plugin.video.ppgrid/sd_pov_hooks.py.
 	Hand-written; tools/make_sd_4k.py draws the per-size textures it names. -->
 <window>
 	<defaultcontrol always="true">11</defaultcontrol>

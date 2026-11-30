@@ -191,4 +191,105 @@
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),59)">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=59</value>
 		<value condition="String.IsEqual(Window(Home).Property(pp.grid.page),60) + Integer.IsGreater(Container(9780).NumItems,0) + [Integer.IsGreater(Container(9781).NumItems,0) | !Integer.IsGreater(Container(9780).NumItems,14)]">$INFO[Window(Home).Property(pp.grid.base)]&amp;new_page=59</value>
 	</variable>
+	<!-- a Home folder's header logo: logos/<service>_night.png / _day.png on the box (hub.service_logo) -->
+	<variable name="Grid_Logo">
+		<value condition="Skin.HasSetting(sd.night)">$INFO[Window(Home).Property(sd.grid.logo),,_night.png]</value>
+		<value>$INFO[Window(Home).Property(sd.grid.logo),,_day.png]</value>
+	</variable>
+	<variable name="Grid_TabInk0">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp0),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine0">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp0),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk1">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp1),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine1">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp1),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk2">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp2),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine2">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp2),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk3">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp3),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine3">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp3),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk4">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp4),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine4">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp4),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk5">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp5),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine5">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp5),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk6">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp6),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine6">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp6),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk7">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp7),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine7">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp7),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk8">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp8),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine8">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp8),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk9">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp9),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine9">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp9),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk10">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp10),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine10">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp10),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
+	<variable name="Grid_TabInk11">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp11),Window(Home).Property(pp.grid.base))">$VAR[C_ink]</value>
+		<value>$VAR[C_ink2]</value>
+	</variable>
+	<variable name="Grid_TabLine11">
+		<value condition="String.IsEqual(Window(Home).Property(sd.grid.tp11),Window(Home).Property(pp.grid.base))">$INFO[Window(Home).Property(sd.grid.colour)]</value>
+		<value>00FFFFFF</value>
+	</variable>
 </includes>

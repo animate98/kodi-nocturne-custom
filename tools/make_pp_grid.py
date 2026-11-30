@@ -56,6 +56,12 @@ def loaded(k):
     return f"Integer.IsGreater(Container({pid(k)}).NumItems,0)"
 
 
+def row_end(me, r):
+    ci = f"Container({me}).CurrentItem"
+    return (f"[Integer.IsEqual({ci},{r * COLS + COLS}) | [Integer.IsEqual({ci},Container({me}).NumItems) + "
+            f"Integer.IsGreater({ci},{r * COLS}) + !Integer.IsGreater({ci},{r * COLS + COLS})]]")
+
+
 def full(k):
     # "there may be a next page": 15 or more of 20 (POV drops a title it can't build, so a full page can show 18-19)
     return f"Integer.IsGreater(Container({pid(k)}).NumItems,{PER_PAGE - 6})"
@@ -96,7 +102,9 @@ def panel(k):
     # Right past the last column: the next page (already loaded), focus on the same row's first print
     right = [f'<onright condition="{page_is(n)} + {full(k)} + {loaded(nxt_k)}">SetProperty(pp.grid.page,{n + 1},home)</onright>'
              for n in PAGES if n % 3 == k and n < MAX_PAGES]
-    right += [f'<onright condition="{full(k)} + {loaded(nxt_k)} + Integer.IsEqual(Container({me}).CurrentItem,{r * COLS + COLS})">'
+    # the end of row r: its 10th print, or the page's last one when the row is short (a page of 18-19) - otherwise
+    # the page turned but focus stayed on the hidden panel
+    right += [f'<onright condition="{full(k)} + {loaded(nxt_k)} + {row_end(me, r)}">'
               f'SetFocus({pid(nxt_k)},{r * COLS},absolute)</onright>' for r in range(ROWS)]
     left = [f'<onleft condition="{page_is(n)} + {loaded(prv_k)}">SetProperty(pp.grid.page,{n - 1},home)</onleft>'
             for n in PAGES if n % 3 == k and n > 1]

@@ -14,6 +14,8 @@ PROVIDER = {"netflix": 8, "prime": 9, "disney": 337, "hbo": 1899, "apple": 350, 
             "shudder": 99, "crunchyroll": 283}
 NETWORK = {"netflix": 213, "prime": 1024, "disney": 2739, "hbo": 3186, "apple": 2552, "paramount": 4330, "hulu": 453,
            "peacock": 3353}
+# the streaming services' TMDb networks, for the grid's header logo (hub.service_logo); Shudder has none on TMDb
+LOGO_NETWORK = {**NETWORK, "crunchyroll": 1112, "mgm": 6219, "discovery": 4353}
 COMPANY = {"a24": 41077, "pixar": 3, "ghibli": 10342, "lucasfilm": 1, "warner": 174,
            "blumhouse": 3172, "universal": 33, "sony": 34, "paramount": 4, "marvel": 420}
 MOVIE_GENRE = {"action": 28, "comedy": 35, "drama": 18, "scifi": 878, "horror": 27, "crime": 80, "fantasy": 14,
