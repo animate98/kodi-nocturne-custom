@@ -4379,6 +4379,8 @@
 			
 			<onclick condition="$EXP[Map_DetailsMatch]">SetFocus(9001)</onclick>
 			<oninfo condition="$EXP[Map_DetailsMatch]">SetFocus(9001)</oninfo>
+			<onclick condition="$EXP[Map_DetailsMatch]">SetProperty(sd.st.from,centre,home)</onclick>
+			<oninfo condition="$EXP[Map_DetailsMatch]">SetProperty(sd.st.from,centre,home)</oninfo>
 			<onclick condition="$EXP[Map_DetailsMatch]">Action(Info)</onclick>
 			<oninfo condition="$EXP[Map_DetailsMatch]">Action(Info)</oninfo>
 			<onclick condition="$EXP[Map_DetailsMatch]">SetFocus(700)</onclick>
@@ -4503,6 +4505,7 @@
 			<onclick condition="Integer.IsGreater(Container(614).CurrentItem,1)">Control.Move(614,1)</onclick>
 			<onclick>SetFocus(700)</onclick>
 			<oninfo>SetFocus(611)</oninfo>
+			<oninfo>ClearProperty(sd.st.from,home)</oninfo>
 			<oninfo>Action(Info)</oninfo>
 			<oninfo>SetFocus(701)</oninfo>
 			<onback condition="!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))">799</onback>
@@ -4634,6 +4637,7 @@
 			<onclick condition="Integer.IsGreater(Container(614).CurrentItem,1)">Control.Move(614,1)</onclick>
 			<onclick>SetFocus(700)</onclick>
 			<oninfo>SetFocus(612)</oninfo>
+			<oninfo>ClearProperty(sd.st.from,home)</oninfo>
 			<oninfo>Action(Info)</oninfo>
 			<oninfo>SetFocus(702)</oninfo>
 			<onback condition="!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))">799</onback>
@@ -4746,6 +4750,7 @@
 			<onclick condition="Integer.IsGreater(Container(614).CurrentItem,1)">Control.Move(614,1)</onclick>
 			<onclick>SetFocus(700)</onclick>
 			<oninfo>SetFocus(613)</oninfo>
+			<oninfo>ClearProperty(sd.st.from,home)</oninfo>
 			<oninfo>Action(Info)</oninfo>
 			<oninfo>SetFocus(703)</oninfo>
 			<onback condition="!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))">799</onback>
@@ -4877,12 +4882,14 @@
 			<onclick condition="Integer.IsGreater(Container(614).CurrentItem,1)">Control.Move(614,1)</onclick>
 			<onclick>SetFocus(700)</onclick>
 			<oninfo>SetFocus(614)</oninfo>
+			<oninfo>ClearProperty(sd.st.from,home)</oninfo>
 			<oninfo>Action(Info)</oninfo>
 			<oninfo>SetFocus(704)</oninfo>
 			<onback condition="!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))">799</onback>
 		</control>
 		<control type="button" id="790">
 			<left>1614</left><top>64</top><width>104</width><height>48</height>
+			<visible>false</visible><!-- custom: no Index on the map (Home's tabs and Search cover it) -->
 			<font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><textoffsetx>0</textoffsetx>
 			<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_48_104x48_2x.png</texturefocus><texturenofocus />
 			<label>$LOCALIZE[31200]</label>
@@ -4894,14 +4901,14 @@
 			<onback condition="!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))">799</onback>
 		</control>
 		<control type="button" id="9832">
-			<left>1452</left><top>65</top><width>156</width><height>46</height>
+			<left>1562</left><top>65</top><width>156</width><height>46</height>
 			<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>right</align><aligny>center</aligny><textoffsetx>22</textoffsetx>
 			<texturefocus border="46,0,23,0" colordiffuse="$VAR[C_ink]">sd/pill_station_46.png</texturefocus>
 			<texturenofocus border="46,0,23,0" colordiffuse="$VAR[C_ink]">sd/pill_station_46_off.png</texturenofocus>
 			<label>$LOCALIZE[31240]</label>
 			<onclick>SetProperty(sixdegrees.lib.from,rail,home)</onclick>
 			<onclick>SetFocus(9801,0,absolute)</onclick>
-			<onright>790</onright>
+			<onright>noop</onright>
 			<ondown>700</ondown>
 			<onleft>SetProperty(sd.rsel,0,home)</onleft>
 			<onleft>SetProperty(sd.rwin,1,home)</onleft>

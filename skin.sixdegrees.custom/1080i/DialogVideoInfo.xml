@@ -4,31 +4,92 @@
 	ring, title, facts, now -> arrives, plot, fanart, pills, and the four lines out of this station with their
 	counts (OK on a line boards the map on it). Kodi id contract and Six Degrees ids: see the generator.
 	Focus: 9000 pills (Down -> the lines, or the films of a collection), More -> 9100, Full story -> 61 (scrollbar) or 9203.
+	custom: opened from the map's centre station (Includes_Map.xml sets sd.st.from = centre), the page grows out of
+	the map: the route bar and clock (the map's own, same place) stay still; the centre poster moves and grows into
+	its place here; the page's ground fades in and a wipe in the ground's colour uncovers everything right of the
+	poster, left to right; the lines come in as they always do. Back plays it in reverse, onto the map. From
+	anywhere else (Home, a line station, a grid), or with reduced motion: a plain fade.
 -->
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<onload>SetProperty(sixdegrees.st.slot,$VAR[St_EncNext],home)</onload>  <!-- a new centre: the URL encoder's other slot (Encoder in _src/make_map.py) -->
 	<onload>SetFocus(9001)</onload>  <!-- 0.9.2: the grouplist re-focused the last pill (e.g. Board); always open on Play -->
-	<include>Anim_DialogOpenClose</include>
 	<controls>
-		<include>SD_Background</include>
+		<control type="group">
+			<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/></animation>
+			<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="140" delay="260"/></animation>
+			<animation type="WindowClose" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/></animation>
+			<include>SD_Background</include>
+		</control>
 		<include>St_Data</include>
 		<include>St_Encoder</include>
-		<!-- custom (POV): Play turns the station page into the loading view (Includes_PovSources.xml): the ring,
-		     title and facts stay; the lines, pills and the rest of the text fade (St_Text fades its own parts) -->
 		<control type="group">
-			<include>PovMorph_Hide</include>
-			<include>St_Lines</include>
+			<animation type="WindowOpen" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="40" delay="170"/></animation>
+			<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="20" delay="250"/></animation>
+			<animation type="WindowOpen" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/></animation>
+			<animation type="WindowClose" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/></animation>
+			<include>St_Text</include>
 		</control>
-		<include>St_Poster</include>
-		<include>St_Text</include>
 		<control type="group">
-			<include>PovMorph_Hide</include>
-			<include>St_Buttons</include>
-			<include>St_SetFilms</include>
+			<animation type="WindowOpen" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="40" delay="170"/></animation>
+			<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="20" delay="250"/></animation>
+			<animation type="WindowOpen" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/></animation>
+			<animation type="WindowClose" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/></animation>
+			<control type="group">
+				<include>PovMorph_Hide</include>
+				<include>St_Buttons</include>
+				<include>St_SetFilms</include>
+			</control>
+			<include>PovMorph_Info</include>
 		</control>
-		<include>PovMorph_Info</include>
-		<include>St_Top</include>
-		<include>St_FullStory</include>
+		<!-- the wipe: the page's ground over everything right of the poster, a soft leading edge; at rest it waits off
+		     screen (left 1940). Opening, it fades in with the ground, then slides away right, uncovering left to right;
+		     closing, it slides back over the text, then fades with the ground -->
+		<control type="group">
+			<left>1940</left><top>150</top>
+			<animation type="WindowOpen" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)">
+				<effect type="fade" start="0" end="100" time="200" tween="cubic" easing="out"/>
+				<effect type="slide" start="-1800,0" end="0,0" time="520" delay="200" tween="cubic" easing="inout"/>
+			</animation>
+			<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)">
+				<effect type="slide" start="0,0" end="-1800,0" time="260" tween="cubic" easing="in"/>
+				<effect type="fade" start="100" end="0" time="140" delay="260"/>
+			</animation>
+			<control type="image"><left>0</left><top>0</top><width>320</width><height>600</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/series_fade_h.png</texture></control>
+			<control type="image"><left>319</left><top>0</top><width>1720</width><height>600</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="200" delay="380"/></animation>
+			<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="100" end="0" time="150"/></animation>
+			<animation type="WindowOpen" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/></animation>
+			<animation type="WindowClose" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/></animation>
+			<control type="group">
+				<include>PovMorph_Hide</include>
+				<include>St_Lines</include>
+			</control>
+		</control>
+		<!-- the poster: from the map's centre poster (300 x 450 at 810, 340) to its place here (330 x 495 at 78, 176) -->
+		<control type="group">
+			<animation type="WindowOpen" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="slide" start="717,142" end="0,0" time="380" tween="cubic" easing="inout"/></animation>
+			<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="slide" start="0,0" end="717,142" time="300" delay="60" tween="cubic" easing="inout"/></animation>
+			<animation type="WindowOpen" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/></animation>
+			<animation type="WindowClose" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/></animation>
+			<control type="group">
+				<animation type="WindowOpen" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="91" end="100" center="243,424" time="380" tween="cubic" easing="inout"/></animation>
+				<animation type="WindowClose" condition="Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="91" center="243,424" time="300" delay="60" tween="cubic" easing="inout"/></animation>
+				<include>St_Poster</include>
+			</control>
+		</control>
+		<!-- the route bar and clock: over the map, the map's own in the same place - they don't move -->
+		<control type="group">
+			<animation type="WindowOpen" condition="!Window.IsVisible(1160)"><effect type="fade" start="0" end="100" time="180"/></animation>
+			<animation type="WindowClose" condition="!Window.IsVisible(1160)"><effect type="fade" start="100" end="0" time="120"/></animation>
+			<include>St_Top</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out"/></animation>
+			<animation type="WindowClose" condition="![Window.IsVisible(1160) + String.IsEqual(Window(Home).Property(sd.st.from),centre) + !Skin.HasSetting(sixdegrees.reducemotion)]"><effect type="fade" start="100" end="0" time="120" tween="cubic" easing="in"/></animation>
+			<include>St_FullStory</include>
+		</control>
 	</controls>
 </window>

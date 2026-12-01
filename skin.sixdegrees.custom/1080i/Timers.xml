@@ -808,30 +808,6 @@
 		<stop>true</stop>
 	</timer>
 	<!-- END make_sd_home.py -->
-	<!-- BEGIN make_sd_hub.py -->
-	<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it once playback ends -->
-	<timer>
-		<name>sd_cw_refresh</name>
-		<start reset="true">Player.HasMedia</start>
-		<stop>!Player.HasMedia</stop>
-		<onstop>SetProperty(sd.cw.stamp,$INFO[System.Time(hh:mm:ss)],home)</onstop>
-	</timer>
-	<!-- Home's play cover (PovCover): gone once it plays, or once POV has shown no window for ~3 s (backed out / gave up);
-	     ~1 s once one of POV's windows has been up (sd.playcover.seen): its windows follow each other with no gap -->
-	<timer>
-		<name>sd_playcover_seen</name>
-		<start>!String.IsEmpty(Window(Home).Property(sd.playcover)) + String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
-		<onstart>SetProperty(sd.playcover.seen,1,home)</onstart>
-		<stop>!String.IsEmpty(Window(Home).Property(sd.playcover.seen))</stop>
-	</timer>
-	<timer>
-		<name>sd_playcover</name>
-		<start reset="true">!String.IsEmpty(Window(Home).Property(sd.playcover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
-		<stop>String.IsEmpty(Window(Home).Property(sd.playcover)) | Player.HasMedia | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml) | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]</stop>
-		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover,home)</onstop>
-		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover.seen,home)</onstop>
-	</timer>
-	<!-- END make_sd_hub.py -->
 	<!-- BEGIN make_sd_series.py -->
 	<!-- the series page (tools/make_sd_series.py): start at the season and episode to watch, once per load; reload
 	     in order once you're back from POV (sd.series.away: 1 = played from here, 2 = POV took over) -->
@@ -873,4 +849,38 @@
 		<stop>String.IsEmpty(Window(Home).Property(sd.series.away))</stop>
 	</timer>
 	<!-- END make_sd_series.py -->
+	<!-- BEGIN make_sd_hub.py -->
+	<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it once playback ends -->
+	<timer>
+		<name>sd_cw_refresh</name>
+		<start reset="true">Player.HasMedia</start>
+		<stop>!Player.HasMedia</stop>
+		<onstop>SetProperty(sd.cw.stamp,$INFO[System.Time(hh:mm:ss)],home)</onstop>
+	</timer>
+	<!-- Home opens on its Home tab (Startup.xml) before Continue Watching has loaded, so on its first row with titles;
+	     once Continue Watching arrives - and nothing's been pressed - Home starts there instead. Once a session. -->
+	<timer>
+		<name>sd_cw_first</name>
+		<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(sixdegrees.section),home) + String.IsEmpty(Window(Home).Property(sd.cw.firstdone)) + Integer.IsGreater(Container(9940).NumItems,0) + Control.HasFocus(9941) + Integer.IsEqual(Container(9941).CurrentItem,1) + System.IdleTime(1)</start>
+		<onstart>SetProperty(sd.cw.firstdone,1,home)</onstart>
+		<onstart>SetProperty(sd.hline.hub,0,home)</onstart>
+		<onstart>SetFocus(9940)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(sd.cw.firstdone))</stop>
+	</timer>
+	<!-- Home's play cover (PovCover): gone once it plays, or once POV has shown no window for ~3 s (backed out / gave up);
+	     ~1 s once one of POV's windows has been up (sd.playcover.seen): its windows follow each other with no gap -->
+	<timer>
+		<name>sd_playcover_seen</name>
+		<start>!String.IsEmpty(Window(Home).Property(sd.playcover)) + String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
+		<onstart>SetProperty(sd.playcover.seen,1,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(sd.playcover.seen))</stop>
+	</timer>
+	<timer>
+		<name>sd_playcover</name>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(sd.playcover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
+		<stop>String.IsEmpty(Window(Home).Property(sd.playcover)) | Player.HasMedia | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml) | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]</stop>
+		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover,home)</onstop>
+		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover.seen,home)</onstop>
+	</timer>
+	<!-- END make_sd_hub.py -->
 </timers>

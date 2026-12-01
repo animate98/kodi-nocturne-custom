@@ -159,7 +159,8 @@
 		</control></control>
 		<control type="label"><width max="900">auto</width><height>36</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[ListItem.Title]</label></control>
 		</control>
-		<control type="label"><left>1500</left><top>62</top><width>356</width><height>48</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><label>$INFO[System.Time]</label></control>
+		<!-- custom: the map's clock exactly (top 64, Includes_Map.xml): opened over the map, one clock that never moves -->
+		<control type="label"><left>1500</left><top>64</top><width>356</width><height>48</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><label>$INFO[System.Time]</label></control>
 	</include>
 	<include name="St_Poster">
 		<control type="image">
@@ -178,7 +179,10 @@
 			<label>$INFO[ListItem.Title]</label>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_330x495.png">$VAR[St_Poster]</texture></control>
+		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>stretch</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="sd/mask_330x495.png">$VAR[St_Poster]</texture><visible>!Window.IsVisible(1160)</visible></control>
+		<!-- custom: over the map the poster is the one the map already shows (same picture, in memory): drawn at once,
+		     so it's there from the first frame as it moves over from the map's centre (DialogVideoInfo.xml) -->
+		<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_330x495.png">$VAR[St_Poster]</texture><visible>Window.IsVisible(1160)</visible></control>
 	</include>
 	<include name="St_Text">
 		<control type="label">

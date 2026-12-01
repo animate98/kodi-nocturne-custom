@@ -390,6 +390,16 @@ TIMER = """\t<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it onc
 \t\t<stop>!Player.HasMedia</stop>
 \t\t<onstop>SetProperty(sd.cw.stamp,$INFO[System.Time(hh:mm:ss)],home)</onstop>
 \t</timer>
+\t<!-- Home opens on its Home tab (Startup.xml) before Continue Watching has loaded, so on its first row with titles;
+\t     once Continue Watching arrives - and nothing's been pressed - Home starts there instead. Once a session. -->
+\t<timer>
+\t\t<name>sd_cw_first</name>
+\t\t<start reset="true">Window.IsActive(home) + String.IsEqual(Window(Home).Property(sixdegrees.section),home) + String.IsEmpty(Window(Home).Property(sd.cw.firstdone)) + Integer.IsGreater(Container(9940).NumItems,0) + Control.HasFocus(9941) + Integer.IsEqual(Container(9941).CurrentItem,1) + System.IdleTime(1)</start>
+\t\t<onstart>SetProperty(sd.cw.firstdone,1,home)</onstart>
+\t\t<onstart>SetProperty(sd.hline.hub,0,home)</onstart>
+\t\t<onstart>SetFocus(9940)</onstart>
+\t\t<stop>!String.IsEmpty(Window(Home).Property(sd.cw.firstdone))</stop>
+\t</timer>
 \t<!-- Home's play cover (PovCover): gone once it plays, or once POV has shown no window for ~3 s (backed out / gave up);
 \t     ~1 s once one of POV's windows has been up (sd.playcover.seen): its windows follow each other with no gap -->
 \t<timer>

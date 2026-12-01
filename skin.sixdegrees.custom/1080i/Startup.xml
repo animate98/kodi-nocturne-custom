@@ -5,6 +5,10 @@
 	"Settings > Interface > Startup window" keeps working.
 -->
 <window>
+	<!-- custom: Home opens on its Home tab (collections, Continue Watching): set before Home loads, so Home's own
+	     onload (section home -> SetFocus(9939) -> Continue Watching) works as it does coming back from a film -->
+	<onload>SetProperty(sixdegrees.section,home,home)</onload>
+	<onload>SetProperty(sd.hline.hub,0,home)</onload>
 	<onload>ReplaceWindow($INFO[System.StartupWindow])</onload>
 	<controls>
 		<include>SD_Background</include>
