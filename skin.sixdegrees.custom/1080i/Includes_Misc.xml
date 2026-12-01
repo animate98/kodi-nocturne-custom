@@ -1202,7 +1202,7 @@
 						<top>0</top>
 						<width>1380</width>
 						<height>96</height>
-						<texture border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texture>
+						<texture colordiffuse="$VAR[C_ink]">sd/rr12_1380x96_2x.png</texture>
 						<visible>[Control.HasFocus(3)] + !Control.HasFocus(3)</visible>
 					</control>
 					<control type="image">
@@ -1210,7 +1210,7 @@
 						<top>0</top>
 						<width>1380</width>
 						<height>96</height>
-						<texture border="12" colordiffuse="$VAR[C_card]">sd/rr12.png</texture>
+						<texture colordiffuse="$VAR[C_card]">sd/rr12_1380x96_2x.png</texture>
 						<visible>[Control.HasFocus(3)] + Control.HasFocus(3)</visible>
 					</control>
 					<control type="label">
@@ -1429,7 +1429,7 @@
 						<top>0</top>
 						<width>1700</width>
 						<height>96</height>
-						<texture border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texture>
+						<texture colordiffuse="$VAR[C_ink]">sd/rr12_1700x96_2x.png</texture>
 						<visible>[Control.HasFocus(7)] + !Control.HasFocus(7)</visible>
 					</control>
 					<control type="image">
@@ -1437,7 +1437,7 @@
 						<top>0</top>
 						<width>1700</width>
 						<height>96</height>
-						<texture border="12" colordiffuse="$VAR[C_card]">sd/rr12.png</texture>
+						<texture colordiffuse="$VAR[C_card]">sd/rr12_1700x96_2x.png</texture>
 						<visible>[Control.HasFocus(7)] + Control.HasFocus(7)</visible>
 					</control>
 					<include content="Misc_GameAgentRow"><param name="text" value="$VAR[C_ink]"/></include>

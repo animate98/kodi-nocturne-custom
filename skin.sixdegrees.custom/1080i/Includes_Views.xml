@@ -45,7 +45,7 @@
 				</itemlayout>
 				<focusedlayout width="1144" height="66">
 					<control type="image"><left>100</left><top>0</top><width>8</width><height>66</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-					<control type="image"><left>24</left><top>5</top><width>1120</width><height>56</height><texture border="28" colordiffuse="$VAR[C_ink]">sd/pill_56.png</texture><visible>Control.HasFocus(50)</visible></control>
+					<control type="image"><left>24</left><top>5</top><width>1120</width><height>56</height><texture colordiffuse="$VAR[C_ink]">sd/pill_56_1120x56_2x.png</texture><visible>Control.HasFocus(50)</visible></control>
 					<control type="image"><left>89</left><top>18</top><width>30</width><height>30</height><texture colordiffuse="$VAR[C_card]">sd/disc_24.png</texture><visible>!ListItem.IsResumable + !Integer.IsGreater(ListItem.PlayCount,0) + !Control.HasFocus(50)</visible></control>
 					<control type="image"><left>89</left><top>18</top><width>30</width><height>30</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_24_6.png</texture><visible>!ListItem.IsResumable + !Integer.IsGreater(ListItem.PlayCount,0) + !Control.HasFocus(50)</visible></control>
 					<control type="image"><left>89</left><top>18</top><width>30</width><height>30</height><texture colordiffuse="$VAR[C_l_route]">sd/disc_24.png</texture><visible>Integer.IsGreater(ListItem.PlayCount,0) + !ListItem.IsResumable + !Control.HasFocus(50)</visible></control>

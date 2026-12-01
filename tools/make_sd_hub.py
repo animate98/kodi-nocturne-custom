@@ -189,8 +189,6 @@ def item(c, f):
 # tp<n> (catalog path) and tx<n> ("1": only from Xperience), and open_folder() hands them to the grid
 TABS_MAX = 12
 
-# Continue Watching's pill widths (keep in step with plugin.video.ppgrid/hub.py: PILL_*)
-PILL_MIN, PILL_MAX, PILL_STEP, PILL_H = 96, 240, 4, 32
 CONTINUE = {"title": "Continue Watching", "colour": "l_dir", "continue": True}
 CW_EMPTY = "Integer.IsEqual(Container(9940).NumItems,0)"
 
@@ -204,22 +202,16 @@ def continue_tile(on):
     zoom = (f'\n\t\t\t\t\t<animation type="Focus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="100" end="108" center="{PAD + TILE_W // 2},{24 + TILE_H // 2}" time="240" tween="sine" easing="inout"/></animation>'
             f'\n\t\t\t\t\t<animation type="Unfocus" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="zoom" start="108" end="100" center="{PAD + TILE_W // 2},{24 + TILE_H // 2}" time="240" tween="sine" easing="inout"/></animation>') if on else ""
     bar_x, bar_y, bar_w = PAD + 16, 24 + TILE_H - 14, TILE_W - 32
-    # the pill: as wide as its text plus padding (the grid helper measures it: pillw), 32 high, 14 in from the corner;
-    # one exact, sharp texture per width (tools/make_sd_4k.py draws sd/cwpill_<w>x32_2x.png)
-    pills = []
-    for w in range(PILL_MIN, PILL_MAX + 1, PILL_STEP):
-        x = PAD + TILE_W - 14 - w
-        pills.append(f'\t\t\t\t\t\t<control type="group"><visible>String.IsEqual(ListItem.Property(pillw),{w})</visible>'
-                     f'<control type="image"><left>{x}</left><top>{24 + 14}</top><width>{w}</width><height>{PILL_H}</height><texture colordiffuse="CC0E0F12">sd/cwpill_{w}x{PILL_H}_2x.png</texture></control>'
-                     f'<control type="label"><left>{x}</left><top>{24 + 14}</top><width>{w}</width><height>{PILL_H}</height><align>center</align><aligny>center</aligny><font>semi_18</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(left)]</label></control></control>')
-    pills = "\n".join(pills)
+    # the pill (time left / Next Up), 14 in from the top-right corner: the shared one (tools/sd_pill.py)
+    pills = (f'\t\t\t\t\t\t<control type="group"><left>{PAD + TILE_W - 14}</left><top>{24 + 14}</top>'
+             f'<include>SD_StatePill</include></control>')
     steps = "".join(f'<animation type="Conditional" condition="String.IsEqual(ListItem.Property(p20),{k})" reversible="false"><effect type="zoom" start="{k * 5},100" end="{k * 5},100" center="{bar_x},{bar_y}" time="0"/></animation>' for k in range(1, 20))
     return f'''\t\t\t\t<control type="group">{zoom}
 \t\t\t\t\t<control type="image"><left>{PAD - 12}</left><top>16</top><width>{TILE_W + 24}</width><height>{TILE_H + 40}</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><texture diffuse="{m}" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>24</top><width>{TILE_W}</width><height>{TILE_H}</height><aspectratio>scale</aspectratio><fadetime>150</fadetime><texture background="true" diffuse="{m}">$INFO[ListItem.Art(thumb)]</texture></control>
 \t\t\t\t\t<control type="image"><left>{PAD}</left><top>{24 + TILE_H - 120}</top><width>{TILE_W}</width><height>120</height><texture colordiffuse="DD000000">common/gradient_bottom.png</texture></control>
-\t\t\t\t\t<control type="group"><visible>!String.IsEmpty(ListItem.Property(left))</visible>
+\t\t\t\t\t<control type="group">
 {pills}
 \t\t\t\t\t</control>
 \t\t\t\t\t<control type="label"><left>{PAD + 16}</left><top>{24 + TILE_H - 92}</top><width>{TILE_W - 32}</width><height>24</height><font>caps_18</font><textcolor>DDFFFFFF</textcolor><label>$INFO[ListItem.Property(sxe)]</label></control>
@@ -252,6 +244,7 @@ def play():
     acts = ["SetProperty(sd.cw.title,$ESCINFO[ListItem.Label],home)",
             "SetProperty(sd.cw.poster,$ESCINFO[ListItem.Property(poster)],home)",
             "SetProperty(sd.cw.facts,$ESCINFO[ListItem.Property(facts)],home)",
+            "ClearProperty(sd.pov.back,home)",        # (set by Back out of a copies list: sd_pov_hooks.py)
             "SetProperty(sd.playcover,1,home)",       # Home's cover until it plays (PovCover, Includes_PovSources.xml)
             "SetProperty(pp.play,1,home)",
             "RunPlugin($INFO[ListItem.Property(path)])"]
@@ -422,6 +415,8 @@ def main():
         {"key": f["key"], "title": f["title"], "personal": f["personal"], "tabs": f["tabs"]} for f in c["folders"]]}
         for c in cols]}, indent=1, ensure_ascii=False))
     (SKIN / "Includes_HomeHub.xml").write_text(build(cols))
+    import sd_pill
+    sd_pill.write()
     t = TIMERS.read_text()
     if BEGIN in t:
         t = t[:t.index(BEGIN)] + t[t.index(END) + len(END):]

@@ -18,6 +18,8 @@
 	<include file="Includes_Home.xml"/>
 	<include file="Includes_OSD.xml"/>
 	<include file="Includes_Search.xml"/>
+	<include file="Includes_Series.xml"/>
+	<include file="Includes_Pill.xml"/>
 	<include file="Includes_Views_Video.xml"/>
 	<include file="Includes_VideoInfo.xml"/>
 	<include file="Includes_Music.xml"/>

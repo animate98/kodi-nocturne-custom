@@ -2028,7 +2028,7 @@
 			<visible>Integer.IsGreater(Container(611).NumItems,3) + !Control.HasFocus(701)</visible>
 		<control type="image">
 			<left>70</left><top>215</top><width>64</width><height>46</height>
-			<texture border="23" colordiffuse="$VAR[C_l_dir]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_l_dir]">sd/pill_46_64x46_2x.png</texture>
 		</control>
 		<control type="label">
 			<left>70</left><top>215</top><width>64</width><height>46</height>
@@ -2333,7 +2333,7 @@
 		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(701)" reversible="true"><effect type="slide" start="0,0" end="0,92" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
-			<texture colordiffuse="$VAR[C_l_dir]">sd/badge_34_up.png</texture>
+			<texture colordiffuse="$VAR[C_l_dir]">sd/badge_up.png</texture>
 		</control>
 		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_dir]</textcolor><label>$VAR[Map_LineName_up]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_up]</label></control>
@@ -2391,7 +2391,7 @@
 			<visible>Integer.IsGreater(Container(613).NumItems,3) + !Control.HasFocus(703)</visible>
 		<control type="image">
 			<left>1776</left><top>897</top><width>64</width><height>46</height>
-			<texture border="23" colordiffuse="$VAR[C_l_yg]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/pill_46_64x46_2x.png</texture>
 		</control>
 		<control type="label">
 			<left>1776</left><top>897</top><width>64</width><height>46</height>
@@ -2696,7 +2696,7 @@
 		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(703)" reversible="true"><effect type="slide" start="0,0" end="0,-106" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_34_down.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_down.png</texture>
 		</control>
 		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_yg]</textcolor><label>$VAR[Map_LineName_down]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_down]</label></control>
@@ -2800,7 +2800,7 @@
 			<visible>Integer.IsGreater(Container(612).NumItems,4) + !Control.HasFocus(702)</visible>
 		<control type="image">
 			<left>1782</left><top>455</top><width>72</width><height>46</height>
-			<texture border="23" colordiffuse="$VAR[C_l_lead]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/pill_46_72x46_2x.png</texture>
 		</control>
 		<control type="label">
 			<left>1782</left><top>455</top><width>72</width><height>46</height>
@@ -3482,7 +3482,7 @@
 		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(702)" reversible="true"><effect type="slide" start="0,0" end="0,28" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
-			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_34_right.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_right.png</texture>
 		</control>
 		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_lead]</textcolor><label>$VAR[Map_LineName_right]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_right]</label></control>
@@ -3590,7 +3590,7 @@
 			<visible>Integer.IsGreater(Container(614).NumItems,4) + !Control.HasFocus(704)</visible>
 		<control type="image">
 			<left>70</left><top>607</top><width>64</width><height>46</height>
-			<texture border="23" colordiffuse="$VAR[C_l_co]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/pill_46_64x46_2x.png</texture>
 		</control>
 		<control type="label">
 			<left>70</left><top>607</top><width>64</width><height>46</height>
@@ -4204,7 +4204,7 @@
 		<animation type="Conditional" condition="Skin.HasSetting(sixdegrees.reducemotion) + Control.HasFocus(704)" reversible="true"><effect type="slide" start="0,0" end="0,28" time="0"/></animation>
 		<control type="image">
 			<left>0</left><top>3</top><width>34</width><height>34</height>
-			<texture colordiffuse="$VAR[C_l_co]">sd/badge_34_left.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/badge_left.png</texture>
 		</control>
 		<control type="label"><left>12</left><top>0</top><width>auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[Map_LineName_left]</label></control>
 		<control type="label"><width>auto</width><height>40</height><font>capsxb_22</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Map_Count_left]</label></control>
@@ -4414,25 +4414,25 @@
 		</control>
 	</include>
 	<include name="Map_Hints">
-		<control type="grouplist">
-			<left>374</left><top>925</top><width>600</width><height>32</height>
+		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="374,925" time="0" condition="true">Conditional</animation>
+			<left>374</left><top>925</top><width>1200</width><height>64</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<control type="group"><width>0</width><height>40</height><visible>false</visible></control>
-		<control type="button"><width>auto</width><height>30</height><top>1</top><font>xb_15</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>11</textoffsetx><align>center</align><texturenofocus border="12" colordiffuse="$VAR[C_ink]">sd/key.png</texturenofocus><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/key.png</texturefocus><label>OK</label><enable>false</enable></control>
-		<control type="label"><left>12</left><width>auto</width><height>32</height><font>semi_18</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_HintOK]</label></control>
+		<control type="group"><width>0</width><height>80</height><visible>false</visible></control>
+		<control type="button"><width>auto</width><height>60</height><top>2</top><font>xb_15_x2</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>22</textoffsetx><align>center</align><texturenofocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturenofocus><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturefocus><label>OK</label><enable>false</enable></control>
+		<control type="label"><left>24</left><width>auto</width><height>64</height><font>semi_18_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_HintOK]</label></control>
 		</control>
-		<control type="grouplist">
-			<left>374</left><top>965</top><width>600</width><height>32</height>
+		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="374,965" time="0" condition="true">Conditional</animation>
+			<left>374</left><top>965</top><width>1200</width><height>64</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<control type="button"><width>auto</width><height>30</height><top>1</top><font>xb_15</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>11</textoffsetx><align>center</align><texturenofocus border="12" colordiffuse="$VAR[C_ink]">sd/key.png</texturenofocus><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/key.png</texturefocus><label>$LOCALIZE[31250]</label><enable>false</enable></control>
-		<control type="label"><left>12</left><width max="520">auto</width><height>32</height><font>semi_18</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_BackHint]</label></control>
+		<control type="button"><width>auto</width><height>60</height><top>2</top><font>xb_15_x2</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>22</textoffsetx><align>center</align><texturenofocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturenofocus><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturefocus><label>$LOCALIZE[31250]</label><enable>false</enable></control>
+		<control type="label"><left>24</left><width max="1040">auto</width><height>64</height><font>semi_18_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[Map_BackHint]</label></control>
 		</control>
 		<!-- custom: the remote's Home key -->
-		<control type="grouplist">
-			<left>374</left><top>1006</top><width>600</width><height>32</height>
+		<control type="grouplist"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="374,1006" time="0" condition="true">Conditional</animation>
+			<left>374</left><top>1006</top><width>1200</width><height>64</height>
 			<orientation>horizontal</orientation><align>left</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<control type="button"><width>auto</width><height>30</height><top>1</top><font>xb_15</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>11</textoffsetx><align>center</align><texturenofocus border="12" colordiffuse="$VAR[C_ink]">sd/key.png</texturenofocus><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/key.png</texturefocus><label>HOME</label><enable>false</enable></control>
-		<control type="label"><left>12</left><width max="520">auto</width><height>32</height><font>semi_18</font><textcolor>$VAR[C_ink2]</textcolor><label>home</label></control>
+		<control type="button"><width>auto</width><height>60</height><top>2</top><font>xb_15_x2</font><textcolor>$VAR[C_ink]</textcolor><disabledcolor>$VAR[C_ink]</disabledcolor><textoffsetx>22</textoffsetx><align>center</align><texturenofocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturenofocus><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/key_x2.png</texturefocus><label>HOME</label><enable>false</enable></control>
+		<control type="label"><left>24</left><width max="1040">auto</width><height>64</height><font>semi_18_x2</font><textcolor>$VAR[C_ink2]</textcolor><label>home</label></control>
 		</control>
 	</include>
 	<include name="Map_Compass">
@@ -5098,7 +5098,7 @@
 		<control type="button" id="790">
 			<left>1614</left><top>64</top><width>104</width><height>48</height>
 			<font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><textoffsetx>0</textoffsetx>
-			<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus />
+			<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_48_104x48_2x.png</texturefocus><texturenofocus />
 			<label>$LOCALIZE[31200]</label>
 			<onclick condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
 			<onclick condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">ActivateWindow(Music,musicdb://albums/,return)</onclick>

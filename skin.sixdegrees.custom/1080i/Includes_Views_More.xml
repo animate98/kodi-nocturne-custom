@@ -321,7 +321,7 @@
 					<control type="group">
 						<visible>Control.HasFocus($PARAM[id])</visible>
 						<control type="image"><left>36</left><top>0</top><width>8</width><height>66</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
-						<control type="image"><left>0</left><top>5</top><width>600</width><height>56</height><texture border="28" colordiffuse="$VAR[C_ink]">sd/pill_56.png</texture></control>
+						<control type="image"><left>0</left><top>5</top><width>600</width><height>56</height><texture colordiffuse="$VAR[C_ink]">sd/pill_56_600x56_2x.png</texture></control>
 						<control type="image"><left>21</left><top>14</top><width>38</width><height>38</height><texture colordiffuse="$VAR[C_ink]">sd/disc_32.png</texture></control>
 						<control type="image"><left>21</left><top>14</top><width>38</width><height>38</height><texture colordiffuse="$VAR[C_card]">sd/ring_32_8.png</texture></control>
 						<control type="label"><left>76</left><top>0</top><width>500</width><height>66</height><font>xb_24</font><textcolor>$VAR[C_on_ink]</textcolor><selectedcolor>$VAR[C_on_ink]</selectedcolor><scroll>true</scroll><label>$PARAM[label]</label></control>
@@ -453,7 +453,7 @@
 					<focusedlayout width="160" height="440">
 						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><texture diffuse="sd/mask_164x246.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 						<control type="label"><left>13</left><top>8</top><width>134</width><height>120</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><aligny>top</aligny><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><aspectratio>stretch</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>
+						<control type="image"><left>5</left><top>0</top><width>150</width><height>225</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/mask_164x246.png">$VAR[ListItemArt]</texture></control>
 						<control type="image"><left>69</left><top>283</top><width>22</width><height>22</height><texture colordiffuse="$VAR[C_card]">sd/disc_16.png</texture></control>
 						<control type="image"><left>69</left><top>283</top><width>22</width><height>22</height><texture colordiffuse="$VAR[C_l_route]">sd/ring_24_6.png</texture></control>
 						<control type="label"><left>0</left><top>316</top><width>160</width><height>30</height><align>center</align><font>reg_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$INFO[ListItem.Year]</label></control>

@@ -178,9 +178,21 @@ def caption(text):
             f'<textcolor>{C("ink2")}</textcolor><align>left</align><aligny>top</aligny><label>{text}</label></control>')
 
 
-def facts(text):
-    return (f'\t\t<control type="label"><left>480</left><top>308</top><width>1376</width><height>40</height><font>semi_26</font>'
-            f'<textcolor>{C("ink")}</textcolor><label>{text}</label></control>')
+def facts(text, ep=None, rest_on_ep=True):
+    """the line under the title; for an episode (ep: the properties' prefix, e.g. "Window.Property(tikiskins.sd", set
+    by plugin.video.ppgrid/sd_pov_hooks.py) it starts with the episode - "S6 E5  ·  Jaipur Aviv" - and the rest follows
+    in grey (rest_on_ep) or goes"""
+    plain = (f'\t\t<control type="label"><left>480</left><top>308</top><width>1376</width><height>40</height><font>semi_26</font>'
+             f'<textcolor>{C("ink")}</textcolor><label>{text}</label>{"" if not ep else f"<visible>String.IsEmpty({ep}.episode))</visible>"}</control>')
+    if not ep:
+        return plain
+    lab = lambda t, col, vis: (f'<control type="label"><width>auto</width><height>40</height><font>semi_26</font><textcolor>{C(col)}</textcolor>'
+                               f'<label>{t}</label><visible>{vis}</visible></control>')
+    on = f"!String.IsEmpty({ep}.episode))"
+    rest = (lab("  ·  ", "ink2", on) + lab(text, "ink2", on)) if rest_on_ep else ""
+    return (plain + f'\n\t\t<control type="grouplist"><left>480</left><top>308</top><width>1376</width><height>40</height>'
+            f'<orientation>horizontal</orientation><itemgap>0</itemgap>'
+            + lab(f"$INFO[{ep}.episode)]$INFO[{ep}.epname),  ·  ,]", "ink", on) + rest + '</control>')
 
 
 def loading_view():
@@ -195,19 +207,21 @@ CLOCK = (f'\t\t<control type="label"><left>1500</left><top>64</top><width>356</w
          f'<textcolor>{C("ink")}</textcolor><align>right</align><label>$INFO[System.Time]</label></control>')
 
 
-def page(cap, title_label, facts_label, poster, probe):
+def page(cap, title_label, facts_label, poster, probe, ep=None, rest_on_ep=True):
     """the page's own picture (background and clock outside the moving group: see main)"""
     return f"""{ring(poster, title_label)}
 {caption(cap)}
 {title(title_label, probe)}
-{facts(facts_label)}"""
+{facts(facts_label, ep, rest_on_ep)}"""
 
 
 # ---- the hand-off from the station page -------------------------------------------------------------------------
 MORPH = ("[String.IsEqual(Window(Home).Property(pp.play),1) | String.IsEqual(Window(Home).Property(pp.hold),1)"
          " | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)] + !Player.HasMedia"
          # only over the station page: played from elsewhere (Home's Continue Watching), POV's windows draw themselves
-         " + Window.IsVisible(movieinformation)")
+         " + Window.IsVisible(movieinformation)"
+         # backed out of the copies list (plugin.video.ppgrid/sd_pov_hooks.py): the way back shows no loading view
+         " + String.IsEmpty(Window(Home).Property(sd.pov.back))")
 
 
 def morph_includes():
@@ -235,7 +249,7 @@ def cover_include():
     H = "Window(Home).Property"
     return f"""\t<include name="PovCover">
 \t\t<control type="group">
-\t\t\t<visible>!String.IsEmpty({H}(sd.playcover)) + !Player.HasMedia</visible>
+\t\t\t<visible>!String.IsEmpty({H}(sd.playcover)) + !Player.HasMedia + String.IsEmpty({H}(sd.pov.back))</visible>
 \t\t<include>SD_Background</include>
 {CLOCK}
 \t\t<control type="group">
@@ -271,7 +285,7 @@ def main():
 \t\t<animation type="WindowOpen" condition="Window.IsVisible(movieinformation) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="slide" start="0,{UP}" end="0,0" time="320" tween="cubic" easing="out"/></animation>
 {page("Station  ·  choose a copy", f"$INFO[{W}(tikiskins.title)]",
       f"$INFO[{W}(tikiskins.total_results),, copies]$INFO[{W}(tikiskins.scrape_time),  ·  found in , s]  ·  best first",
-      "$VAR[PovPoster_results]", 9701)}
+      "$VAR[PovPoster_results]", 9701, ep=f"{W}(tikiskins.sd")}
 \t\t<control type="group">
 \t\t\t<animation effect="fade" start="100" end="0" time="200" delay="300">WindowOpen</animation>
 {loading_view()}
@@ -319,7 +333,7 @@ def main():
 \t\t<animation effect="slide" start="0,0" end="0,-{UP}" time="0" condition="!$EXP[PovMorph]">Conditional</animation>
 \t\t<control type="group">
 \t\t\t<visible>!$EXP[PovMorph]</visible>
-{page("Station  ·  looking for copies", f"$INFO[{P}.title)]", f"$INFO[{P}.year)]", "$VAR[PovPoster_progress]", 9702)}
+{page("Station  ·  looking for copies", f"$INFO[{P}.title)]", f"$INFO[{P}.year)]", "$VAR[PovPoster_progress]", 9702, ep=f"{P}.sd", rest_on_ep=False)}
 \t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for copies…</label><visible>!String.IsEqual({P}.buttons),true)</visible></control>
 \t\t\t<control type="image"><left>{COL}</left><top>456</top><width>{COL_W}</width><height>8</height><texture border="4,0,4,0" colordiffuse="{C('hair')}">sd/line_h8.png</texture><visible>!String.IsEqual({P}.buttons),true)</visible></control>
 \t\t</control>

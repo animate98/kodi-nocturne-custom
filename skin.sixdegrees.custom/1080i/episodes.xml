@@ -47,16 +47,16 @@
 				<control type="button" id="11">
 					<width>180</width><height>48</height>
 					<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
-					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
-					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
+					<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_48_180x48_2x.png</texturefocus>
+					<texturenofocus colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3_180x48_2x.png</texturenofocus>
 					<label>$VAR[UpNext_Yes]</label>
 				</control>
 				<control type="button" id="12">
 					<visible>String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)</visible>
 					<width>180</width><height>48</height>
 					<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
-					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
-					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
+					<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_48_180x48_2x.png</texturefocus>
+					<texturenofocus colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3_180x48_2x.png</texturenofocus>
 					<label>Stop</label>
 					<!-- POV's 12 only drops the next episode; Stop also ends this one, then Home (Timers.xml: sd_go_home) -->
 					<onclick>SetProperty(sd.go.home,1,home)</onclick>
@@ -66,8 +66,8 @@
 					<visible>!String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)</visible>
 					<width>180</width><height>48</height>
 					<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
-					<texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus>
-					<texturenofocus border="24" colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3.png</texturenofocus>
+					<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_48_180x48_2x.png</texturefocus>
+					<texturenofocus colordiffuse="$VAR[C_hair_strong]">sd/pill_48_o3_180x48_2x.png</texturenofocus>
 					<label>$VAR[UpNext_No]</label>
 				</control>
 			</control>

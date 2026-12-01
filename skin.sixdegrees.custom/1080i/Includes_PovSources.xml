@@ -98,7 +98,7 @@
 		<value condition="[String.Contains(ListItem.Property(tikiskins.name),10BIT) | String.Contains(ListItem.Property(tikiskins.name),10 BIT)]">special://profile/addon_data/skin.sixdegrees.custom/badges/10bit.png</value>
 	</variable>
 	<expression name="PovBadge_tenbit_Any">[[String.Contains(ListItem.Property(tikiskins.name),10BIT) | String.Contains(ListItem.Property(tikiskins.name),10 BIT)]]</expression>
-	<expression name="PovMorph">[String.IsEqual(Window(Home).Property(pp.play),1) | String.IsEqual(Window(Home).Property(pp.hold),1) | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)] + !Player.HasMedia + Window.IsVisible(movieinformation)</expression>
+	<expression name="PovMorph">[String.IsEqual(Window(Home).Property(pp.play),1) | String.IsEqual(Window(Home).Property(pp.hold),1) | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)] + !Player.HasMedia + Window.IsVisible(movieinformation) + String.IsEmpty(Window(Home).Property(sd.pov.back))</expression>
 	<include name="PovMorph_Hide">
 		<animation effect="fade" start="100" end="0" time="200" condition="$EXP[PovMorph]" reversible="true">Conditional</animation>
 	</include>
@@ -117,7 +117,7 @@
 	</include>
 	<include name="PovCover">
 		<control type="group">
-			<visible>!String.IsEmpty(Window(Home).Property(sd.playcover)) + !Player.HasMedia</visible>
+			<visible>!String.IsEmpty(Window(Home).Property(sd.playcover)) + !Player.HasMedia + String.IsEmpty(Window(Home).Property(sd.pov.back))</visible>
 		<include>SD_Background</include>
 		<control type="label"><left>1500</left><top>64</top><width>356</width><height>48</height><font>xb_30</font><textcolor>$VAR[C_ink]</textcolor><align>right</align><label>$INFO[System.Time]</label></control>
 		<control type="group">

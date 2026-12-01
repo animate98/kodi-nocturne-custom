@@ -24,7 +24,7 @@
 	</timer>
 	<timer>
 		<name>sd_preview_movies</name>
-		<start reset="false">Window.IsActive(home) + !String.IsEqual(Window(Home).Property(sixdegrees.section),home) + System.IdleTime(5) + [Integer.IsGreater(System.CurrentControlID,9499) + Integer.IsLess(System.CurrentControlID,9580)] + [[[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),0)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl0))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),1)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl1))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),2)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl2))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),3)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl3))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),4)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl4))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),5)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl5))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),6)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl6))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),7)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl7))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),8)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl8))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),9)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl9))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),10)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl10))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),100)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl100))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),101)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl101))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),102)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl102))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),103)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl103))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),104)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl104))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),105)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl105))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),106)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl106))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),107)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl107))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),108)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl108))]] + String.IsEmpty(Window(Home).Property(sd.pov.busy)) + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb)) + [!String.IsEqual(Container.ListItem.Property(tmdb),Window(Home).Property(sixdegrees.pv.tmdb)) | !String.IsEqual(Container.ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))]</start>
+		<start reset="false">Window.IsActive(home) + !String.IsEqual(Window(Home).Property(sixdegrees.section),home) + System.IdleTime(5) + [Integer.IsGreater(System.CurrentControlID,9499) + Integer.IsLess(System.CurrentControlID,9580)] + [[[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),0)] + true + !String.IsEmpty(Window(Home).Property(sd.loaded.hl0)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl1))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),1)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl0)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl1)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl2))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),2)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl1)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl2)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl3))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),3)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl2)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl3)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl4))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),4)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl3)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl4)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl5))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),5)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl4)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl5)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl6))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),6)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl5)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl6)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl7))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),7)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl6)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl7)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl8))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),8)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl7)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl8)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl9))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),9)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl8)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl9)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl10))] | [[!String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline),10)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl9)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl10)) + true] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),100)] + true + !String.IsEmpty(Window(Home).Property(sd.loaded.hl100)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl101))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),101)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl100)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl101)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl102))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),102)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl101)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl102)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl103))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),103)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl102)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl103)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl104))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),104)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl103)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl104)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl105))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),105)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl104)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl105)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl106))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),106)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl105)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl106)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl107))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),107)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl106)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl107)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl108))] | [[String.IsEqual(Window(Home).Property(sixdegrees.section),tvshows) + String.IsEqual(Window(Home).Property(sd.hline.tv),108)] + !String.IsEmpty(Window(Home).Property(sd.loaded.hl107)) + !String.IsEmpty(Window(Home).Property(sd.loaded.hl108)) + true]] + String.IsEmpty(Window(Home).Property(sd.pov.busy)) + String.IsEmpty(Container.ListItem.Property(terminus)) + !String.IsEmpty(Container.ListItem.Property(tmdb)) + [!String.IsEqual(Container.ListItem.Property(tmdb),Window(Home).Property(sixdegrees.pv.tmdb)) | !String.IsEqual(Container.ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))]</start>
 		<stop>[String.IsEqual(Container.ListItem.Property(tmdb),Window(Home).Property(sixdegrees.pv.tmdb)) + String.IsEqual(Container.ListItem.Property(kind),Window(Home).Property(sixdegrees.pv.kind))] | !System.IdleTime(5) | !Window.IsActive(home)</stop>
 		<onstart>SetProperty(sixdegrees.pv.slot,$VAR[Home_EncNext],home)</onstart>
 		<onstart>SetProperty(sixdegrees.pv.title,$ESCINFO[Container.ListItem.Label],home)</onstart>
@@ -773,6 +773,71 @@
 		<onstart>ClearProperty(sd.dedupe,home)</onstart>
 		<stop>true</stop>
 	</timer>
+	<!-- BEGIN make_sd_hub.py -->
+	<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it once playback ends -->
+	<timer>
+		<name>sd_cw_refresh</name>
+		<start reset="true">Player.HasMedia</start>
+		<stop>!Player.HasMedia</stop>
+		<onstop>SetProperty(sd.cw.stamp,$INFO[System.Time(hh:mm:ss)],home)</onstop>
+	</timer>
+	<!-- Home's play cover (PovCover): gone once it plays, or once POV has shown no window for ~3 s (backed out / gave up);
+	     ~1 s once one of POV's windows has been up (sd.playcover.seen): its windows follow each other with no gap -->
+	<timer>
+		<name>sd_playcover_seen</name>
+		<start>!String.IsEmpty(Window(Home).Property(sd.playcover)) + String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
+		<onstart>SetProperty(sd.playcover.seen,1,home)</onstart>
+		<stop>!String.IsEmpty(Window(Home).Property(sd.playcover.seen))</stop>
+	</timer>
+	<timer>
+		<name>sd_playcover</name>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(sd.playcover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
+		<stop>String.IsEmpty(Window(Home).Property(sd.playcover)) | Player.HasMedia | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml) | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]</stop>
+		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover,home)</onstop>
+		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover.seen,home)</onstop>
+	</timer>
+	<!-- END make_sd_hub.py -->
+	<!-- BEGIN make_sd_series.py -->
+	<!-- the series page (tools/make_sd_series.py): start at the season and episode to watch, once per load; reload
+	     in order once you're back from POV (sd.series.away: 1 = played from here, 2 = POV took over) -->
+	<timer>
+		<name>sd_series_place_s</name>
+		<start reset="true">Window.IsActive(1161) + String.IsEqual(Window(Home).Property(sd.loaded.ss),Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(sd.series.placed.s),Window(Home).Property(sd.series.stamp)) + Integer.IsGreater(Container(9310).NumItems,0)</start>
+		<onstart condition="!String.StartsWith(Window(Home).Property(sd.series.spos),-)">SetFocus(9310,$INFO[Window(Home).Property(sd.series.spos)],absolute)</onstart>
+		<onstart condition="String.IsEqual(Window(Home).Property(sd.series.focus),9201)">SetFocus(9201)</onstart>
+		<onstart condition="String.IsEqual(Window(Home).Property(sd.series.focus),9310) | [String.IsEqual(Window(Home).Property(sd.series.focus),9320) + [[Integer.IsGreater(Container(9300).NumItems,0) + Integer.IsGreater(Container(9300).ListItem.Property(seasons),1)] | [!Integer.IsGreater(Container(9300).NumItems,0) + Integer.IsGreater(Window(Home).Property(sd.series.nseasons),1)]]]">SetFocus(9310)</onstart>
+		<onstart>SetProperty(sd.series.placed.s,$INFO[Window(Home).Property(sd.series.stamp)],home)</onstart>
+		<stop>String.IsEqual(Window(Home).Property(sd.series.placed.s),Window(Home).Property(sd.series.stamp))</stop>
+	</timer>
+	<timer>
+		<name>sd_series_place_e</name>
+		<start reset="true">Window.IsActive(1161) + String.IsEqual(Window(Home).Property(sd.loaded.se),Window(Home).Property(sd.series.stamp)) + !String.IsEqual(Window(Home).Property(sd.series.placed.e),Window(Home).Property(sd.series.stamp)) + Integer.IsGreater(Container(9320).NumItems,0)</start>
+		<onstart condition="!String.StartsWith(Window(Home).Property(sd.series.epos),-)">SetFocus(9320,$INFO[Window(Home).Property(sd.series.epos)],absolute)</onstart>
+		<onstart>SetFocus($INFO[Window(Home).Property(sd.series.focus)])</onstart>
+		<onstart>SetProperty(sd.series.placed.e,$INFO[Window(Home).Property(sd.series.stamp)],home)</onstart>
+		<stop>String.IsEqual(Window(Home).Property(sd.series.placed.e),Window(Home).Property(sd.series.stamp))</stop>
+	</timer>
+	<timer>
+		<name>sd_series_away</name>
+		<start reset="true">String.IsEqual(Window(Home).Property(sd.series.away),1) + !String.IsEmpty(Window(Home).Property(sd.pov.busy))</start>
+		<onstart>SetProperty(sd.series.away,2,home)</onstart>
+		<stop>!String.IsEqual(Window(Home).Property(sd.series.away),1)</stop>
+	</timer>
+	<timer>
+		<name>sd_series_played</name>
+		<start reset="true">String.IsEqual(Window(Home).Property(sd.series.away),2) + Player.HasMedia</start>
+		<onstart>SetProperty(sd.series.played,1,home)</onstart>
+		<stop>!Player.HasMedia | String.IsEmpty(Window(Home).Property(sd.series.away))</stop>
+	</timer>
+	<timer>
+		<name>sd_series_back</name>
+		<start reset="true">String.IsEqual(Window(Home).Property(sd.series.away),2) + String.IsEmpty(Window(Home).Property(sd.pov.busy)) + !Player.HasMedia + Window.IsActive(1161)</start>
+		<onstart condition="!String.IsEmpty(Window(Home).Property(sd.series.played))">SetProperty(sd.series.stamp,$INFO[Window(Home).Property(sd.series.tmdb)].$INFO[System.Time(hh:mm:ss)],home)</onstart>
+		<onstart>ClearProperty(sd.series.played,home)</onstart>
+		<onstart>ClearProperty(sd.series.away,home)</onstart>
+		<stop>String.IsEmpty(Window(Home).Property(sd.series.away))</stop>
+	</timer>
+	<!-- END make_sd_series.py -->
 	<!-- BEGIN make_sd_home.py -->
 	<!-- Six Degrees Home lines (tools/make_sd_home.py): from the way in (9108) to the active line, once it has titles -->
 	<timer>
@@ -808,28 +873,4 @@
 		<stop>true</stop>
 	</timer>
 	<!-- END make_sd_home.py -->
-	<!-- BEGIN make_sd_hub.py -->
-	<!-- Home's Continue Watching (tools/make_sd_hub.py): reload it once playback ends -->
-	<timer>
-		<name>sd_cw_refresh</name>
-		<start reset="true">Player.HasMedia</start>
-		<stop>!Player.HasMedia</stop>
-		<onstop>SetProperty(sd.cw.stamp,$INFO[System.Time(hh:mm:ss)],home)</onstop>
-	</timer>
-	<!-- Home's play cover (PovCover): gone once it plays, or once POV has shown no window for ~3 s (backed out / gave up);
-	     ~1 s once one of POV's windows has been up (sd.playcover.seen): its windows follow each other with no gap -->
-	<timer>
-		<name>sd_playcover_seen</name>
-		<start>!String.IsEmpty(Window(Home).Property(sd.playcover)) + String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + [Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]</start>
-		<onstart>SetProperty(sd.playcover.seen,1,home)</onstart>
-		<stop>!String.IsEmpty(Window(Home).Property(sd.playcover.seen))</stop>
-	</timer>
-	<timer>
-		<name>sd_playcover</name>
-		<start reset="true">!String.IsEmpty(Window(Home).Property(sd.playcover)) + [Player.HasMedia | ![Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml)]]</start>
-		<stop>String.IsEmpty(Window(Home).Property(sd.playcover)) | Player.HasMedia | Window.IsVisible(progress_media.xml) | Window.IsVisible(sources_results.xml) | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]</stop>
-		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover,home)</onstop>
-		<onstop condition="Player.HasMedia | Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),2) | [!String.IsEmpty(Window(Home).Property(sd.playcover.seen)) + Integer.IsGreater(Skin.TimerElapsedSecs(sd_playcover),0)]">ClearProperty(sd.playcover.seen,home)</onstop>
-	</timer>
-	<!-- END make_sd_hub.py -->
 </timers>

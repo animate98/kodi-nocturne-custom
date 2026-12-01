@@ -77,7 +77,7 @@
 						<width>240</width>
 						<height>240</height>
 						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[ListItem.Icon]</texture>
+						<texture>$INFO[ListItem.Icon]</texture>
 					</control>
 					<include content="SD_FocusFrameAlways">
 						<param name="visible" value="Control.HasFocus(52)"/>

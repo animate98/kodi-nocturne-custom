@@ -25,7 +25,8 @@
 		<control type="textbox" id="9702"><left>480</left><top>200</top><width>1376</width><height>96</height><font>disp_84</font><textcolor>clear</textcolor><label>$INFO[Window.Property(tikiskins.source_progress.title)]</label></control>
 		<control type="label"><left>476</left><top>196</top><width>1380</width><height>104</height><font>disp_84</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(tikiskins.source_progress.title)]</label><visible>!Integer.IsGreater(Container(9702).NumPages,1)</visible></control>
 		<control type="label"><left>478</left><top>210</top><width>1380</width><height>80</height><font>disp_60</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(tikiskins.source_progress.title)]</label><visible>Integer.IsGreater(Container(9702).NumPages,1)</visible></control>
-		<control type="label"><left>480</left><top>308</top><width>1376</width><height>40</height><font>semi_26</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Window.Property(tikiskins.source_progress.year)]</label></control>
+		<control type="label"><left>480</left><top>308</top><width>1376</width><height>40</height><font>semi_26</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Window.Property(tikiskins.source_progress.year)]</label><visible>String.IsEmpty(Window.Property(tikiskins.source_progress.sd.episode))</visible></control>
+		<control type="grouplist"><left>480</left><top>308</top><width>1376</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><control type="label"><width>auto</width><height>40</height><font>semi_26</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Window.Property(tikiskins.source_progress.sd.episode)]$INFO[Window.Property(tikiskins.source_progress.sd.epname),  ·  ,]</label><visible>!String.IsEmpty(Window.Property(tikiskins.source_progress.sd.episode))</visible></control></control>
 			<control type="label"><left>480</left><top>392</top><width>1376</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>$VAR[C_ink2]</textcolor><label>Looking for copies…</label><visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible></control>
 			<control type="image"><left>480</left><top>456</top><width>1376</width><height>8</height><texture border="4,0,4,0" colordiffuse="$VAR[C_hair]">sd/line_h8.png</texture><visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible></control>
 		</control>
@@ -46,16 +47,16 @@
 			<control type="button" id="10">
 				<left>0</left><top>0</top><width>300</width><height>64</height>
 				<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_300x64_2x.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3_300x64_2x.png</texturenofocus>
 				<label>$INFO[Window.Property(tikiskins.source_progress.true_button)]</label>
 				<onleft>11</onleft><onright>11</onright>
 			</control>
 			<control type="button" id="11">
 				<left>320</left><top>0</top><width>300</width><height>64</height>
 				<font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><align>center</align><aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_300x64_2x.png</texturefocus>
+				<texturenofocus colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3_300x64_2x.png</texturenofocus>
 				<label>$INFO[Window.Property(tikiskins.source_progress.false_button)]</label>
 				<onleft>10</onleft><onright>10</onright>
 			</control>

@@ -418,7 +418,7 @@
 				<top>24</top>
 				<width>288</width>
 				<height>162</height>
-				<texture border="12" colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2.png</texture>
+				<texture colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2_288x162_2x.png</texture>
 			</control>
 			<control type="label">
 				<left>0</left>
@@ -466,7 +466,7 @@
 				<top>24</top>
 				<width>288</width>
 				<height>162</height>
-				<texture border="12" colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2.png</texture>
+				<texture colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2_288x162_2x.png</texture>
 				<visible>!Control.HasFocus(9851)</visible>
 			</control>
 			<control type="image">

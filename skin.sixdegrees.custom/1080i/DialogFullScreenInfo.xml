@@ -173,7 +173,7 @@
 <animation effect="slide" end="16.96,0" time="0" condition="Integer.IsGreater(Player.SeekBar,99)">Conditional</animation>
 <control type="image">
 	<left>0</left><top>0</top><width>132</width><height>38</height>
-	<texture border="19" colordiffuse="$VAR[C_ink]">sd/pill_40.png</texture>
+	<texture colordiffuse="$VAR[C_ink]">sd/pill_40_132x38_2x.png</texture>
 </control>
 <control type="label">
 	<left>0</left><top>0</top><width>132</width><height>38</height>

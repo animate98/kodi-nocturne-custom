@@ -34,9 +34,14 @@ series map (Up: the creator). Index lists POV's film lists, each opening a 2 x 1
 (`tools/make_sd_search.py`) looks for films and series at once, a row each, every title with its year, sorted by best
 match, newest, most popular or highest rated; OK opens the station page. The
 station page's Play runs POV and turns into the loading view, then POV's source picker in the skin's look
-(`tools/make_sd_sources.py`); on a series it opens the seasons. Night mode: Skin settings, first row
+(`tools/make_sd_sources.py`); on a series, Open goes to the series page (`tools/make_sd_series.py`, data from
+`plugin.video.ppgrid/series.py`): the show's backdrop washed into its own colour, one button to resume / start the
+next episode, season posters (more than one season), the season's episodes, then cast and details. Night mode: Skin settings, first row
 (`tools/night_colors.py skin.sixdegrees.custom`). Music is hidden. Shapes are drawn for the 4K GUI by
-`tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy). The OSD's Player stats page
+`tools/make_sd_4k.py` (run it after the other generators; needs Pillow and numpy). Kodi draws a bordered texture's
+corners at one texel per skin unit (half the 4K screen's density), so the pass redraws every fixed-size shape at its
+own size, lays out text-width buttons at 2x and shrinks them 50%, keeps one set of arrow badges, and ends with a list
+of any rounded shape still drawn soft - new UI should leave that list empty. The OSD's Player stats page
 (`tools/make_sd_stats.py`) shows live numbers that `scripts/stats.py` reads from the box while it is open: the
 decoder's bitrate over the last minute, frames and drops, the HDMI output and what the TV supports, Wi-Fi and the
 system. Home's Continue Watching line (`hub.continue_items`) is your Trakt playback progress - films and episodes

@@ -15,6 +15,7 @@ Six Degrees Custom's map (skin.sixdegrees.custom) also comes from here, as POV-b
                                            sets Window(Home).Property(sd.loaded.<tag>) = exclude, so the skin can
                                            load the next line only then (Kodi 22 RC: one Python at a time)
     ?mode=sd_surprise                      a few random films from a random Trending / Popular page
+    ?mode=sd_series / sd_seasons / sd_episodes   the series page (series.py)
 
 Every sd_ route takes media=tvshows for series instead (the creator in place of the director, TV credits, first-air
 year + genre); Home's lines and the See all station carry kind=movies|tvshows.
@@ -311,6 +312,36 @@ def sd_continue(handle, params):
     xbmcgui.Window(10000).setProperty("sd.loaded.continue", params.get("s", "1"))
 
 
+def sd_series(handle, params):
+    """the series page's show (series.py; the page passes media=tvshows): POV's item with its colour, where to start, cast and details"""
+    import series
+    tmdb = params.get("tmdb_id")
+    try:
+        props = series.show_props(tmdb)
+    except Exception as e:
+        xbmc.log(f"Grid helper: series page ({e})", xbmc.LOGWARNING)
+        props = {"sd.tmdb": str(tmdb)}
+    build_ids(handle, [tmdb], lambda li: li.setProperties(props))
+    end(handle)
+    series.mark(params)
+
+
+def sd_seasons(handle, params):
+    import series
+    series.seasons(handle, params, kodi_utils.add_items)
+    xbmcplugin.setContent(handle, "seasons")
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    series.mark(params)
+
+
+def sd_episodes(handle, params):
+    import series
+    series.episodes(handle, params, kodi_utils.add_items)
+    xbmcplugin.setContent(handle, "episodes")
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+    series.mark(params)
+
+
 def sd_xp_check(handle, params):
     """the settings' "Check the link" button (RunPlugin; closes cleanly if opened as a folder instead)"""
     import hub
@@ -321,7 +352,8 @@ def sd_xp_check(handle, params):
 
 SD_ROUTES = {"sd_station": sd_station, "sd_line": sd_line, "sd_surprise": sd_surprise, "sd_cat": sd_cat,
              "sd_hub": sd_hub, "sd_xp_check": sd_xp_check,
-             "sd_continue": sd_continue, "sd_search": sd_search}
+             "sd_continue": sd_continue, "sd_search": sd_search,
+             "sd_series": sd_series, "sd_seasons": sd_seasons, "sd_episodes": sd_episodes}
 
 ROUTES = {
     "build_movie_list": ("menus.movies", "Menu"),

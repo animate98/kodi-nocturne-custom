@@ -199,7 +199,7 @@
 						<width>400</width>
 						<height>225</height>
 						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[ListItem.Icon]</texture>
+						<texture>$INFO[ListItem.Icon]</texture>
 					</control>
 					<control type="group">
 						<left>8</left>

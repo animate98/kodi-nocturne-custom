@@ -129,7 +129,7 @@
 					<control type="image"><left>-12</left><top>16</top><width>164</width><height>250</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture><visible>Control.HasFocus(9101)</visible></control>
 					<control type="image"><left>0</left><top>24</top><width>140</width><height>210</height><texture diffuse="sd/tile_fill_140x210_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>10</left><top>34</top><width>120</width><height>190</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-					<control type="image"><left>0</left><top>24</top><width>140</width><height>210</height><aspectratio>stretch</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/tile_fill_140x210_2x.png">$VAR[Search_Art]</texture></control>
+					<control type="image"><left>0</left><top>24</top><width>140</width><height>210</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/tile_fill_140x210_2x.png">$VAR[Search_Art]</texture></control>
 					<control type="image"><left>-8</left><top>16</top><width>156</width><height>226</height><texture colordiffuse="$VAR[C_ink]">sd/tile_o4_156x226_2x.png</texture><visible>Control.HasFocus(9101)</visible></control>
 				</control>
 				<control type="label"><left>12</left><top>254</top><width>140</width><height>26</height><font>semi_18</font><textcolor>$VAR[C_ink]</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
@@ -179,7 +179,7 @@
 					<control type="image"><left>-12</left><top>16</top><width>164</width><height>250</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture><visible>Control.HasFocus(9102)</visible></control>
 					<control type="image"><left>0</left><top>24</top><width>140</width><height>210</height><texture diffuse="sd/tile_fill_140x210_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>10</left><top>34</top><width>120</width><height>190</height><font>semi_20</font><textcolor>$VAR[C_ink2]</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
-					<control type="image"><left>0</left><top>24</top><width>140</width><height>210</height><aspectratio>stretch</aspectratio><fadetime>120</fadetime><texture background="true" diffuse="sd/tile_fill_140x210_2x.png">$VAR[Search_Art]</texture></control>
+					<control type="image"><left>0</left><top>24</top><width>140</width><height>210</height><aspectratio>stretch</aspectratio><fadetime>0</fadetime><texture diffuse="sd/tile_fill_140x210_2x.png">$VAR[Search_Art]</texture></control>
 					<control type="image"><left>-8</left><top>16</top><width>156</width><height>226</height><texture colordiffuse="$VAR[C_ink]">sd/tile_o4_156x226_2x.png</texture><visible>Control.HasFocus(9102)</visible></control>
 				</control>
 				<control type="label"><left>12</left><top>254</top><width>140</width><height>26</height><font>semi_18</font><textcolor>$VAR[C_ink]</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>

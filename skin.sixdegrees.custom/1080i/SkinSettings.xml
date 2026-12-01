@@ -31,9 +31,9 @@
 					<onright condition="!Skin.HasSetting(sd.night)">Skin.SetBool(sd.night)</onright><onclick condition="!Skin.HasSetting(sd.night)">Skin.SetBool(sd.night)</onclick><onleft condition="!Skin.HasSetting(sd.night)">Skin.SetBool(sd.night)</onleft><onright condition="Skin.HasSetting(sd.night)">Skin.Reset(sd.night)</onright><onclick condition="Skin.HasSetting(sd.night)">Skin.Reset(sd.night)</onclick><onleft condition="Skin.HasSetting(sd.night)">Skin.Reset(sd.night)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9509)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9509)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9509)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9509)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9509)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -53,9 +53,9 @@
 					<onright condition="!Skin.HasSetting(sixdegrees.reducemotion)">Skin.SetBool(sixdegrees.reducemotion)</onright><onclick condition="!Skin.HasSetting(sixdegrees.reducemotion)">Skin.SetBool(sixdegrees.reducemotion)</onclick><onleft condition="!Skin.HasSetting(sixdegrees.reducemotion)">Skin.SetBool(sixdegrees.reducemotion)</onleft><onright condition="Skin.HasSetting(sixdegrees.reducemotion)">Skin.Reset(sixdegrees.reducemotion)</onright><onclick condition="Skin.HasSetting(sixdegrees.reducemotion)">Skin.Reset(sixdegrees.reducemotion)</onclick><onleft condition="Skin.HasSetting(sixdegrees.reducemotion)">Skin.Reset(sixdegrees.reducemotion)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9510)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9510)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9510)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9510)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9510)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -74,9 +74,9 @@
 					<onright condition="String.IsEqual(Skin.String(sixdegrees.osdhide),off)">Skin.SetString(sixdegrees.osdhide,3)</onright><onclick condition="String.IsEqual(Skin.String(sixdegrees.osdhide),off)">Skin.SetString(sixdegrees.osdhide,3)</onclick><onleft condition="String.IsEqual(Skin.String(sixdegrees.osdhide),off)">Skin.SetString(sixdegrees.osdhide,10)</onleft><onright condition="String.IsEqual(Skin.String(sixdegrees.osdhide),3)">Skin.Reset(sixdegrees.osdhide)</onright><onclick condition="String.IsEqual(Skin.String(sixdegrees.osdhide),3)">Skin.Reset(sixdegrees.osdhide)</onclick><onleft condition="String.IsEqual(Skin.String(sixdegrees.osdhide),3)">Skin.SetString(sixdegrees.osdhide,off)</onleft><onright condition="!String.IsEqual(Skin.String(sixdegrees.osdhide),off) + !String.IsEqual(Skin.String(sixdegrees.osdhide),3) + !String.IsEqual(Skin.String(sixdegrees.osdhide),10)">Skin.SetString(sixdegrees.osdhide,10)</onright><onclick condition="!String.IsEqual(Skin.String(sixdegrees.osdhide),off) + !String.IsEqual(Skin.String(sixdegrees.osdhide),3) + !String.IsEqual(Skin.String(sixdegrees.osdhide),10)">Skin.SetString(sixdegrees.osdhide,10)</onclick><onleft condition="!String.IsEqual(Skin.String(sixdegrees.osdhide),off) + !String.IsEqual(Skin.String(sixdegrees.osdhide),3) + !String.IsEqual(Skin.String(sixdegrees.osdhide),10)">Skin.SetString(sixdegrees.osdhide,3)</onleft><onright condition="String.IsEqual(Skin.String(sixdegrees.osdhide),10)">Skin.SetString(sixdegrees.osdhide,off)</onright><onclick condition="String.IsEqual(Skin.String(sixdegrees.osdhide),10)">Skin.SetString(sixdegrees.osdhide,off)</onclick><onleft condition="String.IsEqual(Skin.String(sixdegrees.osdhide),10)">Skin.Reset(sixdegrees.osdhide)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9511)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9511)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9511)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9511)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9511)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -95,9 +95,9 @@
 					<onright condition="!String.IsEqual(Skin.String(sixdegrees.map.sort),year)">Skin.SetString(sixdegrees.map.sort,year)</onright><onclick condition="!String.IsEqual(Skin.String(sixdegrees.map.sort),year)">Skin.SetString(sixdegrees.map.sort,year)</onclick><onleft condition="!String.IsEqual(Skin.String(sixdegrees.map.sort),year)">Skin.SetString(sixdegrees.map.sort,year)</onleft><onright condition="String.IsEqual(Skin.String(sixdegrees.map.sort),year)">Skin.Reset(sixdegrees.map.sort)</onright><onclick condition="String.IsEqual(Skin.String(sixdegrees.map.sort),year)">Skin.Reset(sixdegrees.map.sort)</onclick><onleft condition="String.IsEqual(Skin.String(sixdegrees.map.sort),year)">Skin.Reset(sixdegrees.map.sort)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9512)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9512)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9512)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9512)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9512)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -116,9 +116,9 @@
 					<onright condition="!Skin.HasSetting(sixdegrees.map.unwatched)">Skin.SetBool(sixdegrees.map.unwatched)</onright><onclick condition="!Skin.HasSetting(sixdegrees.map.unwatched)">Skin.SetBool(sixdegrees.map.unwatched)</onclick><onleft condition="!Skin.HasSetting(sixdegrees.map.unwatched)">Skin.SetBool(sixdegrees.map.unwatched)</onleft><onright condition="Skin.HasSetting(sixdegrees.map.unwatched)">Skin.Reset(sixdegrees.map.unwatched)</onright><onclick condition="Skin.HasSetting(sixdegrees.map.unwatched)">Skin.Reset(sixdegrees.map.unwatched)</onclick><onleft condition="Skin.HasSetting(sixdegrees.map.unwatched)">Skin.Reset(sixdegrees.map.unwatched)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9513)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9513)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9513)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9513)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9513)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -137,9 +137,9 @@
 					<onright condition="!Skin.HasSetting(sixdegrees.map.hidekey)">Skin.SetBool(sixdegrees.map.hidekey)</onright><onclick condition="!Skin.HasSetting(sixdegrees.map.hidekey)">Skin.SetBool(sixdegrees.map.hidekey)</onclick><onleft condition="!Skin.HasSetting(sixdegrees.map.hidekey)">Skin.SetBool(sixdegrees.map.hidekey)</onleft><onright condition="Skin.HasSetting(sixdegrees.map.hidekey)">Skin.Reset(sixdegrees.map.hidekey)</onright><onclick condition="Skin.HasSetting(sixdegrees.map.hidekey)">Skin.Reset(sixdegrees.map.hidekey)</onclick><onleft condition="Skin.HasSetting(sixdegrees.map.hidekey)">Skin.Reset(sixdegrees.map.hidekey)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9514)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9514)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9514)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9514)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9514)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -158,9 +158,9 @@
 					<onright condition="!Skin.HasSetting(sixdegrees.hidetrailer)">Skin.SetBool(sixdegrees.hidetrailer)</onright><onclick condition="!Skin.HasSetting(sixdegrees.hidetrailer)">Skin.SetBool(sixdegrees.hidetrailer)</onclick><onleft condition="!Skin.HasSetting(sixdegrees.hidetrailer)">Skin.SetBool(sixdegrees.hidetrailer)</onleft><onright condition="Skin.HasSetting(sixdegrees.hidetrailer)">Skin.Reset(sixdegrees.hidetrailer)</onright><onclick condition="Skin.HasSetting(sixdegrees.hidetrailer)">Skin.Reset(sixdegrees.hidetrailer)</onclick><onleft condition="Skin.HasSetting(sixdegrees.hidetrailer)">Skin.Reset(sixdegrees.hidetrailer)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9515)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9515)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9515)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9515)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9515)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -179,9 +179,9 @@
 					<onright condition="!String.IsEqual(Skin.String(sixdegrees.watchedmarkers),off)">Skin.SetString(sixdegrees.watchedmarkers,off)</onright><onclick condition="!String.IsEqual(Skin.String(sixdegrees.watchedmarkers),off)">Skin.SetString(sixdegrees.watchedmarkers,off)</onclick><onleft condition="!String.IsEqual(Skin.String(sixdegrees.watchedmarkers),off)">Skin.SetString(sixdegrees.watchedmarkers,off)</onleft><onright condition="String.IsEqual(Skin.String(sixdegrees.watchedmarkers),off)">Skin.Reset(sixdegrees.watchedmarkers)</onright><onclick condition="String.IsEqual(Skin.String(sixdegrees.watchedmarkers),off)">Skin.Reset(sixdegrees.watchedmarkers)</onclick><onleft condition="String.IsEqual(Skin.String(sixdegrees.watchedmarkers),off)">Skin.Reset(sixdegrees.watchedmarkers)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9516)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9516)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9516)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9516)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9516)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -200,9 +200,9 @@
 					<onright condition="!Skin.HasSetting(HideMenu.Movies)">Skin.SetBool(HideMenu.Movies)</onright><onclick condition="!Skin.HasSetting(HideMenu.Movies)">Skin.SetBool(HideMenu.Movies)</onclick><onleft condition="!Skin.HasSetting(HideMenu.Movies)">Skin.SetBool(HideMenu.Movies)</onleft><onright condition="Skin.HasSetting(HideMenu.Movies)">Skin.Reset(HideMenu.Movies)</onright><onclick condition="Skin.HasSetting(HideMenu.Movies)">Skin.Reset(HideMenu.Movies)</onclick><onleft condition="Skin.HasSetting(HideMenu.Movies)">Skin.Reset(HideMenu.Movies)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9520)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9520)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9520)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9520)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9520)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -223,9 +223,9 @@
 					<onright condition="!Skin.HasSetting(HideMenu.TVShows)">Skin.SetBool(HideMenu.TVShows)</onright><onclick condition="!Skin.HasSetting(HideMenu.TVShows)">Skin.SetBool(HideMenu.TVShows)</onclick><onleft condition="!Skin.HasSetting(HideMenu.TVShows)">Skin.SetBool(HideMenu.TVShows)</onleft><onright condition="Skin.HasSetting(HideMenu.TVShows)">Skin.Reset(HideMenu.TVShows)</onright><onclick condition="Skin.HasSetting(HideMenu.TVShows)">Skin.Reset(HideMenu.TVShows)</onclick><onleft condition="Skin.HasSetting(HideMenu.TVShows)">Skin.Reset(HideMenu.TVShows)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9521)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9521)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9521)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9521)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9521)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -246,9 +246,9 @@
 					<onright condition="!Skin.HasSetting(HideMenu.Music)">Skin.SetBool(HideMenu.Music)</onright><onclick condition="!Skin.HasSetting(HideMenu.Music)">Skin.SetBool(HideMenu.Music)</onclick><onleft condition="!Skin.HasSetting(HideMenu.Music)">Skin.SetBool(HideMenu.Music)</onleft><onright condition="Skin.HasSetting(HideMenu.Music)">Skin.Reset(HideMenu.Music)</onright><onclick condition="Skin.HasSetting(HideMenu.Music)">Skin.Reset(HideMenu.Music)</onclick><onleft condition="Skin.HasSetting(HideMenu.Music)">Skin.Reset(HideMenu.Music)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9522)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9522)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9522)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9522)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9522)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -267,9 +267,9 @@
 					<onright condition="!Skin.HasSetting(HideMenu.Search)">Skin.SetBool(HideMenu.Search)</onright><onclick condition="!Skin.HasSetting(HideMenu.Search)">Skin.SetBool(HideMenu.Search)</onclick><onleft condition="!Skin.HasSetting(HideMenu.Search)">Skin.SetBool(HideMenu.Search)</onleft><onright condition="Skin.HasSetting(HideMenu.Search)">Skin.Reset(HideMenu.Search)</onright><onclick condition="Skin.HasSetting(HideMenu.Search)">Skin.Reset(HideMenu.Search)</onclick><onleft condition="Skin.HasSetting(HideMenu.Search)">Skin.Reset(HideMenu.Search)</onleft>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9523)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9523)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9523)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9523)</visible></control>
 				<control type="label"><left>716</left><top>0</top><width>40</width><height>84</height><align>center</align>
 					<font>xb_22</font><textcolor>$VAR[C_on_ink]</textcolor><label>◀</label><visible>Control.HasFocus(9523)</visible></control>
 				<control type="label"><left>1056</left><top>0</top><width>24</width><height>84</height><align>center</align>
@@ -288,9 +288,9 @@
 					<include content="CustomRows_SettingsClick"><param name="row" value="1"/><param name="heading" value="$LOCALIZE[31941]"/></include>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9524)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9524)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9524)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9524)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
 					<align>center</align><font>semi_24</font><label>$VAR[CustomRow_Value1]</label><visible>!Control.HasFocus(9524)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
@@ -308,9 +308,9 @@
 					<include content="CustomRows_SettingsClick"><param name="row" value="2"/><param name="heading" value="$LOCALIZE[31942]"/></include>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9525)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9525)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9525)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9525)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
 					<align>center</align><font>semi_24</font><label>$VAR[CustomRow_Value2]</label><visible>!Control.HasFocus(9525)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
@@ -328,9 +328,9 @@
 					<include content="CustomRows_SettingsClick"><param name="row" value="3"/><param name="heading" value="$LOCALIZE[31943]"/></include>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9526)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9526)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9526)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9526)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
 					<align>center</align><font>semi_24</font><label>$VAR[CustomRow_Value3]</label><visible>!Control.HasFocus(9526)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
@@ -348,9 +348,9 @@
 					<include content="CustomMenu_SettingsClick"><param name="item" value="1"/><param name="heading" value="$LOCALIZE[31981]"/></include>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9527)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9527)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9527)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9527)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
 					<align>center</align><font>semi_24</font><label>$VAR[CustomMenu_Value1]</label><visible>!Control.HasFocus(9527)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
@@ -368,9 +368,9 @@
 					<include content="CustomMenu_SettingsClick"><param name="item" value="2"/><param name="heading" value="$LOCALIZE[31982]"/></include>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9528)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9528)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9528)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9528)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
 					<align>center</align><font>semi_24</font><label>$VAR[CustomMenu_Value2]</label><visible>!Control.HasFocus(9528)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
@@ -388,9 +388,9 @@
 					<include content="CustomMenu_SettingsClick"><param name="item" value="3"/><param name="heading" value="$LOCALIZE[31983]"/></include>
 				</control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3.png</texture><visible>!Control.HasFocus(9529)</visible></control>
+					<texture colordiffuse="$VAR[C_hair_strong]">sd/pill_56_o3_300x52_2x.png</texture><visible>!Control.HasFocus(9529)</visible></control>
 				<control type="image"><left>756</left><top>16</top><width>300</width><height>52</height>
-					<texture border="26" colordiffuse="$VAR[C_card]">sd/pill_56_o3.png</texture><visible>Control.HasFocus(9529)</visible></control>
+					<texture colordiffuse="$VAR[C_card]">sd/pill_56_o3_300x52_2x.png</texture><visible>Control.HasFocus(9529)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
 					<align>center</align><font>semi_24</font><label>$VAR[CustomMenu_Value3]</label><visible>!Control.HasFocus(9529)</visible></control>
 				<control type="label"><left>768</left><top>0</top><width>276</width><height>84</height>
@@ -402,8 +402,8 @@
 				<control type="button" id="9519">
 					<left>0</left><top>24</top><width>360</width><height>64</height>
 					<font>semi_24</font><textcolor>$VAR[C_ink]</textcolor><align>center</align><textoffsetx>0</textoffsetx>
-					<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3.png</texturenofocus>
+					<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_360x64_2x.png</texturefocus>
+					<texturenofocus colordiffuse="$VAR[C_hair_strong]">sd/pill_64_o3_360x64_2x.png</texturenofocus>
 					<label>$LOCALIZE[31320]</label>
 					<onup>9529</onup><ondown>9509</ondown>
 					<onclick>Skin.Reset(sixdegrees.reducemotion)</onclick><onclick>Skin.Reset(sixdegrees.osdhide)</onclick><onclick>Skin.Reset(sixdegrees.map.sort)</onclick><onclick>Skin.Reset(sixdegrees.map.unwatched)</onclick><onclick>Skin.Reset(sixdegrees.map.hidekey)</onclick><onclick>Skin.Reset(sixdegrees.hidetrailer)</onclick><onclick>Skin.Reset(sixdegrees.watchedmarkers)</onclick><onclick>Skin.Reset(HideMenu.Movies)</onclick><onclick>Skin.Reset(HideMenu.TVShows)</onclick><onclick>Skin.Reset(HideMenu.Music)</onclick><onclick>Skin.Reset(HideMenu.Search)</onclick>

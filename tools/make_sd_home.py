@@ -89,6 +89,11 @@ def lid(k, n):
 
 ALL_LINES = [(k, n) for k in KINDS for n in range(len(k[1]))]
 LOADED = " | ".join(f"[{is_line(k, n)} + !String.IsEmpty(Window(Home).Property(sd.loaded.hl{k[3] + n}))]" for k, n in ALL_LINES)
+def loaded(k, n):
+    return f"!String.IsEmpty(Window(Home).Property(sd.loaded.hl{k[3] + n}))" if 0 <= n < len(k[1]) else "true"
+
+
+NEAR_LOADED = " | ".join(f"[{is_line(k, n)} + {loaded(k, n - 1)} + {loaded(k, n)} + {loaded(k, n + 1)}]" for k, n in ALL_LINES)
 HAS_ITEMS = " | ".join(f"[{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)]" for k, n in ALL_LINES)
 IN_LINE = "[Integer.IsGreater(System.CurrentControlID,9499) + Integer.IsLess(System.CurrentControlID,9580)]"
 
@@ -173,18 +178,24 @@ def variables():
            '\t<expression name="Home_Is_films">!String.IsEqual(' + SECTION + ',home) + !String.IsEqual(' + SECTION + ',tvshows)</expression>',
            f'\t<expression name="Home_LineLoaded">{LOADED}</expression>',
            f'\t<expression name="Home_LineHasItems">{HAS_ITEMS}</expression>',
+           f'\t<expression name="Home_NearLoaded">{NEAR_LOADED}</expression>',
            f'\t<expression name="Home_InLine">{IN_LINE}</expression>',
            f'\t<expression name="Home_LineFirst">{any_line(lambda L: 0)}</expression>',
            f'\t<expression name="Home_LineLast">{any_line(lambda L: L - 1)}</expression>',
            f'\t<expression name="Home_Next1Last">{any_line(lambda L: L - 2)}</expression>',
            f'\t<expression name="Home_Next2Last">{any_line(lambda L: L - 3)}</expression>',
            ]
-    # each line's source: while it is the active line, and for good once loaded (the helper stamps sd.loaded.hl<line>)
+    # each line's source: while it is the active line, for good once loaded (the helper stamps sd.loaded.hl<line>), and
+    # - its tab open, POV not busy - as soon as the line above has loaded: the tab's lines preload one after another
     for k in KINDS:
         for n, (name, q, col, seeall) in enumerate(k[1]):
             v = k[3] + n
+            # Series also goes on once Movies' last line has loaded (Kodi starts on Movies): ready before you open it
+            tab = k[4] if k is KINDS[0] else f"[{k[4]} | !String.IsEmpty(Window(Home).Property(sd.loaded.hl{KINDS[0][3] + len(KINDS[0][1]) - 1}))]"
+            turn = f"{tab} + String.IsEmpty(Window(Home).Property(sd.pov.busy))" + (
+                f" + !String.IsEmpty(Window(Home).Property(sd.loaded.hl{v - 1}))" if n else "")
             out += [f'\t<variable name="Home_LinePath_{v}">',
-                    f'\t\t<value condition="{is_line(k, n)} | !String.IsEmpty(Window(Home).Property(sd.loaded.hl{v}))">'
+                    f'\t\t<value condition="{is_line(k, n)} | !String.IsEmpty(Window(Home).Property(sd.loaded.hl{v})) | [{turn}]">'
                     f'{HELPER}{q}{"&amp;seeall=1" if seeall else ""}&amp;tag=hl{v}&amp;stamp=1</value>',
                     '\t</variable>']
 
@@ -255,6 +266,9 @@ def lines_include():
     enter = "\n\t\t\t\t".join(f'<onfocus condition="{is_line(k, n)} + Integer.IsGreater(Container({lid(k, n)}).NumItems,0)">SetFocus({lid(k, n)})</onfocus>'
                                 for k, n in ALL_LINES)
     lists = "\n".join(line_list(k, n) for k, n in ALL_LINES)
+    skeleton = "\n".join(f'\t\t\t\t<control type="image"><left>{SPINE_X + 20 + PAD + i * ITEM_W}</left><top>{LIST_TOP + 24}</top><width>{POSTER_W}</width><height>{POSTER_H}</height>'
+                         f'<texture diffuse="sd/mask_{POSTER_W}x{POSTER_H}_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>'
+                         for i in range((1920 - SPINE_X - 20) // ITEM_W + 1))
     return f'''\t<include name="Home_Lines">
 \t\t<control type="group">
 \t\t\t<visible>!$EXP[Home_Is_home]</visible>
@@ -265,7 +279,12 @@ def lines_include():
 \t\t\t<control type="label"><left>{SPINE_X + 34}</left><top>{TITLE_Y - 22}</top><width>1200</width><height>44</height><aligny>center</aligny><font>xb_28</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Home_LineName]</label></control>
 {next_line(1)}
 {next_line(2)}
-\t\t\t<!-- a line with nothing on it (yet) -->
+\t\t\t<!-- the active line while it loads: its poster shapes, and the titles' posters fade in as they arrive -->
+\t\t\t<control type="group">
+\t\t\t\t<visible>!$EXP[Home_LineLoaded] + !$EXP[Home_LineHasItems]</visible>
+{skeleton}
+\t\t\t</control>
+\t\t\t<!-- a line with nothing on it -->
 \t\t\t<control type="group">
 \t\t\t\t<visible>{empty}</visible>
 \t\t\t\t<control type="image"><left>{SPINE_X + 34}</left><top>{LIST_TOP + 24}</top><width>{POSTER_W}</width><height>{POSTER_H}</height><texture diffuse="sd/mask_{POSTER_W}x{POSTER_H}_2x.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
@@ -358,7 +377,7 @@ def minimap():
         else:   # right-aligned names end with the box (the clock's right edge)
             gx, gw = x1 + DX - 840, 840
         out.append(f'\t\t\t\t<control type="grouplist"><left>{gx}</left><top>{ly + DY}</top><width>{gw}</width><height>36</height><orientation>horizontal</orientation><align>{align}</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>'
-                   f'<control type="image"><left>0</left><top>2</top><width>32</width><height>32</height><texture colordiffuse="{c}">sd/badge_34_{d}.png</texture></control>'
+                   f'<control type="image"><left>0</left><top>2</top><width>32</width><height>32</height><texture colordiffuse="{c}">sd/badge_{d}.png</texture></control>'
                    f'<control type="label"><left>10</left><width max="640">auto</width><height>36</height><font>caps_18</font><textcolor>{c}</textcolor><label>$VAR[Home_PvName_{d}]</label></control></control>')
         out.append('\t\t\t</control>')
     # the centre card

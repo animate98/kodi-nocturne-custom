@@ -366,7 +366,7 @@
 							<top>0</top>
 							<width>612</width>
 							<height>56</height>
-							<texture border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texture>
+							<texture colordiffuse="$VAR[C_ink]">sd/rr12_612x56_2x.png</texture>
 							<visible>[Control.HasFocus(50)] + !Control.HasFocus(50)</visible>
 						</control>
 						<control type="image">
@@ -374,7 +374,7 @@
 							<top>0</top>
 							<width>612</width>
 							<height>56</height>
-							<texture border="12" colordiffuse="$VAR[C_card]">sd/rr12.png</texture>
+							<texture colordiffuse="$VAR[C_card]">sd/rr12_612x56_2x.png</texture>
 							<visible>[Control.HasFocus(50)] + Control.HasFocus(50)</visible>
 						</control>
 						<control type="group">

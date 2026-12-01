@@ -578,7 +578,7 @@
 		<control type="grouplist"><left>336</left><top>732</top><width>726</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_dir]">sd/badge_28_up.png</texture>
+			<texture colordiffuse="$VAR[C_l_dir]">sd/badge_up.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_dir]</textcolor><label>$VAR[St_Name_up]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$VAR[St_KindUp]</label></control>
@@ -586,7 +586,7 @@
 		<control type="grouplist"><left>862</left><top>732</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9301)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9611).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>730</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9301)</visible>
 		</control>
 		<control type="label">
@@ -812,7 +812,7 @@
 		<control type="grouplist"><left>336</left><top>732</top><width>726</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_28_right.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_right.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_lead]</textcolor><label>$VAR[St_Name_right]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31268]</label></control>
@@ -820,7 +820,7 @@
 		<control type="grouplist"><left>862</left><top>732</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9301)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9612).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>730</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9301)</visible>
 		</control>
 		<control type="label">
@@ -1046,7 +1046,7 @@
 		<control type="grouplist"><left>322</left><top>802</top><width>740</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_28_right.png</texture>
+			<texture colordiffuse="$VAR[C_l_lead]">sd/badge_right.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_lead]</textcolor><label>$VAR[St_Name_right]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31268]</label></control>
@@ -1054,7 +1054,7 @@
 		<control type="grouplist"><left>862</left><top>802</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9302)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9612).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>800</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9302)</visible>
 		</control>
 		<control type="label">
@@ -1280,7 +1280,7 @@
 		<control type="grouplist"><left>336</left><top>732</top><width>726</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_28_down.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_down.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_yg]</textcolor><label>$VAR[St_Name_down]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31269]</label></control>
@@ -1288,7 +1288,7 @@
 		<control type="grouplist"><left>862</left><top>732</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9301)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9613).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>730</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9301)</visible>
 		</control>
 		<control type="label">
@@ -1514,7 +1514,7 @@
 		<control type="grouplist"><left>322</left><top>802</top><width>740</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_28_down.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_down.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_yg]</textcolor><label>$VAR[St_Name_down]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31269]</label></control>
@@ -1522,7 +1522,7 @@
 		<control type="grouplist"><left>862</left><top>802</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9302)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9613).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>800</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9302)</visible>
 		</control>
 		<control type="label">
@@ -1748,7 +1748,7 @@
 		<control type="grouplist"><left>308</left><top>872</top><width>754</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_28_down.png</texture>
+			<texture colordiffuse="$VAR[C_l_yg]">sd/badge_down.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_yg]</textcolor><label>$VAR[St_Name_down]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31269]</label></control>
@@ -1756,7 +1756,7 @@
 		<control type="grouplist"><left>862</left><top>872</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9303)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9613).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>870</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9303)</visible>
 		</control>
 		<control type="label">
@@ -1982,7 +1982,7 @@
 		<control type="grouplist"><left>336</left><top>732</top><width>726</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_co]">sd/badge_28_left.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/badge_left.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[St_Name_left]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31270]</label></control>
@@ -1990,7 +1990,7 @@
 		<control type="grouplist"><left>862</left><top>732</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9301)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9614).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>730</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9301)</visible>
 		</control>
 		<control type="label">
@@ -2216,7 +2216,7 @@
 		<control type="grouplist"><left>322</left><top>802</top><width>740</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_co]">sd/badge_28_left.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/badge_left.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[St_Name_left]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31270]</label></control>
@@ -2224,7 +2224,7 @@
 		<control type="grouplist"><left>862</left><top>802</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9302)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9614).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>800</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9302)</visible>
 		</control>
 		<control type="label">
@@ -2450,7 +2450,7 @@
 		<control type="grouplist"><left>308</left><top>872</top><width>754</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_co]">sd/badge_28_left.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/badge_left.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[St_Name_left]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31270]</label></control>
@@ -2458,7 +2458,7 @@
 		<control type="grouplist"><left>862</left><top>872</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9303)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9614).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>870</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9303)</visible>
 		</control>
 		<control type="label">
@@ -2684,7 +2684,7 @@
 		<control type="grouplist"><left>294</left><top>942</top><width>768</width><height>40</height><orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
 		<control type="image">
 			<left>0</left><top>6</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_l_co]">sd/badge_28_left.png</texture>
+			<texture colordiffuse="$VAR[C_l_co]">sd/badge_left.png</texture>
 		</control>
 		<control type="label"><left>10</left><width max="560">auto</width><height>40</height><font>caps_22</font><textcolor>$VAR[C_l_co]</textcolor><label>$VAR[St_Name_left]</label></control>
 		<control type="label"><left>12</left><width>auto</width><height>40</height><font>caps_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31270]</label></control>
@@ -2692,7 +2692,7 @@
 		<control type="grouplist"><left>862</left><top>942</top><width>400</width><height>40</height><orientation>horizontal</orientation><align>right</align><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords><visible>!Control.HasFocus(9304)</visible><control type="label"><width>auto</width><height>40</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Container(9614).NumItems]</label></control><control type="label"><width>auto</width><height>40</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label> more</label></control></control>
 		<control type="image">
 			<left>1026</left><top>940</top><width>236</width><height>44</height>
-			<texture border="22" colordiffuse="$VAR[C_ink]">sd/pill_46.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_46_236x44_2x.png</texture>
 			<visible>Control.HasFocus(9304)</visible>
 		</control>
 		<control type="label">
@@ -2713,10 +2713,20 @@
 		<onleft>noop</onleft><onright>noop</onright>
 		<control type="group" id="9101"><width>201</width><height>82</height><visible>true</visible>
 		<control type="button" id="9001"><left>9</left><top>9</top><width>183</width><height>64</height><label></label>
-		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-		<texturenofocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturenofocus>
+		<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_183x64_2x.png</texturefocus>
+		<texturenofocus colordiffuse="$VAR[C_ink]">sd/pill_64_183x64_2x.png</texturenofocus>
+		<!-- custom: a series opens its page (Custom_1161_Series.xml, tools/make_sd_series.py) -->
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sd.series.tmdb,$INFO[ListItem.UniqueID(tmdb)],home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sd.series.title,$ESCINFO[ListItem.Title],home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sd.series.fanart,$ESCINFO[ListItem.Art(fanart)],home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sd.series.logo,$ESCINFO[ListItem.Art(clearlogo)],home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">SetProperty(sd.series.nseasons,$INFO[ListItem.Property(TotalSeasons)],home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">ClearProperty(sd.series.away,home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">ClearProperty(sd.series.nextkey.s,home)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">ClearProperty(sd.series.nextkey.e,home)</onclick>
 		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">Dialog.Close(all,true)</onclick>
-		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">ActivateWindow(Videos,$ESCINFO[ListItem.FileNameAndPath],return)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,tvshow)">ActivateWindow(1161)</onclick>
+		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEqual(ListItem.DBType,tvshow)">ClearProperty(sd.pov.back,home)</onclick>
 		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEqual(ListItem.DBType,tvshow)">SetProperty(pp.play,1,home)</onclick>
 		<onclick condition="String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + !String.IsEqual(ListItem.DBType,tvshow)">RunPlugin($ESCINFO[ListItem.FileNameAndPath])</onclick>
 		<onclick condition="!String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.pov/) + String.IsEqual(ListItem.DBType,movie) + ListItem.IsFolder + !String.IsEmpty(ListItem.Property(file))">PlayMedia($ESCINFO[ListItem.Property(file)],resume)</onclick>
@@ -2732,7 +2742,7 @@
 		</control>
 		<control type="image">
 			<left>0</left><top>0</top><width>201</width><height>82</height>
-			<texture border="41" colordiffuse="$VAR[C_ink]">sd/pill_82_ring.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_82_ring_201x82_2x.png</texture>
 			<visible>Control.HasFocus(9001)</visible>
 		</control>
 		<control type="label">
@@ -2748,8 +2758,8 @@
 		</control>
 		<control type="group" id="9102"><width>207</width><height>82</height><visible>Control.IsEnabled(9) + !ListItem.IsFolder</visible>
 		<control type="button" id="9002"><left>9</left><top>9</top><width>189</width><height>64</height><label></label>
-		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-		<texturenofocus border="32" colordiffuse="$VAR[C_hair]">sd/pill_64_o3.png</texturenofocus>
+		<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_189x64_2x.png</texturefocus>
+		<texturenofocus colordiffuse="$VAR[C_hair]">sd/pill_64_o3_189x64_2x.png</texturenofocus>
 		<onclick>SendClick(8)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
@@ -2761,7 +2771,7 @@
 		</control>
 		<control type="image">
 			<left>0</left><top>0</top><width>207</width><height>82</height>
-			<texture border="41" colordiffuse="$VAR[C_ink]">sd/pill_82_ring.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_82_ring_207x82_2x.png</texture>
 			<visible>Control.HasFocus(9002)</visible>
 		</control>
 		<control type="label">
@@ -2779,8 +2789,8 @@
 		</control>
 		<control type="group" id="9103"><width>160</width><height>82</height><visible>!Skin.HasSetting(sixdegrees.hidetrailer) + !String.IsEmpty(ListItem.Trailer) + ![Control.IsEnabled(9) + !ListItem.IsFolder]</visible>
 		<control type="button" id="9003"><left>9</left><top>9</top><width>142</width><height>64</height><label></label>
-		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-		<texturenofocus border="32" colordiffuse="$VAR[C_hair]">sd/pill_64_o3.png</texturenofocus>
+		<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_142x64_2x.png</texturefocus>
+		<texturenofocus colordiffuse="$VAR[C_hair]">sd/pill_64_o3_142x64_2x.png</texturenofocus>
 		<onclick>SendClick(11)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
@@ -2792,7 +2802,7 @@
 		</control>
 		<control type="image">
 			<left>0</left><top>0</top><width>160</width><height>82</height>
-			<texture border="41" colordiffuse="$VAR[C_ink]">sd/pill_82_ring.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_82_ring_160x82_2x.png</texture>
 			<visible>Control.HasFocus(9003)</visible>
 		</control>
 		<control type="label">
@@ -2810,8 +2820,8 @@
 		</control>
 		<control type="group" id="9104"><width>252</width><height>82</height><visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(ListItem.DBID,0)</visible>
 		<control type="button" id="9004"><left>9</left><top>9</top><width>234</width><height>64</height><label></label>
-		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-		<texturenofocus border="32" colordiffuse="$VAR[C_hair]">sd/pill_64_o3.png</texturenofocus>
+		<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_234x64_2x.png</texturefocus>
+		<texturenofocus colordiffuse="$VAR[C_hair]">sd/pill_64_o3_234x64_2x.png</texturenofocus>
 		<onclick condition="Window.IsVisible(1160) + String.IsEqual(ListItem.DBID,Window(Home).Property(sixdegrees.c.dbid))">Dialog.Close(movieinformation)</onclick>
 		<onclick condition="Window.IsVisible(1160) + !String.IsEqual(ListItem.DBID,Window(Home).Property(sixdegrees.c.dbid))">SetProperty(sixdegrees.r8.dbid,$ESCINFO[Window(Home).Property(sixdegrees.r7.dbid)],home)</onclick>
 		<onclick condition="Window.IsVisible(1160) + !String.IsEqual(ListItem.DBID,Window(Home).Property(sixdegrees.c.dbid))">SetProperty(sixdegrees.r8.title,$ESCINFO[Window(Home).Property(sixdegrees.r7.title)],home)</onclick>
@@ -2997,7 +3007,7 @@
 		</control>
 		<control type="image">
 			<left>0</left><top>0</top><width>252</width><height>82</height>
-			<texture border="41" colordiffuse="$VAR[C_ink]">sd/pill_82_ring.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_82_ring_252x82_2x.png</texture>
 			<visible>Control.HasFocus(9004)</visible>
 		</control>
 		<control type="label">
@@ -3015,8 +3025,8 @@
 		</control>
 		<control type="group" id="9105"><width>142</width><height>82</height><visible>false</visible>
 		<control type="button" id="9005"><left>9</left><top>9</top><width>124</width><height>64</height><label></label>
-		<texturefocus border="32" colordiffuse="$VAR[C_ink]">sd/pill_64.png</texturefocus>
-		<texturenofocus border="32" colordiffuse="$VAR[C_hair]">sd/pill_64_o3.png</texturenofocus>
+		<texturefocus colordiffuse="$VAR[C_ink]">sd/pill_64_124x64_2x.png</texturefocus>
+		<texturenofocus colordiffuse="$VAR[C_hair]">sd/pill_64_o3_124x64_2x.png</texturenofocus>
 		<onclick>SetFocus(9100)</onclick>
 		<ondown condition="Control.IsVisible(9301)">9301</ondown>
 		<ondown condition="String.IsEqual(ListItem.DBType,set) + Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
@@ -3028,7 +3038,7 @@
 		</control>
 		<control type="image">
 			<left>0</left><top>0</top><width>142</width><height>82</height>
-			<texture border="41" colordiffuse="$VAR[C_ink]">sd/pill_82_ring.png</texture>
+			<texture colordiffuse="$VAR[C_ink]">sd/pill_82_ring_142x82_2x.png</texture>
 			<visible>Control.HasFocus(9005)</visible>
 		</control>
 		<control type="label">
@@ -3045,21 +3055,21 @@
 		</control>
 		</control>
 		</control>
-		<control type="grouplist" id="9100"><left>480</left><top>626</top><width>1376</width><height>48</height>
-		<orientation>horizontal</orientation><itemgap>12</itemgap>
+		<control type="grouplist" id="9100"><!-- 4k:x2 --><animation effect="zoom" start="50" end="50" center="480,626" time="0" condition="true">Conditional</animation><left>480</left><top>626</top><width>2752</width><height>96</height>
+		<orientation>horizontal</orientation><itemgap>24</itemgap>
 		<onup>9005</onup><ondown>9005</ondown><onback>9005</onback>
 		<visible>false</visible>
 		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/></animation>
-		<control type="button" id="443"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31274]</label><visible>!String.IsEmpty(ListItem.SetID)</visible><onclick>Dialog.Close(all,true)</onclick><onclick>ActivateWindow(Videos,videodb://movies/sets/$INFO[ListItem.SetId]/?setid=$INFO[ListItem.SetId],return)</onclick></control>
-		<control type="button" id="9202"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31272]</label><visible>!Skin.HasSetting(sixdegrees.hidetrailer) + !String.IsEmpty(ListItem.Trailer) + Control.IsEnabled(9) + !ListItem.IsFolder</visible><onclick>SendClick(11)</onclick></control>
-		<control type="button" id="9201"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31275]</label><visible>!String.IsEmpty(ListItem.Plot)</visible><onclick condition="Integer.IsGreater(Container(9200).NumPages,1)">SetFocus(61)</onclick><onclick condition="!Integer.IsGreater(Container(9200).NumPages,1)">SetFocus(9203)</onclick></control>
-		<control type="button" id="13"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31276]</label><visible>!String.IsEmpty(ListItem.Director) + !ListItem.IsFolder</visible></control>
-		<control type="button" id="7"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>My rating$INFO[ListItem.UserRating,: ,]</label><visible>Control.IsEnabled(7)</visible></control>
-		<control type="button" id="14"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31277]</label><visible>String.IsEqual(ListItem.DBType,movie) + !ListItem.IsFolder + !String.IsEmpty(ListItem.DBID)</visible></control>
-		<control type="button" id="15"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31278]</label><visible>String.IsEqual(ListItem.DBType,movie) + !ListItem.IsFolder + !String.IsEmpty(ListItem.DBID)</visible></control>
-		<control type="button" id="10"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31279]</label><visible>Control.IsEnabled(10)</visible></control>
-		<control type="button" id="12"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31280]</label><visible>Control.IsEnabled(12)</visible></control>
-		<control type="button" id="6"><width>auto</width><height>48</height><font>semi_22</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>22</textoffsetx><texturefocus border="24" colordiffuse="$VAR[C_ink]">sd/pill_48.png</texturefocus><texturenofocus border="24" colordiffuse="$VAR[C_hair]">sd/pill_48_o3.png</texturenofocus><label>$LOCALIZE[31281]</label><visible>Control.IsEnabled(6)</visible></control>
+		<control type="button" id="443"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31274]</label><visible>!String.IsEmpty(ListItem.SetID)</visible><onclick>Dialog.Close(all,true)</onclick><onclick>ActivateWindow(Videos,videodb://movies/sets/$INFO[ListItem.SetId]/?setid=$INFO[ListItem.SetId],return)</onclick></control>
+		<control type="button" id="9202"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31272]</label><visible>!Skin.HasSetting(sixdegrees.hidetrailer) + !String.IsEmpty(ListItem.Trailer) + Control.IsEnabled(9) + !ListItem.IsFolder</visible><onclick>SendClick(11)</onclick></control>
+		<control type="button" id="9201"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31275]</label><visible>!String.IsEmpty(ListItem.Plot)</visible><onclick condition="Integer.IsGreater(Container(9200).NumPages,1)">SetFocus(61)</onclick><onclick condition="!Integer.IsGreater(Container(9200).NumPages,1)">SetFocus(9203)</onclick></control>
+		<control type="button" id="13"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31276]</label><visible>!String.IsEmpty(ListItem.Director) + !ListItem.IsFolder</visible></control>
+		<control type="button" id="7"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>My rating$INFO[ListItem.UserRating,: ,]</label><visible>Control.IsEnabled(7)</visible></control>
+		<control type="button" id="14"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31277]</label><visible>String.IsEqual(ListItem.DBType,movie) + !ListItem.IsFolder + !String.IsEmpty(ListItem.DBID)</visible></control>
+		<control type="button" id="15"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31278]</label><visible>String.IsEqual(ListItem.DBType,movie) + !ListItem.IsFolder + !String.IsEmpty(ListItem.DBID)</visible></control>
+		<control type="button" id="10"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31279]</label><visible>Control.IsEnabled(10)</visible></control>
+		<control type="button" id="12"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31280]</label><visible>Control.IsEnabled(12)</visible></control>
+		<control type="button" id="6"><width>auto</width><height>96</height><font>semi_22_x2</font><textcolor>$VAR[C_ink]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><textoffsetx>44</textoffsetx><texturefocus border="48" colordiffuse="$VAR[C_ink]">sd/pill_48_x2.png</texturefocus><texturenofocus border="48" colordiffuse="$VAR[C_hair]">sd/pill_48_o3_x2.png</texturenofocus><label>$LOCALIZE[31281]</label><visible>Control.IsEnabled(6)</visible></control>
 		</control>
 	</include>
 	<include name="St_SetFilms">
@@ -3077,7 +3087,7 @@
 		</control></itemlayout><focusedlayout width="150" height="230"><control type="image">
 			<left>20</left><top>30</top><width>110</width><height>165</height>
 			<texture diffuse="sd/mask_110x165.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
-		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><texture background="true" diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
+		</control><control type="image"><left>20</left><top>30</top><width>110</width><height>165</height><aspectratio>stretch</aspectratio><texture diffuse="sd/mask_110x165.png">$INFO[ListItem.Art(poster)]</texture></control><control type="image">
 			<left>7</left><top>17</top><width>136</width><height>191</height>
 			<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_136x191_2x.png</texture>
 			<visible>Control.HasFocus(50)</visible>

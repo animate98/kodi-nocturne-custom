@@ -12,6 +12,9 @@ that fix is skipped (and logged) and POV runs as it is. POV keeps its Python bet
   still follows when the episode ends on its own or on Up Next's Play.
 - Up Next's window gets the next episode's still, name and series (tikiskins.thumb / .ep_name / .show) for the
   skin's card (1080i/episodes.xml).
+- The copies list and the loading / Resume screens get the episode (tikiskins[.source_progress].sd.episode / .epname).
+- Back out of the copies list sets Window(Home) sd.pov.back (cleared when the next play flow starts): the skin's
+  hand-off cover ("Looking for copies...") steps aside at once instead of showing on the way back.
 - While POV's play flow runs, Window(Home) sd.pov.busy is set: the skin waits with Continue Watching's reload.
 - Up Next: Back hides the card and calls the next episode off (this one plays to its end, then nothing follows -
   Continue Watching has the next one); the remote's Stop key there stops and goes Home, as the card's Stop does
@@ -164,6 +167,7 @@ def hook_sources(mod):
             # reloads meanwhile (Window(Home) sd.pov.busy) - Kodi 22 RC loses a load started alongside this Python
             home = xbmcgui.Window(10000)
             home.setProperty("sd.pov.busy", "1")
+            home.clearProperty("sd.pov.back")   # a new play flow: the skin's hand-off cover may show again
             try:
                 return orig(cls, *a, **k)
             finally:
@@ -205,6 +209,30 @@ def hook_sources(mod):
     wrap(src, "play_file", play_file)
 
 
+# --- the episode on POV's copies list and loading / Resume screens -----------------------------------------------
+
+def episode_props(prefix):
+    """set_properties' wrapper: <prefix>.episode ("S6 E5") and <prefix>.epname for an episode, both empty for a film"""
+    def make(orig):
+        def f(self, *a, **k):
+            r = orig(self, *a, **k)
+            try:
+                meta = getattr(self, "meta", None) or {}
+                s, e = meta.get("season"), meta.get("episode")
+                is_ep = meta.get("mediatype") == "episode" and s not in (None, "") and e not in (None, "")
+                self.setProperty(f"{prefix}.episode", f"S{s} E{e}" if is_ep else "")
+                self.setProperty(f"{prefix}.epname", (meta.get("ep_name") or "") if is_ep else "")
+            except Exception as ex:
+                log(f"no episode details ({ex})", xbmc.LOGDEBUG)
+            return r
+        return f
+    return make
+
+
+def hook_progress(mod):
+    subclass(mod, "ProgressMedia", {"set_properties": episode_props("tikiskins.source_progress.sd")})
+
+
 # --- windows.sources ------------------------------------------------------------------------------------------
 
 def hook_results(mod):
@@ -223,7 +251,22 @@ def hook_results(mod):
                     log(f"couldn't select the copy ({e})", xbmc.LOGWARNING)
             return r
         return f
-    subclass(mod, "SourceResults", {"onInit": on_init})
+    def on_action(orig):
+        def f(self, action, *a, **k):
+            try:
+                if action in getattr(self, "closing_actions", ()) and not getattr(self, "filter_applied", False):
+                    # Back out of the copies: the skin's hand-off cover ("Looking for copies...") is for the way
+                    # forward only - drop it now, not a second later (Window(Home) sd.pov.back)
+                    home = xbmcgui.Window(10000)
+                    home.setProperty("sd.pov.back", "1")
+                    for p in ("sd.playcover", "sd.playcover.seen", "pp.play", "pp.hold"):
+                        home.clearProperty(p)
+            except Exception as e:
+                log(f"copies list Back failed ({e})", xbmc.LOGWARNING)
+            return orig(self, action, *a, **k)
+        return f
+    subclass(mod, "SourceResults", {"onInit": on_init, "onAction": on_action,
+                                    "set_properties": episode_props("tikiskins.sd")})
 
 
 # --- modules.episode_tools ------------------------------------------------------------------------------------
@@ -304,6 +347,7 @@ def hook_nextep(mod):
 
 
 HOOKS = {"modules.player": hook_player, "modules.sources": hook_sources, "windows.sources": hook_results,
+         "windows.progress": hook_progress,
          "modules.episode_tools": hook_episodes, "windows.episodes": hook_nextep}
 
 
