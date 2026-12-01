@@ -397,122 +397,10 @@
 			</control>
 		</definition>
 	</include>
-	<include name="Lib_PickFocusNone">
-		<onclick>SetFocus(9851,0,absolute)</onclick>
-	</include>
 
 	<!-- ============================================================ the view picker -->
 	<!-- Schematic previews on a card; the focused one wears the ink ring, the current one says "You are here"
 	     with a station dot (the map's own words). OK = Container.SetViewMode + back to the view. -->
-	<include name="Lib_PickerItemLayout">
-		<itemlayout width="352" height="300">
-			<control type="image">
-				<left>32</left>
-				<top>24</top>
-				<width>288</width>
-				<height>162</height>
-				<texture>$INFO[ListItem.Icon]</texture>
-			</control>
-			<control type="image">
-				<left>32</left>
-				<top>24</top>
-				<width>288</width>
-				<height>162</height>
-				<texture colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2_288x162_2x.png</texture>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<top>204</top>
-				<width>352</width>
-				<height>40</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>semi_24</font>
-				<textcolor>$VAR[C_ink2]</textcolor>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-			<control type="group">
-				<top>250</top>
-				<visible>$PARAM[current]</visible>
-				<control type="image">
-					<left>106</left>
-					<top>6</top>
-					<width>22</width>
-					<height>22</height>
-					<texture colordiffuse="$VAR[C_ink]">sd/ring_22_6.png</texture>
-				</control>
-				<control type="label">
-					<left>136</left>
-					<top>0</top>
-					<width>200</width>
-					<height>34</height>
-					<aligny>center</aligny>
-					<font>caps_20</font>
-					<textcolor>$VAR[C_ink]</textcolor>
-					<label>$LOCALIZE[31244]</label>
-				</control>
-			</control>
-		</itemlayout>
-		<focusedlayout width="352" height="300">
-			<control type="image">
-				<left>32</left>
-				<top>24</top>
-				<width>288</width>
-				<height>162</height>
-				<texture>$INFO[ListItem.Icon]</texture>
-			</control>
-			<control type="image">
-				<left>32</left>
-				<top>24</top>
-				<width>288</width>
-				<height>162</height>
-				<texture colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2_288x162_2x.png</texture>
-				<visible>!Control.HasFocus(9851)</visible>
-			</control>
-			<control type="image">
-				<left>18</left>
-				<top>10</top>
-				<width>316</width>
-				<height>190</height>
-				<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_316x190_2x.png</texture>
-				<visible>Control.HasFocus(9851)</visible>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<top>204</top>
-				<width>352</width>
-				<height>40</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>xb_24</font>
-				<textcolor>$VAR[C_ink]</textcolor>
-				<selectedcolor>$VAR[C_ink]</selectedcolor>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-			<control type="group">
-				<top>250</top>
-				<visible>$PARAM[current]</visible>
-				<control type="image">
-					<left>106</left>
-					<top>6</top>
-					<width>22</width>
-					<height>22</height>
-					<texture colordiffuse="$VAR[C_ink]">sd/ring_22_6.png</texture>
-				</control>
-				<control type="label">
-					<left>136</left>
-					<top>0</top>
-					<width>200</width>
-					<height>34</height>
-					<aligny>center</aligny>
-					<font>caps_20</font>
-					<textcolor>$VAR[C_ink]</textcolor>
-					<selectedcolor>$VAR[C_ink]</selectedcolor>
-					<label>$LOCALIZE[31244]</label>
-				</control>
-			</control>
-		</focusedlayout>
-	</include>
 
 	<include name="Lib_Picker">
 		<definition>
@@ -649,6 +537,155 @@
 	<!-- video: Line 500 + Platform 501 (movies, sets), Line 508 (tvshows), Wall 502 (tvshows, seasons, movies, sets,
 	     music videos), Episodes 503 (episodes, seasons, tvshows), Network 506 (everything), Interchange 507 (library +
 	     add-on listings + genres / years / people), Index 50 -->
+
+	<!-- music: Grid 504 + Interchange 507 (albums, artists, songs), Big album 505 (albums), List 50 -->
+	<include name="Lib_PickerMusic">
+		<include content="Lib_PickerItemLayout">
+			<param name="current" value="[String.IsEqual(ListItem.Property(view),v504) + Control.IsVisible(504)] | [String.IsEqual(ListItem.Property(view),v505) + Control.IsVisible(505)] | [String.IsEqual(ListItem.Property(view),v507) + Control.IsVisible(507)] | [String.IsEqual(ListItem.Property(view),v50) + Control.IsVisible(50)]"/>
+		</include>
+		<content>
+			<item>
+				<label>$LOCALIZE[31247]</label>
+				<icon>sd/views/grid.png</icon>
+				<property name="view">v504</property>
+				<onclick>Container.SetViewMode(504)</onclick>
+				<onclick>SetFocus(50)</onclick>
+				<visible>Container.Content(albums) | Container.Content(artists) | Container.Content(songs)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[31248]</label>
+				<icon>sd/views/big_album.png</icon>
+				<property name="view">v505</property>
+				<onclick>Container.SetViewMode(505)</onclick>
+				<onclick>SetFocus(50)</onclick>
+				<visible>Container.Content(albums)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[31358]</label>
+				<icon>sd/views/interchange_music.png</icon>
+				<property name="view">v507</property>
+				<onclick>Container.SetViewMode(507)</onclick>
+				<onclick>SetFocus(50)</onclick>
+				<visible>Container.Content(albums) | Container.Content(artists) | Container.Content(songs)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[535]</label>
+				<icon>sd/views/index_music.png</icon>
+				<property name="view">v50</property>
+				<onclick>Container.SetViewMode(50)</onclick>
+				<onclick>SetFocus(50)</onclick>
+			</item>
+		</content>
+	</include>
+	<include name="Lib_PickerItemLayout">
+		<itemlayout width="352" height="300">
+			<control type="image">
+				<left>32</left>
+				<top>24</top>
+				<width>288</width>
+				<height>162</height>
+				<texture>$INFO[ListItem.Icon]</texture>
+			</control>
+			<control type="image">
+				<left>32</left>
+				<top>24</top>
+				<width>288</width>
+				<height>162</height>
+				<texture colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2_288x162_2x.png</texture>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<top>204</top>
+				<width>352</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>semi_24</font>
+				<textcolor>$VAR[C_ink2]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="group">
+				<top>250</top>
+				<visible>$PARAM[current]</visible>
+				<control type="image">
+					<left>106</left>
+					<top>6</top>
+					<width>22</width>
+					<height>22</height>
+					<texture colordiffuse="$VAR[C_ink]">sd/ring_22_6.png</texture>
+				</control>
+				<control type="label">
+					<left>136</left>
+					<top>0</top>
+					<width>200</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>caps_20</font>
+					<textcolor>$VAR[C_ink]</textcolor>
+					<label>$LOCALIZE[31244]</label>
+				</control>
+			</control>
+		</itemlayout>
+		<focusedlayout width="352" height="300">
+			<control type="image">
+				<left>32</left>
+				<top>24</top>
+				<width>288</width>
+				<height>162</height>
+				<texture>$INFO[ListItem.Icon]</texture>
+			</control>
+			<control type="image">
+				<left>32</left>
+				<top>24</top>
+				<width>288</width>
+				<height>162</height>
+				<texture colordiffuse="$VAR[C_hair_strong]">sd/rr12_o2_288x162_2x.png</texture>
+				<visible>!Control.HasFocus(9851)</visible>
+			</control>
+			<control type="image">
+				<left>18</left>
+				<top>10</top>
+				<width>316</width>
+				<height>190</height>
+				<texture colordiffuse="$VAR[C_ink]">sd/ringf_6_316x190_2x.png</texture>
+				<visible>Control.HasFocus(9851)</visible>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<top>204</top>
+				<width>352</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>xb_24</font>
+				<textcolor>$VAR[C_ink]</textcolor>
+				<selectedcolor>$VAR[C_ink]</selectedcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="group">
+				<top>250</top>
+				<visible>$PARAM[current]</visible>
+				<control type="image">
+					<left>106</left>
+					<top>6</top>
+					<width>22</width>
+					<height>22</height>
+					<texture colordiffuse="$VAR[C_ink]">sd/ring_22_6.png</texture>
+				</control>
+				<control type="label">
+					<left>136</left>
+					<top>0</top>
+					<width>200</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>caps_20</font>
+					<textcolor>$VAR[C_ink]</textcolor>
+					<selectedcolor>$VAR[C_ink]</selectedcolor>
+					<label>$LOCALIZE[31244]</label>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
 	<include name="Lib_PickerVideo">
 		<include content="Lib_PickerItemLayout">
 			<param name="current" value="[String.IsEqual(ListItem.Property(view),v500) + Control.IsVisible(500)] | [String.IsEqual(ListItem.Property(view),v508) + Control.IsVisible(508)] | [String.IsEqual(ListItem.Property(view),v501) + Control.IsVisible(501)] | [String.IsEqual(ListItem.Property(view),v502) + Control.IsVisible(502)] | [String.IsEqual(ListItem.Property(view),v503) + Control.IsVisible(503)] | [String.IsEqual(ListItem.Property(view),v506) + Control.IsVisible(506)] | [String.IsEqual(ListItem.Property(view),v507) + Control.IsVisible(507)] | [String.IsEqual(ListItem.Property(view),v50) + Control.IsVisible(50)]"/>
@@ -718,44 +755,7 @@
 			</item>
 		</content>
 	</include>
-
-	<!-- music: Grid 504 + Interchange 507 (albums, artists, songs), Big album 505 (albums), List 50 -->
-	<include name="Lib_PickerMusic">
-		<include content="Lib_PickerItemLayout">
-			<param name="current" value="[String.IsEqual(ListItem.Property(view),v504) + Control.IsVisible(504)] | [String.IsEqual(ListItem.Property(view),v505) + Control.IsVisible(505)] | [String.IsEqual(ListItem.Property(view),v507) + Control.IsVisible(507)] | [String.IsEqual(ListItem.Property(view),v50) + Control.IsVisible(50)]"/>
-		</include>
-		<content>
-			<item>
-				<label>$LOCALIZE[31247]</label>
-				<icon>sd/views/grid.png</icon>
-				<property name="view">v504</property>
-				<onclick>Container.SetViewMode(504)</onclick>
-				<onclick>SetFocus(50)</onclick>
-				<visible>Container.Content(albums) | Container.Content(artists) | Container.Content(songs)</visible>
-			</item>
-			<item>
-				<label>$LOCALIZE[31248]</label>
-				<icon>sd/views/big_album.png</icon>
-				<property name="view">v505</property>
-				<onclick>Container.SetViewMode(505)</onclick>
-				<onclick>SetFocus(50)</onclick>
-				<visible>Container.Content(albums)</visible>
-			</item>
-			<item>
-				<label>$LOCALIZE[31358]</label>
-				<icon>sd/views/interchange_music.png</icon>
-				<property name="view">v507</property>
-				<onclick>Container.SetViewMode(507)</onclick>
-				<onclick>SetFocus(50)</onclick>
-				<visible>Container.Content(albums) | Container.Content(artists) | Container.Content(songs)</visible>
-			</item>
-			<item>
-				<label>$LOCALIZE[535]</label>
-				<icon>sd/views/index_music.png</icon>
-				<property name="view">v50</property>
-				<onclick>Container.SetViewMode(50)</onclick>
-				<onclick>SetFocus(50)</onclick>
-			</item>
-		</content>
+	<include name="Lib_PickFocusNone">
+		<onclick>SetFocus(9851,0,absolute)</onclick>
 	</include>
 </includes>

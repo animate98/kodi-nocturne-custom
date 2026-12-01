@@ -52,7 +52,6 @@
 	<constant name="vidview_ep_text_x">312</constant>
 
 	<!-- ================================================================ expressions -->
-	<expression name="VidView_HideWatched">System.Setting(hidewatched)</expression>
 	<expression name="VidView_IsInProgressTV">String.StartsWith(Container.FolderPath,videodb://inprogresstvshows)</expression>
 	<expression name="VidView_IsMoviesRoot">Container.Content(movies) + String.StartsWith(Container.FolderPath,videodb://movies/titles)</expression>
 	<expression name="VidView_IsTVRoot">Container.Content(tvshows) + String.StartsWith(Container.FolderPath,videodb://tvshows/titles)</expression>
@@ -64,10 +63,6 @@
 	<expression name="VidView_IsTVType">String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)</expression>
 	<expression name="VidView_HasRating">!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0.0) + !String.IsEqual(ListItem.Rating,0)</expression>
 	<!-- Facts strip cells (DialogVideoInfo + Showcase): hide a cell when its value is empty -->
-	<expression name="VidView_Fact1Visible">[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Premiered)] | [String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.Season)] | [String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(ListItem.Property(Total))] | [!String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(ListItem.Year)]</expression>
-	<expression name="VidView_Fact2Visible">[String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(TotalSeasons))] | [String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.Property(TotalEpisodes))] | [String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(ListItem.Property(Watched))] | [!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(ListItem.Duration)]</expression>
-	<expression name="VidView_Fact3Visible">[String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.Property(WatchedEpisodes))] | [!String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,set) + $EXP[VidView_HasRating]]</expression>
-	<expression name="VidView_Fact4Visible">[String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(TotalEpisodes))] | [!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(ListItem.MPAA)]</expression>
 	<!-- TV show / season watched state (DATA 4.7) -->
 	<expression name="VidView_TVStarted">Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</expression>
 	<expression name="VidView_TVDone">Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)</expression>
@@ -490,7 +485,7 @@
 				<top>6</top>
 				<width>$PARAM[tab]</width>
 				<height>$PARAM[tab]</height>
-				<texture>markers/watched_round.png</texture>
+				<texture>markers/watched.png</texture>
 				<visible>$EXP[ShowWatchedMarkers] + [[$EXP[ListItemIsVideoFile] + $EXP[ListItemWatched]] | $EXP[VidView_SetDone]]</visible>
 			</control>
 		</definition>
@@ -560,7 +555,7 @@
 			<top>6</top>
 			<width>marker_tab</width>
 			<height>marker_tab</height>
-			<texture>markers/watched_round.png</texture>
+			<texture>markers/watched.png</texture>
 			<visible>$EXP[ShowWatchedMarkers] + $EXP[VidView_IsTVType] + $EXP[VidView_TVDone]</visible>
 		</control>
 	</include>
@@ -851,8 +846,8 @@
 				<control type="group">
 					<visible>!ListItem.IsParentFolder</visible>
 					<control type="image"><left>-8</left><top>112</top><width>502</width><height>667</height><texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture></control>
-					<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_352x517_2x.png</texture></control>
-					<control type="image"><left>67</left><top>165</top><width>352</width><height>517</height><texture colordiffuse="$VAR[C_ink]">sd/ring_card_352x517_2x.png</texture></control>
+					<control type="group"><!-- 4k:kit --><left>67</left><top>165</top><width>352</width><height>517</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>335</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>0</left><top>500</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>335</left><top>500</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>318</width><height>517</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>17</width><height>483</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>335</left><top>17</top><width>17</width><height>483</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+					<control type="group"><!-- 4k:kit --><left>67</left><top>165</top><width>352</width><height>517</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>335</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>0</left><top>500</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>335</left><top>500</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>318</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>17</left><top>512</top><width>318</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>5</width><height>483</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>347</left><top>17</top><width>5</width><height>483</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 					<control type="image"><left>78</left><top>176</top><width>330</width><height>495</height><texture diffuse="sd/mask_330x495.png" colordiffuse="$VAR[C_wash]">common/white.png</texture></control>
 					<control type="label"><left>98</left><top>196</top><width>290</width><height>160</height><font>xb_28</font><textcolor>$VAR[C_ink2]</textcolor><aligny>top</aligny><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Label]</label></control>
 					<control type="image">
@@ -1498,22 +1493,8 @@
 					<include>VidView_EpisodeRow</include>
 				</itemlayout>
 				<focusedlayout width="page_width" height="vidview_ep_row_h">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>page_width</width>
-						<height>vidview_ep_row_h</height>
-						<texture colordiffuse="$VAR[C_ink]">sd/rr12_1792x174_2x.png</texture>
-						<visible>[Control.HasFocus(503)] + !Control.HasFocus(503)</visible>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>page_width</width>
-						<height>vidview_ep_row_h</height>
-						<texture colordiffuse="$VAR[C_card]">sd/rr12_1792x174_2x.png</texture>
-						<visible>[Control.HasFocus(503)] + Control.HasFocus(503)</visible>
-					</control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1792</width><height>174</height><visible>[Control.HasFocus(503)] + !Control.HasFocus(503)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1780</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>162</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1780</left><top>162</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>1768</width><height>174</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>150</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>1780</left><top>12</top><width>12</width><height>150</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1792</width><height>174</height><visible>[Control.HasFocus(503)] + Control.HasFocus(503)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1780</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>162</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1780</left><top>162</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>1768</width><height>174</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>150</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>1780</left><top>12</top><width>12</width><height>150</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 					<include content="VidView_EpisodeRow">
 						<param name="focused" value="true"/>
 					</include>

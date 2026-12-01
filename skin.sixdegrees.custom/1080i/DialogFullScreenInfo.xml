@@ -22,11 +22,7 @@
 	<texture border="90" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture>
 <animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
 </control>
-<control type="image">
-	<left>64</left><top>640</top><width>1792</width><height>400</height>
-	<texture colordiffuse="$VAR[C_card]">sd/rr20_1792x400_2x.png</texture>
-<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
-</control>
+<control type="group"><!-- 4k:kit --><left>64</left><top>640</top><width>1792</width><height>400</height><animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation><control type="image"><left>0</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>1772</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>0</left><top>380</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>1772</left><top>380</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>20</left><top>0</top><width>1752</width><height>400</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>20</top><width>20</width><height>360</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>1772</left><top>20</top><width>20</width><height>360</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 <control type="label">
 	<left>112</left><top>666</top><width>900</width><height>30</height>
 	<font>caps_21</font><textcolor>$VAR[OSD_SDKickerCol]</textcolor><aligny>top</aligny>
@@ -184,14 +180,8 @@
 </control>
 			<control type="group">
 	<visible>!String.IsEmpty(VideoPlayer.Cover) | !String.IsEmpty(Player.Art(poster)) | !String.IsEmpty(Player.Art(tvshow.poster))</visible>
-<control type="image">
-	<left>1449</left><top>129</top><width>322</width><height>472</height>
-	<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture>
-</control>
-<control type="image">
-	<left>1449</left><top>129</top><width>322</width><height>472</height>
-	<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
-</control>
+<control type="group"><!-- 4k:kit --><left>1449</left><top>129</top><width>322</width><height>472</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>0</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>472</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>17</width><height>438</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>305</left><top>17</top><width>17</width><height>438</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+<control type="group"><!-- 4k:kit --><left>1449</left><top>129</top><width>322</width><height>472</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>0</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>17</left><top>467</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>5</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>317</left><top>17</top><width>5</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 <control type="image"><left>1460</left><top>140</top><width>300</width><height>450</height><aspectratio>stretch</aspectratio><texture background="true" diffuse="sd/mask_300x450.png">$VAR[OSDInfo_Poster]</texture></control>
 </control>
 		</control>

@@ -191,22 +191,8 @@
 					</control>
 				</itemlayout>
 				<focusedlayout width="840" height="88">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>840</width>
-						<height>88</height>
-						<texture colordiffuse="$VAR[C_ink]">sd/rr12_840x88_2x.png</texture>
-						<visible>[Control.HasFocus(15100)] + !Control.HasFocus(15100)</visible>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>840</width>
-						<height>88</height>
-						<texture colordiffuse="$VAR[C_card]">sd/rr12_840x88_2x.png</texture>
-						<visible>[Control.HasFocus(15100)] + Control.HasFocus(15100)</visible>
-					</control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>840</width><height>88</height><visible>[Control.HasFocus(15100)] + !Control.HasFocus(15100)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>828</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>76</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>828</left><top>76</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>816</width><height>88</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>64</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>828</left><top>12</top><width>12</width><height>64</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>840</width><height>88</height><visible>[Control.HasFocus(15100)] + Control.HasFocus(15100)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>828</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>76</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>828</left><top>76</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>816</width><height>88</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>64</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>828</left><top>12</top><width>12</width><height>64</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 					<control type="label">
 						<left>list_text_x</left>
 						<top>8</top>

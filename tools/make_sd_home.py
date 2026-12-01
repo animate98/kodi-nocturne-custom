@@ -20,7 +20,7 @@ a "See all" station at the end) and then stays loaded (sd.loaded.hl<line>); one 
 line may start one. Button 9108 is the way in: the tabs, Back and Home's other parts focus it, and it hands the
 focus to the active line's list once that has titles (onfocus, or Timers.xml sd_hline_enter while it loads); a line
 with nothing on it says so, and 9108 keeps Up / Down working there. What reads "the line's title" (the preview, the
-mini map, the timers) reads the focused list: Container.ListItem, with $EXP[Home_InLine].
+mini map, the timers) reads the focused list: Container.ListItem, with IN_LINE (inlined: $EXP doesn't work in timers).
 
 Also here: Home_Tabs (the Home / Movies / Series words) and the timers (Timers.xml, between the BEGIN / END marks).
 Home's own page, the user's collections, is tools/make_sd_hub.py's.
@@ -175,11 +175,9 @@ def item(on, me=9110):
 def variables():
     out = ['\t<expression name="Home_Is_home">String.IsEqual(' + SECTION + ',home)</expression>',
            '\t<expression name="Home_Is_series">String.IsEqual(' + SECTION + ',tvshows)</expression>',
-           '\t<expression name="Home_Is_films">!String.IsEqual(' + SECTION + ',home) + !String.IsEqual(' + SECTION + ',tvshows)</expression>',
            f'\t<expression name="Home_LineLoaded">{LOADED}</expression>',
            f'\t<expression name="Home_LineHasItems">{HAS_ITEMS}</expression>',
            f'\t<expression name="Home_NearLoaded">{NEAR_LOADED}</expression>',
-           f'\t<expression name="Home_InLine">{IN_LINE}</expression>',
            f'\t<expression name="Home_LineFirst">{any_line(lambda L: 0)}</expression>',
            f'\t<expression name="Home_LineLast">{any_line(lambda L: L - 1)}</expression>',
            f'\t<expression name="Home_Next1Last">{any_line(lambda L: L - 2)}</expression>',

@@ -432,17 +432,6 @@
 	<!-- ============================================================ SkinSettings pieces -->
 
 	<!-- ============================================================ SkinSettings expressions -->
-	<expression name="Dlg_AccentSignal">String.IsEmpty(Skin.String(sixdegrees.accent)) | String.IsEqual(Skin.String(sixdegrees.accent),signal) | [!String.IsEqual(Skin.String(sixdegrees.accent),cobalt) + !String.IsEqual(Skin.String(sixdegrees.accent),mint) + !String.IsEqual(Skin.String(sixdegrees.accent),amber) + !String.IsEqual(Skin.String(sixdegrees.accent),rose) + !String.IsEqual(Skin.String(sixdegrees.accent),ice) + !String.IsEqual(Skin.String(sixdegrees.accent),bone)]</expression>
-	<expression name="Dlg_OutlineThin">!String.IsEqual(Skin.String(sixdegrees.focusoutline),medium) + !String.IsEqual(Skin.String(sixdegrees.focusoutline),off)</expression>
-	<expression name="Dlg_ArtOff">!System.AddonIsEnabled(plugin.video.themoviedb.helper) | String.IsEqual(Skin.String(sixdegrees.artbackground),off)</expression>
-	<expression name="Dlg_ArtFaint">System.AddonIsEnabled(plugin.video.themoviedb.helper) + [String.IsEmpty(Skin.String(sixdegrees.artbackground)) | String.IsEqual(Skin.String(sixdegrees.artbackground),faint)]</expression>
-	<expression name="Dlg_ArtSoft">System.AddonIsEnabled(plugin.video.themoviedb.helper) + String.IsEqual(Skin.String(sixdegrees.artbackground),soft)</expression>
-	<expression name="Dlg_ArtVisible">System.AddonIsEnabled(plugin.video.themoviedb.helper) + String.IsEqual(Skin.String(sixdegrees.artbackground),visible)</expression>
-	<expression name="Dlg_WatchedBoth">String.IsEmpty(Skin.String(sixdegrees.watchedmarkers)) | String.IsEqual(Skin.String(sixdegrees.watchedmarkers),both)</expression>
-	<expression name="Dlg_OffsetBottom">String.IsEqual(Skin.String(sixdegrees.offsetbar),bottom)</expression>
-	<expression name="Dlg_NewestAdded">!String.IsEqual(Skin.String(sixdegrees.home.newest),release) + !String.IsEqual(Skin.String(sixdegrees.home.newest),both)</expression>
-	<expression name="Dlg_OSDHide5">!String.IsEqual(Skin.String(sixdegrees.osdhide),off) + !String.IsEqual(Skin.String(sixdegrees.osdhide),3) + !String.IsEqual(Skin.String(sixdegrees.osdhide),10)</expression>
-	<expression name="Dlg_Rotate15">!String.IsEqual(Skin.String(sixdegrees.spotlightrotate),off) + !String.IsEqual(Skin.String(sixdegrees.spotlightrotate),8) + !String.IsEqual(Skin.String(sixdegrees.spotlightrotate),30)</expression>
 
 	<!-- ============================================================ SkinSettings labels -->
 </includes>

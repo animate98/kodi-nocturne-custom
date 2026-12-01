@@ -180,53 +180,6 @@
 	<!-- ========================================================== posters -->
 
 	<!-- Watched markers for a movie/episode poster (DESIGN 7.3 / SPEC 6). Inside the poster group. -->
-	<include name="SD_WatchedMarkers">
-		<!-- unwatched: accent square -->
-		<control type="image">
-			<right>0</right>
-			<top>0</top>
-			<width>marker_s</width>
-			<height>marker_s</height>
-			<texture colordiffuse="$VAR[C_ink]">markers/unwatched.png</texture>
-			<visible>$EXP[ShowUnwatchedMarkers] + $EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched] + false</visible>
-		</control>
-		<control type="image">
-			<right>8</right>
-			<top>8</top>
-			<width>marker_s</width>
-			<height>marker_s</height>
-			<texture colordiffuse="$VAR[C_ink]">markers/unwatched_round.png</texture>
-			<visible>$EXP[ShowUnwatchedMarkers] + $EXP[ListItemIsVideoFile] + $EXP[ListItemUnwatched] + true</visible>
-		</control>
-		<!-- watched: baked tab -->
-		<control type="image">
-			<right>0</right>
-			<top>0</top>
-			<width>marker_tab</width>
-			<height>marker_tab</height>
-			<texture>markers/watched.png</texture>
-			<visible>$EXP[ShowWatchedMarkers] + $EXP[ListItemIsVideoFile] + $EXP[ListItemWatched] + false</visible>
-		</control>
-		<control type="image">
-			<right>6</right>
-			<top>6</top>
-			<width>marker_tab</width>
-			<height>marker_tab</height>
-			<texture>markers/watched_round.png</texture>
-			<visible>$EXP[ShowWatchedMarkers] + $EXP[ListItemIsVideoFile] + $EXP[ListItemWatched] + true</visible>
-		</control>
-		<!-- in progress: accent bar on the bottom edge -->
-		<control type="progress">
-			<left>0</left>
-			<right>0</right>
-			<bottom>0</bottom>
-			<height>progress_h</height>
-			<texturebg colordiffuse="$VAR[C_track_on_art]">common/white.png</texturebg>
-			<midtexture colordiffuse="$VAR[C_ink]">common/white.png</midtexture>
-			<info>ListItem.PercentPlayed</info>
-			<visible>$EXP[ShowUnwatchedMarkers] + ListItem.IsResumable</visible>
-		</control>
-	</include>
 
 	<!-- ========================================================== buttons -->
 	<!-- Button textures (static texture names so rounded/square is picked at window load) -->

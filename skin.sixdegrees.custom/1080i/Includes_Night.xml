@@ -73,10 +73,6 @@
 		<value condition="Skin.HasSetting(sd.night)">n_veil</value>
 		<value>veil</value>
 	</variable>
-	<variable name="C_video_dim">
-		<value condition="Skin.HasSetting(sd.night)">n_video_dim</value>
-		<value>video_dim</value>
-	</variable>
 	<variable name="C_track_on_art">
 		<value condition="Skin.HasSetting(sd.night)">n_track_on_art</value>
 		<value>track_on_art</value>

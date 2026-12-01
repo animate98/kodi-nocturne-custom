@@ -24,125 +24,9 @@
 		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Property(cast.1.name)]</value>
 		<value condition="$EXP[Map_TMDbMatch]">$INFO[Container(9002).ListItem.Property(cast.2.name)]</value>
 	</variable>
-	<variable name="Map_Cast2">
-		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Property(cast.2.name)]</value>
-		<value condition="$EXP[Map_TMDbMatch]">$INFO[Container(9002).ListItem.Property(cast.3.name)]</value>
-	</variable>
-	<variable name="Map_Cast3">
-		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Property(cast.3.name)]</value>
-		<value condition="$EXP[Map_TMDbMatch]">$INFO[Container(9002).ListItem.Property(cast.4.name)]</value>
-	</variable>
 	<variable name="Map_CoName">
 		<value>$VAR[Map_Cast1]</value>
 	</variable>
-	<variable name="Map_UpNameQ">
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows) + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.0))">$INFO[Window(Home).Property(sixdegrees.map.enca.0)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows) + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.0))">$INFO[Window(Home).Property(sixdegrees.map.encb.0)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">%22%22</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.1))">$INFO[Window(Home).Property(sixdegrees.map.enca.1)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.1))">$INFO[Window(Home).Property(sixdegrees.map.encb.1)]</value>
-		<value condition="$EXP[Map_DetailsMatch]">%22%22</value>
-		<value condition="$EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.2))">$INFO[Window(Home).Property(sixdegrees.map.enca.2)]</value>
-		<value condition="$EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.2))">$INFO[Window(Home).Property(sixdegrees.map.encb.2)]</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_Cast0Q">
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.3))">$INFO[Window(Home).Property(sixdegrees.map.enca.3)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.3))">$INFO[Window(Home).Property(sixdegrees.map.encb.3)]</value>
-		<value condition="$EXP[Map_DetailsMatch]">%22%22</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.4))">$INFO[Window(Home).Property(sixdegrees.map.enca.4)]</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.4))">$INFO[Window(Home).Property(sixdegrees.map.encb.4)]</value>
-		<value condition="$EXP[Map_TMDbMatch]">%22%22</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_Cast1Q">
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.5))">$INFO[Window(Home).Property(sixdegrees.map.enca.5)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.5))">$INFO[Window(Home).Property(sixdegrees.map.encb.5)]</value>
-		<value condition="$EXP[Map_DetailsMatch]">%22%22</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.6))">$INFO[Window(Home).Property(sixdegrees.map.enca.6)]</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.6))">$INFO[Window(Home).Property(sixdegrees.map.encb.6)]</value>
-		<value condition="$EXP[Map_TMDbMatch]">%22%22</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_Cast2Q">
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.7))">$INFO[Window(Home).Property(sixdegrees.map.enca.7)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.7))">$INFO[Window(Home).Property(sixdegrees.map.encb.7)]</value>
-		<value condition="$EXP[Map_DetailsMatch]">%22%22</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.8))">$INFO[Window(Home).Property(sixdegrees.map.enca.8)]</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.8))">$INFO[Window(Home).Property(sixdegrees.map.encb.8)]</value>
-		<value condition="$EXP[Map_TMDbMatch]">%22%22</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_Cast3Q">
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.9))">$INFO[Window(Home).Property(sixdegrees.map.enca.9)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.9))">$INFO[Window(Home).Property(sixdegrees.map.encb.9)]</value>
-		<value condition="$EXP[Map_DetailsMatch]">%22%22</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.10))">$INFO[Window(Home).Property(sixdegrees.map.enca.10)]</value>
-		<value condition="$EXP[Map_TMDbMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.10))">$INFO[Window(Home).Property(sixdegrees.map.encb.10)]</value>
-		<value condition="$EXP[Map_TMDbMatch]">%22%22</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_GenreQ">
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.11))">$INFO[Window(Home).Property(sixdegrees.map.enca.11)]</value>
-		<value condition="$EXP[Map_DetailsMatch] + $EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.11))">$INFO[Window(Home).Property(sixdegrees.map.encb.11)]</value>
-		<value condition="$EXP[Map_DetailsMatch]">%22%22</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_DirQ">
-		<value condition="$EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.2))">$INFO[Window(Home).Property(sixdegrees.map.enca.2)]</value>
-		<value condition="$EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.2))">$INFO[Window(Home).Property(sixdegrees.map.encb.2)]</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_CentreGenreQ">
-		<value condition="$EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.12))">$INFO[Window(Home).Property(sixdegrees.map.enca.12)]</value>
-		<value condition="$EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.12))">$INFO[Window(Home).Property(sixdegrees.map.encb.12)]</value>
-		<value>%22%22</value>
-	</variable>
-	<variable name="Map_CoNameQ">
-		<value condition="Integer.IsGreaterOrEqual(Container(621).NumItems,2)">$VAR[Map_Cast1Q]</value>
-		<value condition="Integer.IsGreaterOrEqual(Container(622).NumItems,2)">$VAR[Map_Cast2Q]</value>
-		<value condition="Integer.IsGreaterOrEqual(Container(623).NumItems,2)">$VAR[Map_Cast3Q]</value>
-		<value>$VAR[Map_Cast1Q]</value>
-	</variable>
-	<variable name="Map_Excl">
-		<value condition="$EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.13)) + !String.IsEmpty(Window(Home).Property(sixdegrees.c.title))">%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$INFO[Window(Home).Property(sixdegrees.map.enca.13)]%5D%7D</value>
-		<value condition="$EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.13)) + !String.IsEmpty(Window(Home).Property(sixdegrees.c.title))">%2C%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$INFO[Window(Home).Property(sixdegrees.map.encb.13)]%5D%7D</value>
-	</variable>
-	<variable name="Map_Unwatched">
-		<value condition="Skin.HasSetting(sixdegrees.map.unwatched)">%2C%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%220%22%5D%7D</value>
-	</variable>
-	<variable name="Map_SortBy">
-		<value condition="String.IsEqual(Skin.String(sixdegrees.map.sort),year)">year</value>
-		<value>rating</value>
-	</variable>
-	<variable name="Map_PathUp_movies"><value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_UpNameQ]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value></variable>
-	<variable name="Map_PathRight_movies"><value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast0Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value></variable>
-	<variable name="Map_PathLeft_movies"><value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_CoNameQ]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value></variable>
-	<variable name="Map_PathDown_movies">
-		<value condition="$EXP[Map_DetailsMatch] + !String.IsEmpty(Container(9001).ListItem.Property(genre.0))">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(sixdegrees.c.year)]%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_GenreQ]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
-		<value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(sixdegrees.c.year)]%22%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
-	</variable>
-	<variable name="Map_PathProbe1_movies"><value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast1Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value></variable>
-	<variable name="Map_PathProbe2_movies"><value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast2Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value></variable>
-	<variable name="Map_PathProbe3_movies"><value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast3Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22movies%22%7D</value></variable>
-	<variable name="Map_PathUp_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22studio%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_UpNameQ]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
-	<variable name="Map_PathRight_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast0Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
-	<variable name="Map_PathLeft_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_CoNameQ]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
-	<variable name="Map_PathDown_tvshows">
-		<value condition="$EXP[Map_DetailsMatch] + !String.IsEmpty(Container(9001).ListItem.Property(genre.0))">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(sixdegrees.c.year)]%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_GenreQ]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value>
-		<value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(sixdegrees.c.year)]%22%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value>
-	</variable>
-	<variable name="Map_PathProbe1_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast1Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
-	<variable name="Map_PathProbe2_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast2Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
-	<variable name="Map_PathProbe3_tvshows"><value>videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_Cast3Q]%5D%7D$VAR[Map_Excl]$VAR[Map_Unwatched]%5D%7D%2C%22type%22%3A%22tvshows%22%7D</value></variable>
-	<variable name="Map_ExclAlbum">
-		<value condition="$EXP[Map_EncFreshA] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.enca.13)) + !String.IsEmpty(Window(Home).Property(sixdegrees.c.title))">%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$INFO[Window(Home).Property(sixdegrees.map.enca.13)]%5D%7D</value>
-		<value condition="$EXP[Map_EncFreshB] + !String.IsEmpty(Window(Home).Property(sixdegrees.map.encb.13)) + !String.IsEmpty(Window(Home).Property(sixdegrees.c.title))">%2C%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$INFO[Window(Home).Property(sixdegrees.map.encb.13)]%5D%7D</value>
-	</variable>
-	<variable name="Map_PathUp_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22albumartist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_DirQ]%5D%7D$VAR[Map_ExclAlbum]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
-	<variable name="Map_PathRight_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_CentreGenreQ]%5D%7D$VAR[Map_ExclAlbum]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
-	<variable name="Map_PathDown_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22$INFO[Window(Home).Property(sixdegrees.c.year)]%22%5D%7D$VAR[Map_ExclAlbum]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
-	<variable name="Map_PathLeft_albums"><value>musicdb://albums/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B$VAR[Map_DirQ]%5D%7D%2C%7B%22field%22%3A%22albumartist%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B$VAR[Map_DirQ]%5D%7D$VAR[Map_ExclAlbum]%5D%7D%2C%22type%22%3A%22albums%22%7D</value></variable>
 	<variable name="Map_PathUp">
 		<value condition="$EXP[Map_DetailsMatch]">plugin://plugin.video.ppgrid/?mode=sd_line&amp;media=$INFO[Window(Home).Property(sixdegrees.media)]&amp;kind=dir&amp;id=$INFO[Container(9001).ListItem.Property(director.0.id)]&amp;exclude=$INFO[Window(Home).Property(sixdegrees.c.tmdb)]&amp;tag=up</value>
 		<value>special://skin/extras/empty/</value>
@@ -1787,27 +1671,6 @@
 		<value>+</value>
 	</variable>
 	<!-- ============================================================ route -->
-	<variable name="Map_Col_c">
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.c.col),dir)">$VAR[C_l_dir]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.c.col),lead)">$VAR[C_l_lead]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.c.col),yg)">$VAR[C_l_yg]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.c.col),co)">$VAR[C_l_co]</value>
-		<value>$VAR[C_l_route]</value>
-	</variable>
-	<variable name="Map_Col_r1">
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r1.col),dir)">$VAR[C_l_dir]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r1.col),lead)">$VAR[C_l_lead]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r1.col),yg)">$VAR[C_l_yg]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r1.col),co)">$VAR[C_l_co]</value>
-		<value>$VAR[C_l_route]</value>
-	</variable>
-	<variable name="Map_Col_r2">
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r2.col),dir)">$VAR[C_l_dir]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r2.col),lead)">$VAR[C_l_lead]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r2.col),yg)">$VAR[C_l_yg]</value>
-		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.r2.col),co)">$VAR[C_l_co]</value>
-		<value>$VAR[C_l_route]</value>
-	</variable>
 	<variable name="Map_FlipNext">
 		<value condition="String.IsEqual(Window(Home).Property(sixdegrees.flip),a)">b</value>
 		<value>a</value>
@@ -1897,7 +1760,6 @@
 		<value condition="$EXP[Map_DetailsMatch] + String.IsEqual(Window(Home).Property(sixdegrees.kind),tvshows)">$INFO[Container(9001).ListItem.Property(studio.0), · ,]</value>
 		<value condition="$EXP[Map_DetailsMatch]">$INFO[Container(9001).ListItem.Property(director.0), · ,]</value>
 	</variable>
-	<variable name="Map_RouteGrey"><value>$VAR[C_l_route]</value></variable>
 	<variable name="Map_KeyRight"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Same genre</value><value>Lead actor</value></variable>
 	<variable name="Map_KeyDown"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Same year</value><value>Year + genre</value></variable>
 	<variable name="Map_KeyLeft"><value condition="String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)">Featured on</value><value>Second star</value></variable>
@@ -4228,14 +4090,8 @@
 			<left>724</left><top>276</top><width>472</width><height>622</height>
 			<texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture>
 		</control>
-		<control type="image">
-			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture>
-		</control>
-		<control type="image">
-			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
-		</control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>329</top><width>322</width><height>472</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>0</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>472</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>17</width><height>438</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>305</left><top>17</top><width>17</width><height>438</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>329</top><width>322</width><height>472</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>0</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>17</left><top>467</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>5</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>317</left><top>17</top><width>5</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 		<control type="image">
 			<left>810</left><top>340</top><width>300</width><height>450</height>
 			<texture diffuse="sd/mask_300x450.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
@@ -4264,14 +4120,8 @@
 			<texture border="0,4,0,4" colordiffuse="$VAR[C_l_yg]">sd/line_v8.png</texture>
 			<visible>$EXP[Map_LineOn_down]</visible>
 		</control>
-		<control type="image">
-			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x322_2x.png</texture>
-		</control>
-		<control type="image">
-			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x322_2x.png</texture>
-		</control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>404</top><width>322</width><height>322</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>0</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>322</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>17</width><height>288</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>305</left><top>17</top><width>17</width><height>288</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>404</top><width>322</width><height>322</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>0</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>17</left><top>317</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>5</width><height>288</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>317</left><top>17</top><width>5</width><height>288</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 		<control type="image">
 			<left>810</left><top>415</top><width>300</width><height>300</height>
 			<texture diffuse="sd/mask_280x280.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
@@ -4295,14 +4145,8 @@
 			<left>724</left><top>276</top><width>472</width><height>622</height>
 			<texture border="100" colordiffuse="$VAR[C_shadow]">sd/shadow_big.png</texture>
 		</control>
-		<control type="image">
-			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x472_2x.png</texture>
-		</control>
-		<control type="image">
-			<left>799</left><top>329</top><width>322</width><height>472</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x472_2x.png</texture>
-		</control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>329</top><width>322</width><height>472</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>0</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>472</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>17</width><height>438</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>305</left><top>17</top><width>17</width><height>438</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>329</top><width>322</width><height>472</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>0</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>455</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>17</left><top>467</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>5</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>317</left><top>17</top><width>5</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 		<control type="image">
 			<left>810</left><top>340</top><width>300</width><height>450</height>
 			<texture diffuse="sd/mask_300x450.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
@@ -4331,14 +4175,8 @@
 			<texture border="0,4,0,4" colordiffuse="$VAR[C_l_yg]">sd/line_v8.png</texture>
 			<visible>$EXP[Map_LineOn_down]</visible>
 		</control>
-		<control type="image">
-			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture colordiffuse="$VAR[C_ground]">sd/ring_card_fill_322x322_2x.png</texture>
-		</control>
-		<control type="image">
-			<left>799</left><top>404</top><width>322</width><height>322</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_card_322x322_2x.png</texture>
-		</control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>404</top><width>322</width><height>322</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>0</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>305</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r17_fill_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>322</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>17</width><height>288</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>305</left><top>17</top><width>17</width><height>288</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+		<control type="group"><!-- 4k:kit --><left>799</left><top>404</top><width>322</width><height>322</height><control type="image"><left>0</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>0</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>0</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>305</left><top>305</top><width>17</width><height>17</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r17_s5_2x.png</texture></control><control type="image"><left>17</left><top>0</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>17</left><top>317</top><width>288</width><height>5</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>17</top><width>5</width><height>288</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>317</left><top>17</top><width>5</width><height>288</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 		<control type="image">
 			<left>810</left><top>415</top><width>300</width><height>300</height>
 			<texture diffuse="sd/mask_280x280.png" colordiffuse="$VAR[C_wash]">common/white.png</texture>
@@ -4346,18 +4184,10 @@
 		<control type="image"><left>810</left><top>415</top><width>300</width><height>300</height><aspectratio>scale</aspectratio><fadetime>100</fadetime><texture background="true" diffuse="sd/mask_280x280.png">$INFO[Window(Home).Property(sixdegrees.c.poster)]</texture></control>
 		</control>
 		</control>
-		<control type="image">
-			<left>795</left><top>400</top><width>330</width><height>330</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_focus_330x330_2x.png</texture>
-			<visible>Control.HasFocus(700) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
-		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/></animation>
-		</control>
-		<control type="image">
-			<left>795</left><top>325</top><width>330</width><height>480</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_focus_330x480_2x.png</texture>
-			<visible>Control.HasFocus(700) + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
-		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/><effect type="zoom" start="97" end="100" center="960,565" time="160"/></animation>
-		</control>
+		<control type="group"><!-- 4k:kit --><left>795</left><top>400</top><width>330</width><height>330</height><visible>Control.HasFocus(700) + String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
+		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/></animation><control type="image"><left>0</left><top>0</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>309</left><top>0</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>0</left><top>309</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>309</left><top>309</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>21</left><top>0</top><width>288</width><height>6</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>21</left><top>324</top><width>288</width><height>6</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>21</top><width>6</width><height>288</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>324</left><top>21</top><width>6</width><height>288</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
+		<control type="group"><!-- 4k:kit --><left>795</left><top>325</top><width>330</width><height>480</height><visible>Control.HasFocus(700) + !String.IsEqual(Window(Home).Property(sixdegrees.kind),albums)</visible>
+		<animation type="Visible" condition="!Skin.HasSetting(sixdegrees.reducemotion)"><effect type="fade" start="0" end="100" time="160"/><effect type="zoom" start="97" end="100" center="960,565" time="160"/></animation><control type="image"><left>0</left><top>0</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>309</left><top>0</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>0</left><top>459</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>309</left><top>459</top><width>21</width><height>21</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r21_s6_2x.png</texture></control><control type="image"><left>21</left><top>0</top><width>288</width><height>6</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>21</left><top>474</top><width>288</width><height>6</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>21</top><width>6</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>324</left><top>21</top><width>6</width><height>438</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
 		<control type="textbox" id="7701"><left>464</left><top>814</top><width>560</width><height>66</height><font>disp_60</font><textcolor>clear</textcolor><label>$INFO[Window(Home).Property(sixdegrees.c.title)]</label></control>
 		<control type="textbox" id="7702"><left>464</left><top>814</top><width>560</width><height>50</height><font>disp_44</font><textcolor>clear</textcolor><label>$INFO[Window(Home).Property(sixdegrees.c.title)]</label></control>
 		<control type="label">
@@ -4500,50 +4330,6 @@
 			<wrapmultiline>true</wrapmultiline><aligny>top</aligny><label>$LOCALIZE[31255]</label>
 			<visible>!$EXP[Map_AnyXdot]</visible>
 		</control>
-		</control>
-	</include>
-	<include name="SD_RouteBar">
-		<control type="grouplist">
-			<left>420</left><top>72</top><width>1230</width><height>36</height>
-			<orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
-		<control type="group"><width>30</width><height>36</height><control type="image">
-			<left>2</left><top>6</top><width>24</width><height>24</height>
-			<texture colordiffuse="$VAR[C_card]">sd/disc_18.png</texture>
-		</control><control type="image">
-			<left>2</left><top>6</top><width>24</width><height>24</height>
-			<texture colordiffuse="$VAR[C_l_route]">sd/ring_18_5.png</texture>
-		</control></control>
-		<control type="label"><width>auto</width><height>36</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31256]</label></control>
-		<control type="label"><width>16</width><height>36</height><label></label></control>
-		<control type="image"><top>15</top><width>72</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_Col_r2]">sd/line_h6.png</texture><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r2.tmdb)) + !!String.IsEmpty(Window(Home).Property(sixdegrees.r3.tmdb))</visible></control>
-		<control type="image"><top>15</top><width>72</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_Col_r1]">sd/line_h6.png</texture><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb)) + !!String.IsEmpty(Window(Home).Property(sixdegrees.r2.tmdb))</visible></control>
-		<control type="image"><top>15</top><width>96</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_Col_c]">sd/line_h6.png</texture><visible>!!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible></control>
-		<control type="image"><top>15</top><width>40</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_RouteGrey]">sd/line_h6.png</texture><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r3.tmdb))</visible></control>
-		<control type="label"><width>auto</width><height>36</height><font>xb_24</font><textcolor>$VAR[C_ink2]</textcolor><label>  ···  </label><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r3.tmdb))</visible></control>
-		<control type="image"><top>15</top><width>40</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_Col_r2]">sd/line_h6.png</texture><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r3.tmdb))</visible></control>
-		<control type="group"><width>34</width><height>36</height><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r2.tmdb))</visible><control type="image">
-			<left>4</left><top>4</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_card]">sd/disc_22.png</texture>
-		</control><control type="image">
-			<left>4</left><top>4</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_22_6.png</texture>
-		</control></control><control type="label"><width max="120">auto</width><height>36</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$INFO[Window(Home).Property(sixdegrees.r2.title)]</label><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r2.tmdb))</visible></control><control type="label"><width>16</width><height>36</height><label></label><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r2.tmdb))</visible></control>
-		<control type="image"><top>15</top><width>56</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_Col_r1]">sd/line_h6.png</texture><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r2.tmdb))</visible></control>
-		<control type="group"><width>34</width><height>36</height><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible><control type="image">
-			<left>4</left><top>4</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_card]">sd/disc_22.png</texture>
-		</control><control type="image">
-			<left>4</left><top>4</top><width>28</width><height>28</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_22_6.png</texture>
-		</control></control><control type="label"><width max="120">auto</width><height>36</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><label>$INFO[Window(Home).Property(sixdegrees.r1.title)]</label><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible></control><control type="label"><width>16</width><height>36</height><label></label><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible></control>
-		<control type="image"><top>15</top><width>72</width><height>6</height><texture border="3,0,3,0" colordiffuse="$VAR[Map_Col_c]">sd/line_h6.png</texture><visible>!String.IsEmpty(Window(Home).Property(sixdegrees.r1.tmdb))</visible></control>
-		<control type="group"><width>44</width><height>36</height><visible>true</visible><control type="image">
-			<left>-1</left><top>-1</top><width>38</width><height>38</height>
-			<texture colordiffuse="$VAR[C_card]">sd/disc_32.png</texture>
-		</control><control type="image">
-			<left>-1</left><top>-1</top><width>38</width><height>38</height>
-			<texture colordiffuse="$VAR[C_ink]">sd/ring_32_8.png</texture>
-		</control></control><control type="label"><width max="190">auto</width><height>36</height><font>xb_24</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Window(Home).Property(sixdegrees.c.title)]</label><visible>true</visible></control>
 		</control>
 	</include>
 	<include name="SD_BrandAndClock">
@@ -5320,9 +5106,6 @@
 		</definition>
 	</include>
 	<!-- free text of the line paths, URL-encoded into two slots (Encoder in _src/make_map.py) -->
-	<expression name="Map_EncSlotB">String.IsEqual(Window(Home).Property(sixdegrees.flip),b)</expression>
-	<expression name="Map_EncFreshA">!$EXP[Map_EncSlotB] + String.IsEqual(Window(Home).Property(sixdegrees.map.enca.14),Window(Home).Property(sixdegrees.kind)) + String.IsEqual(Window(Home).Property(sixdegrees.map.enca.15),Window(Home).Property(sixdegrees.c.dbid)) + String.IsEqual(Window(Home).Property(sixdegrees.map.enca.16),Container(9001).ListItem.DBID)</expression>
-	<expression name="Map_EncFreshB">$EXP[Map_EncSlotB] + String.IsEqual(Window(Home).Property(sixdegrees.map.encb.14),Window(Home).Property(sixdegrees.kind)) + String.IsEqual(Window(Home).Property(sixdegrees.map.encb.15),Window(Home).Property(sixdegrees.c.dbid)) + String.IsEqual(Window(Home).Property(sixdegrees.map.encb.16),Container(9001).ListItem.DBID)</expression>
 	<variable name="Map_Encoder_Path">
 		<value>special://skin/extras/empty/</value>
 	</variable>

@@ -36,7 +36,6 @@
 	<expression name="OSD_HasChapters">Integer.IsGreater(Player.ChapterCount,1)</expression>
 	<expression name="OSD_HasPrevNext">Integer.IsGreater(Player.ChapterCount,1) | Integer.IsGreater(Playlist.Length(video),1) | Player.HasSceneMarkers</expression>
 	<expression name="OSD_SeekActive">Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)</expression>
-	<expression name="OSD_HasNext">!String.IsEmpty(VideoPlayer.offset(1).Title) + Window.IsActive(fullscreenvideo)</expression>
 	<expression name="OSD_OffsetBarBottom">String.IsEqual(Skin.String(sixdegrees.offsetbar),bottom)</expression>
 
 	<!-- ============================================================= variables -->
@@ -103,11 +102,6 @@
 		<value>$VAR[OSD_MPAA]$INFO[VideoPlayer.Director,  ·  ,]</value>
 	</variable>
 	<!-- One-line title for the minimal seek bar -->
-	<variable name="OSD_ShortTitle">
-		<value condition="VideoPlayer.Content(episodes)">$VAR[OSD_Title]$VAR[OSD_EpisodeCode,  ·  ,]</value>
-		<value condition="Player.HasAudio + !Player.HasVideo">$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist,  ·  ,]</value>
-		<value>$VAR[OSD_Title]</value>
-	</variable>
 
 	<!-- Time shown at the playhead / as elapsed: the seek target while seeking -->
 	<variable name="OSD_SeekTimeLabel">
@@ -151,16 +145,6 @@
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dca) | String.IsEqual(VideoPlayer.AudioCodec,dts)">DTS</value>
 		<value condition="String.StartsWith(VideoPlayer.AudioCodec,pcm) | String.IsEqual(VideoPlayer.AudioCodec,lpcm)">PCM</value>
 		<value>$INFO[VideoPlayer.AudioCodec]</value>
-	</variable>
-	<variable name="OSD_AudioChannels">
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,7)">6.1</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,5)">4.1</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,4)">4.0</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,3)">2.1</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,2)">2.0</value>
-		<value condition="String.IsEqual(VideoPlayer.AudioChannels,1)">1.0</value>
 	</variable>
 	<variable name="OSD_FlagAudio">
 		<value>$VAR[OSD_AudioCodec]$VAR[OSD_AudioChannels, ,]</value>
@@ -352,41 +336,6 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(pp.nowfile)) + String.IsEqual(VideoPlayer.Title,Window(Home).Property(pp.nowfor))">$INFO[Window(Home).Property(pp.nowfile)]</value>
 		<value>$INFO[Player.Filename]</value>
 	</variable>
-	<include name="OSD_InfoRow">
-		<param name="visible">true</param>
-		<definition>
-			<control type="group">
-				<width>860</width>
-				<height>40</height>
-				<visible>$PARAM[visible]</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>220</width>
-					<height>40</height>
-					<font>caps_20</font>
-					<textcolor>$VAR[C_ink2]</textcolor>
-					<label>$PARAM[key]</label>
-				</control>
-				<control type="label">
-					<left>220</left>
-					<top>0</top>
-					<width>640</width>
-					<height>40</height>
-					<font>semi_20</font>
-					<textcolor>$VAR[C_ink]</textcolor>
-					<label>$PARAM[value]</label>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<bottom>0</bottom>
-					<width>860</width>
-					<height>rule_h</height>
-					<texture colordiffuse="$VAR[C_hair]">common/hairline.png</texture>
-				</control>
-			</control>
-		</definition>
-	</include>
 
 	<!-- ============================================================= subtitle results -->
 	<!-- One DialogSubtitles result row (696 x 84, SubDownload.dc.html): language tag box, file name,

@@ -116,7 +116,7 @@ def variables(cols):
         var(f"Hub_Next{j}Col", lambda n, j=j: f"$VAR[C_{cols[n + j]['colour']}]" if n + j <= last else None)
     # the folder in focus, whichever line is active
     for name, info in (("Hub_SelLabel", "Label"), ("Hub_SelTabs", "Property(tabs)"), ("Hub_SelHero", "Property(hero)"),
-                       ("Hub_SelLogo", "Property(logo)"), ("Hub_SelKind", "Property(kindline)")):
+                       ("Hub_SelLogo", "Property(logo)")):
         var(name, lambda n, info=info: f"$INFO[Container({LIST0 + n}).ListItem.{info}]")
     for name, prop in (("Hub_HasHero", "hero"), ("Hub_HasLogo", "logo")):
         out.append(f'\t<expression name="{name}">' + " | ".join(

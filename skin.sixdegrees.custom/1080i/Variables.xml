@@ -13,16 +13,16 @@
 	     placed at item rect +7px each side (constants focus_out / focus_grow). -->
 	<variable name="FocusFrame">
 		<value condition="$EXP[FocusOutlineOff]"></value>
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">focus/outline_3_round.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">focus/outline_3.png</value>
 		<value condition="$EXP[FocusOutlineMedium]">focus/outline_3.png</value>
-		<value condition="$EXP[IsRounded]">focus/outline_2_round.png</value>
+		<value condition="$EXP[IsRounded]">focus/outline_2.png</value>
 		<value>focus/outline_2.png</value>
 	</variable>
 	<!-- Frames for controls that must ALWAYS show focus (buttons, dialogs): never empty -->
 	<variable name="FocusFrameAlways">
-		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">focus/outline_3_round.png</value>
+		<value condition="$EXP[FocusOutlineMedium] + $EXP[IsRounded]">focus/outline_3.png</value>
 		<value condition="$EXP[FocusOutlineMedium]">focus/outline_3.png</value>
-		<value condition="$EXP[IsRounded]">focus/outline_2_round.png</value>
+		<value condition="$EXP[IsRounded]">focus/outline_2.png</value>
 		<value>focus/outline_2.png</value>
 	</variable>
 

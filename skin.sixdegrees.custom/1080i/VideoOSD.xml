@@ -17,11 +17,7 @@
 	<texture border="90" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture>
 <animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
 </control>
-<control type="image">
-	<left>64</left><top>708</top><width>1792</width><height>332</height>
-	<texture colordiffuse="$VAR[C_card]">sd/rr20_1792x332_2x.png</texture>
-<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
-</control>
+<control type="group"><!-- 4k:kit --><left>64</left><top>708</top><width>1792</width><height>332</height><animation effect="fade" start="0" end="100" time="180">WindowOpen</animation><animation effect="fade" start="100" end="0" time="120">WindowClose</animation><control type="image"><left>0</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>1772</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>0</left><top>312</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>1772</left><top>312</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>20</left><top>0</top><width>1752</width><height>332</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>20</top><width>20</width><height>292</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>1772</left><top>20</top><width>20</width><height>292</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 <control type="label">
 	<left>112</left><top>734</top><width>900</width><height>30</height>
 	<font>caps_21</font><textcolor>$VAR[OSD_SDKickerCol]</textcolor><aligny>top</aligny>

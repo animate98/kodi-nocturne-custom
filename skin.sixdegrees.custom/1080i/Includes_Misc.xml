@@ -63,9 +63,6 @@
 
 	<!-- ============================================================== small pieces -->
 	<!-- Nothing (default for optional include params) -->
-	<include name="Misc_None">
-		<description>empty</description>
-	</include>
 
 	<!-- Off-screen label Kodi writes into (PVR header labels 29 / 30, group manager 20) -->
 	<include name="Misc_HiddenLabel">
@@ -156,31 +153,6 @@
 
 	<!-- Mono sub-nav radiobutton (window toggles Kodi drives: hidden channels, show deleted, ...).
 	     Same focus as SD_SubNavButton (accent fill + ink). params: id, label, width, visible -->
-	<include name="Misc_SubNavRadio">
-		<param name="label"></param>
-		<param name="width">340</param>
-		<param name="visible">true</param>
-		<definition>
-			<control type="radiobutton" id="$PARAM[id]">
-				<width>$PARAM[width]</width>
-				<height>subnav_h</height>
-				<font>caps_20</font>
-				<textcolor>$VAR[C_ink2]</textcolor>
-				<focusedcolor>$VAR[C_on_ink]</focusedcolor>
-				<textoffsetx>12</textoffsetx>
-				<texturefocus colordiffuse="$VAR[C_ink]">common/white.png</texturefocus>
-				<texturenofocus />
-				<radiowidth>18</radiowidth>
-				<radioheight>18</radioheight>
-				<textureradioonfocus colordiffuse="$VAR[C_on_ink]">markers/check.png</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="$VAR[C_ink]">markers/check.png</textureradioonnofocus>
-				<textureradioofffocus border="10" colordiffuse="$VAR[C_on_ink]">common/rect_outline_1.png</textureradioofffocus>
-				<textureradiooffnofocus border="10" colordiffuse="$VAR[C_hair_strong]">common/rect_outline_1.png</textureradiooffnofocus>
-				<label>$PARAM[label]</label>
-				<visible>$PARAM[visible]</visible>
-			</control>
-		</definition>
-	</include>
 
 	<!-- Sort / order / view sub-nav buttons (Kodi media-window ids 3 / 4 clicked through) -->
 	<include name="Misc_SortButtons">
@@ -369,46 +341,7 @@
 
 	<!-- Extra sub-nav buttons: add-on settings + get more (programs / games / pictures).
 	     param kind: Kodi add-on type for the "get more" browser (executable / game / image) -->
-	<include name="Misc_AddonButtons">
-		<param name="kind">executable</param>
-		<definition>
-			<include content="SD_SubNavButton">
-				<param name="id" value="624"/>
-				<param name="label" value="Add-on settings"/>
-				<param name="onclick" value="Addon.OpenSettings($INFO[Container.PluginName])"/>
-				<param name="visible" value="!String.IsEmpty(Container.PluginName)"/>
-			</include>
-			<include content="SD_SubNavButton">
-				<param name="id" value="621"/>
-				<param name="label" value="Get more"/>
-				<param name="onclick" value="ActivateWindow(addonbrowser,addons://more/$PARAM[kind]/,return)"/>
-				<param name="visible" value="Container.Content(addons)"/>
-			</include>
-		</definition>
-	</include>
-	<include name="Misc_Extra_Programs">
-		<include content="Misc_AddonButtons"><param name="kind" value="executable"/></include>
-	</include>
-	<include name="Misc_Extra_Games">
-		<include content="Misc_AddonButtons"><param name="kind" value="game"/></include>
-	</include>
 	<!-- MyPics: Kodi ids 6 slideshow, 7 recursive slideshow, 9 randomise (radio) -->
-	<include name="Misc_Extra_Pictures">
-		<include content="SD_SubNavButton">
-			<param name="id" value="6"/>
-			<param name="label" value="Slideshow"/>
-		</include>
-		<include content="SD_SubNavButton">
-			<param name="id" value="7"/>
-			<param name="label" value="Recursive slideshow"/>
-		</include>
-		<include content="Misc_SubNavRadio">
-			<param name="id" value="9"/>
-			<param name="label" value="Randomise"/>
-			<param name="width" value="190"/>
-		</include>
-		<include content="Misc_AddonButtons"><param name="kind" value="image"/></include>
-	</include>
 
 	<!-- ============================================================== PVR -->
 	<!-- PVR area link: active area is disabled and drawn in the accent ("you are here"); the
@@ -537,48 +470,6 @@
 	</include>
 
 	<!-- Per-window PVR option toggles (Kodi ids, GUIWindowPVRBase.h) -->
-	<include name="Misc_PVROptions_Channels">
-		<include content="Misc_SubNavRadio">
-			<param name="id" value="31"/>
-			<param name="label" value="$LOCALIZE[587]"/>
-			<param name="width" value="160"/>
-		</include>
-		<include content="Misc_SubNavRadio">
-			<param name="id" value="6"/>
-			<param name="label" value="$LOCALIZE[19051]"/>
-			<param name="width" value="360"/>
-		</include>
-	</include>
-	<include name="Misc_PVROptions_Recordings">
-		<control type="button" id="10">
-			<description>Watched filter (Kodi sets the label)</description>
-			<width>auto</width>
-			<height>subnav_h</height>
-			<font>caps_20</font>
-			<textcolor>$VAR[C_ink2]</textcolor>
-			<focusedcolor>$VAR[C_on_ink]</focusedcolor>
-			<textoffsetx>12</textoffsetx>
-			<texturefocus colordiffuse="$VAR[C_ink]">common/white.png</texturefocus>
-			<texturenofocus />
-		</control>
-		<include content="Misc_SubNavRadio">
-			<param name="id" value="5"/>
-			<param name="label" value="$LOCALIZE[19270]"/>
-			<param name="width" value="330"/>
-		</include>
-		<include content="Misc_SubNavRadio">
-			<param name="id" value="7"/>
-			<param name="label" value="$LOCALIZE[19184]"/>
-			<param name="width" value="360"/>
-		</include>
-	</include>
-	<include name="Misc_PVROptions_Timers">
-		<include content="Misc_SubNavRadio">
-			<param name="id" value="8"/>
-			<param name="label" value="$LOCALIZE[19077]"/>
-			<param name="width" value="340"/>
-		</include>
-	</include>
 
 	<!-- PVR row layouts (list 50 in windows, list 11 in the PVR OSD dialogs).
 	     params: list_id, width, number (left column, e.g. channel number / start time; "" = none),
@@ -1197,22 +1088,8 @@
 					</control>
 				</itemlayout>
 				<focusedlayout width="1380" height="96">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1380</width>
-						<height>96</height>
-						<texture colordiffuse="$VAR[C_ink]">sd/rr12_1380x96_2x.png</texture>
-						<visible>[Control.HasFocus(3)] + !Control.HasFocus(3)</visible>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1380</width>
-						<height>96</height>
-						<texture colordiffuse="$VAR[C_card]">sd/rr12_1380x96_2x.png</texture>
-						<visible>[Control.HasFocus(3)] + Control.HasFocus(3)</visible>
-					</control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1380</width><height>96</height><visible>[Control.HasFocus(3)] + !Control.HasFocus(3)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1368</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1368</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>1356</width><height>96</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>1368</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1380</width><height>96</height><visible>[Control.HasFocus(3)] + Control.HasFocus(3)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1368</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1368</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>1356</width><height>96</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>1368</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 					<control type="label">
 						<left>list_text_x</left>
 						<top>0</top>
@@ -1424,22 +1301,8 @@
 					</control>
 				</itemlayout>
 				<focusedlayout width="1700" height="96">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1700</width>
-						<height>96</height>
-						<texture colordiffuse="$VAR[C_ink]">sd/rr12_1700x96_2x.png</texture>
-						<visible>[Control.HasFocus(7)] + !Control.HasFocus(7)</visible>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1700</width>
-						<height>96</height>
-						<texture colordiffuse="$VAR[C_card]">sd/rr12_1700x96_2x.png</texture>
-						<visible>[Control.HasFocus(7)] + Control.HasFocus(7)</visible>
-					</control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1700</width><height>96</height><visible>[Control.HasFocus(7)] + !Control.HasFocus(7)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1688</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1688</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_ink]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>1676</width><height>96</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control><control type="image"><left>1688</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_ink]">common/white.png</texture></control></control>
+					<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1700</width><height>96</height><visible>[Control.HasFocus(7)] + Control.HasFocus(7)</visible><control type="image"><left>0</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1688</left><top>0</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>0</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>1688</left><top>84</top><width>12</width><height>12</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r12_fill_2x.png</texture></control><control type="image"><left>12</left><top>0</top><width>1676</width><height>96</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>1688</left><top>12</top><width>12</width><height>72</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 					<include content="Misc_GameAgentRow"><param name="text" value="$VAR[C_ink]"/></include>
 				</focusedlayout>
 			</control>
@@ -1604,5 +1467,114 @@
 				<visible>!Control.HasFocus(50)</visible>
 			</control>
 		</focusedlayout>
+	</include>
+	<include name="Misc_PVROptions_Timers">
+		<include content="Misc_SubNavRadio">
+			<param name="id" value="8"/>
+			<param name="label" value="$LOCALIZE[19077]"/>
+			<param name="width" value="340"/>
+		</include>
+	</include>
+	<include name="Misc_SubNavRadio">
+		<param name="label"></param>
+		<param name="width">340</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<height>subnav_h</height>
+				<font>caps_20</font>
+				<textcolor>$VAR[C_ink2]</textcolor>
+				<focusedcolor>$VAR[C_on_ink]</focusedcolor>
+				<textoffsetx>12</textoffsetx>
+				<texturefocus colordiffuse="$VAR[C_ink]">common/white.png</texturefocus>
+				<texturenofocus />
+				<radiowidth>18</radiowidth>
+				<radioheight>18</radioheight>
+				<textureradioonfocus colordiffuse="$VAR[C_on_ink]">markers/check.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[C_ink]">markers/check.png</textureradioonnofocus>
+				<textureradioofffocus border="10" colordiffuse="$VAR[C_on_ink]">common/rect_outline_1.png</textureradioofffocus>
+				<textureradiooffnofocus border="10" colordiffuse="$VAR[C_hair_strong]">common/rect_outline_1.png</textureradiooffnofocus>
+				<label>$PARAM[label]</label>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="Misc_PVROptions_Recordings">
+		<control type="button" id="10">
+			<description>Watched filter (Kodi sets the label)</description>
+			<width>auto</width>
+			<height>subnav_h</height>
+			<font>caps_20</font>
+			<textcolor>$VAR[C_ink2]</textcolor>
+			<focusedcolor>$VAR[C_on_ink]</focusedcolor>
+			<textoffsetx>12</textoffsetx>
+			<texturefocus colordiffuse="$VAR[C_ink]">common/white.png</texturefocus>
+			<texturenofocus />
+		</control>
+		<include content="Misc_SubNavRadio">
+			<param name="id" value="5"/>
+			<param name="label" value="$LOCALIZE[19270]"/>
+			<param name="width" value="330"/>
+		</include>
+		<include content="Misc_SubNavRadio">
+			<param name="id" value="7"/>
+			<param name="label" value="$LOCALIZE[19184]"/>
+			<param name="width" value="360"/>
+		</include>
+	</include>
+	<include name="Misc_PVROptions_Channels">
+		<include content="Misc_SubNavRadio">
+			<param name="id" value="31"/>
+			<param name="label" value="$LOCALIZE[587]"/>
+			<param name="width" value="160"/>
+		</include>
+		<include content="Misc_SubNavRadio">
+			<param name="id" value="6"/>
+			<param name="label" value="$LOCALIZE[19051]"/>
+			<param name="width" value="360"/>
+		</include>
+	</include>
+	<include name="Misc_Extra_Pictures">
+		<include content="SD_SubNavButton">
+			<param name="id" value="6"/>
+			<param name="label" value="Slideshow"/>
+		</include>
+		<include content="SD_SubNavButton">
+			<param name="id" value="7"/>
+			<param name="label" value="Recursive slideshow"/>
+		</include>
+		<include content="Misc_SubNavRadio">
+			<param name="id" value="9"/>
+			<param name="label" value="Randomise"/>
+			<param name="width" value="190"/>
+		</include>
+		<include content="Misc_AddonButtons"><param name="kind" value="image"/></include>
+	</include>
+	<include name="Misc_AddonButtons">
+		<param name="kind">executable</param>
+		<definition>
+			<include content="SD_SubNavButton">
+				<param name="id" value="624"/>
+				<param name="label" value="Add-on settings"/>
+				<param name="onclick" value="Addon.OpenSettings($INFO[Container.PluginName])"/>
+				<param name="visible" value="!String.IsEmpty(Container.PluginName)"/>
+			</include>
+			<include content="SD_SubNavButton">
+				<param name="id" value="621"/>
+				<param name="label" value="Get more"/>
+				<param name="onclick" value="ActivateWindow(addonbrowser,addons://more/$PARAM[kind]/,return)"/>
+				<param name="visible" value="Container.Content(addons)"/>
+			</include>
+		</definition>
+	</include>
+	<include name="Misc_Extra_Games">
+		<include content="Misc_AddonButtons"><param name="kind" value="game"/></include>
+	</include>
+	<include name="Misc_Extra_Programs">
+		<include content="Misc_AddonButtons"><param name="kind" value="executable"/></include>
+	</include>
+	<include name="Misc_None">
+		<description>empty</description>
 	</include>
 </includes>

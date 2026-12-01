@@ -22,13 +22,11 @@
 		<font><name>semi_30</name><filename>SixDegreesText-SemiBold.ttf</filename><size>30</size></font>
 		<font><name>semi_28</name><filename>SixDegreesText-SemiBold.ttf</filename><size>28</size></font>
 		<font><name>semi_26</name><filename>SixDegreesText-SemiBold.ttf</filename><size>26</size></font>
-		<font><name>semi_26_x2</name><filename>SixDegreesText-SemiBold.ttf</filename><size>52</size></font>
 		<font><name>semi_24</name><filename>SixDegreesText-SemiBold.ttf</filename><size>24</size><linespacing>0.86</linespacing></font>
 		<font><name>st_24</name><filename>SixDegreesText-SemiBold.ttf</filename><size>24</size><linespacing>1.0</linespacing></font>
 		<font><name>st_22</name><filename>SixDegreesText-SemiBold.ttf</filename><size>22</size><linespacing>1.0</linespacing></font>
 		<font><name>semi_22</name><filename>SixDegreesText-SemiBold.ttf</filename><size>22</size></font>
 		<font><name>semi_22_x2</name><filename>SixDegreesText-SemiBold.ttf</filename><size>44</size></font>
-		<font><name>semi_21</name><filename>SixDegreesText-SemiBold.ttf</filename><size>21</size></font>
 		<font><name>semi_20</name><filename>SixDegreesText-SemiBold.ttf</filename><size>20</size></font>
 		<font><name>semi_20_x2</name><filename>SixDegreesText-SemiBold.ttf</filename><size>40</size></font>
 		<font><name>semi_18</name><filename>SixDegreesText-SemiBold.ttf</filename><size>18</size></font>
@@ -48,7 +46,6 @@
 		<font><name>capsxb_18</name><filename>SixDegreesCapsXB-ExtraBold.ttf</filename><size>18</size></font>
 		<font><name>caps_20</name><filename>SixDegreesCaps-SemiBold.ttf</filename><size>20</size><style>uppercase</style></font>
 		<font><name>capsxb_22</name><filename>SixDegreesCapsXB-ExtraBold.ttf</filename><size>22</size></font>
-		<font><name>capsxb_21</name><filename>SixDegreesCapsXB-ExtraBold.ttf</filename><size>21</size></font>
 		<font><name>font10</name><filename>SixDegreesText-Regular.ttf</filename><size>21</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>font12</name><filename>SixDegreesText-Regular.ttf</filename><size>22</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>font14</name><filename>SixDegreesText-Regular.ttf</filename><size>26</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
@@ -84,13 +81,11 @@
 		<font><name>semi_30</name><filename>arial.ttf</filename><size>30</size></font>
 		<font><name>semi_28</name><filename>arial.ttf</filename><size>28</size></font>
 		<font><name>semi_26</name><filename>arial.ttf</filename><size>26</size></font>
-		<font><name>semi_26_x2</name><filename>arial.ttf</filename><size>52</size></font>
 		<font><name>semi_24</name><filename>arial.ttf</filename><size>24</size><linespacing>0.86</linespacing></font>
 		<font><name>st_24</name><filename>arial.ttf</filename><size>24</size><linespacing>1.0</linespacing></font>
 		<font><name>st_22</name><filename>arial.ttf</filename><size>22</size><linespacing>1.0</linespacing></font>
 		<font><name>semi_22</name><filename>arial.ttf</filename><size>22</size></font>
 		<font><name>semi_22_x2</name><filename>arial.ttf</filename><size>44</size></font>
-		<font><name>semi_21</name><filename>arial.ttf</filename><size>21</size></font>
 		<font><name>semi_20</name><filename>arial.ttf</filename><size>20</size></font>
 		<font><name>semi_20_x2</name><filename>arial.ttf</filename><size>40</size></font>
 		<font><name>semi_18</name><filename>arial.ttf</filename><size>18</size></font>
@@ -110,7 +105,6 @@
 		<font><name>capsxb_18</name><filename>arial.ttf</filename><size>18</size></font>
 		<font><name>caps_20</name><filename>arial.ttf</filename><size>20</size><style>uppercase</style></font>
 		<font><name>capsxb_22</name><filename>arial.ttf</filename><size>22</size></font>
-		<font><name>capsxb_21</name><filename>arial.ttf</filename><size>21</size></font>
 		<font><name>font10</name><filename>arial.ttf</filename><size>21</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>font12</name><filename>arial.ttf</filename><size>22</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->
 		<font><name>font14</name><filename>arial.ttf</filename><size>26</size></font> <!-- kdk-ignore: fonts; Estuary font name kept for add-on script windows -->

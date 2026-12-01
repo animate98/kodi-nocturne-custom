@@ -50,9 +50,7 @@ GAP = 10
 def variables():
     out = []
     for name, _w, options in BADGES:
-        t = [f'\t\t<value condition="{c}">{X(text)}</value>' for text, _f, c in options]
         f = [f'\t\t<value condition="{c}">{LOGOS}{file}.png</value>' for _t, file, c in options]
-        out.append(f'\t<variable name="PovBadge_{name}_Text">\n' + "\n".join(t) + "\n\t</variable>")
         out.append(f'\t<variable name="PovBadge_{name}_Logo">\n' + "\n".join(f) + "\n\t</variable>")
         out.append(f'\t<expression name="PovBadge_{name}_Any">' + " | ".join(f"[{c}]" for _t, _f, c in options) + '</expression>')
     return "\n".join(out)

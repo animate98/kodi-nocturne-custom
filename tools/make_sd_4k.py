@@ -9,8 +9,9 @@ The skin is laid out at 1920x1080 and Kodi draws it at 3840x2160, so a texture m
    control, so the skin doesn't change. The geometric ones are drawn again exactly (supersampled): poster masks
    (rounded rectangles, radius measured from the original's corner area), discs and rings (radii measured on the
    middle row). Upscaling a 1080 curve keeps its pixel staircase, which re-sharpening brings back out (jagged
-   corners), so only the drawn icons (badges, connectors, compass, star, ...) are upscaled: edges re-sharpened
-   (alpha contrast); soft ones (shadows) only resampled. Always from the 1080 originals (git show ORIGINALS),
+   corners), so only the drawn icons (connectors, compass, star, ...) are upscaled, at 4x, along the original's
+   half-coverage contour (smooth curves, not its pixel steps); soft ones (shadows) only resampled. A line's end bar
+   (tick_v*) is redrawn exactly. Always from the 1080 originals (git show ORIGINALS),
    so a re-run never works on a redrawn file.
 2. Border (9-slice) textures on fixed-size controls (card rings, frames, panels): Kodi draws a border region at
    its texture pixels in skin units (bordersize doesn't change that), so it can't be sharper. Each size in use
@@ -35,6 +36,8 @@ The skin is laid out at 1920x1080 and Kodi draws it at 3840x2160, so a texture m
 7. Text-width controls (width auto) with a rounded border texture: their block is laid out at 2x (sizes, fonts
    <name>_x2, textures <name>_x2.png) and shrunk by a 50% zoom - the same size, corners at 4K density.
 8. A report of any rounded border texture still drawn at 1x: new UI should leave it empty.
+9. Big rounded panels (a per-size texture over KIT_MIN_GPU of graphics memory) are drawn from a corner kit: four
+   exact corners and plain rectangles - the same 4K shape in a few KB. Generated textures nothing uses are removed.
 
 Run after the other generators (it rewrites their output's references):  python3 tools/make_sd_4k.py
 Needs Pillow and numpy.
@@ -78,7 +81,11 @@ GEOM = {"sd/frame_o4.png": (11, 4), "sd/ring_card.png": (17, 5), "sd/ring_card_f
         "sd/pill_56_o3.png": ("pill", 3), "sd/pill_64_o3.png": ("pill", 3), "sd/pill_76_ring.png": ("pill", 4),
         "sd/pill_82_ring.png": ("pill", 4),
         # small rounded boxes: badges, keys, the poster frame
-        "sd/rr12.png": (12, None), "sd/rr12_o2.png": (12, 2), "sd/key.png": (9, 2), "sd/frame_o3.png": (10, 3)}
+        "sd/rr12.png": (12, None), "sd/rr12_o2.png": (12, 2), "sd/key.png": (9, 2), "sd/frame_o3.png": (10, 3),
+        # the route's station chip (tools/make_sd_route.py): its focus outline
+        "sd/chip_outline.png": ("pill", 3)}
+# round marks drawn inside a chip's left cap, in the originals' pixels: (centre x, centre y, outer radius, inner radius)
+DISCS = {"sd/chip_ring.png": (18, 18, 13, 6.5), "sd/chip_dot.png": (18, 18, 6, 0)}
 # the arrow badges (a disc with a triangle knocked out), one set for every size: sd/badge_<dir>.png
 BADGE_PX = 160
 SS = 8   # supersampling
@@ -115,8 +122,13 @@ def upscale(im, k, soft=False):
     if soft:
         alpha = A[..., 0]
     else:
-        a0 = np.asarray(im.split()[3].resize((w * k, h * k), Image.BICUBIC), dtype=np.float32)
-        alpha = np.clip((a0 - 128.0) * max(k * 0.85, 1.0) + 128.0, 0, 255)
+        # the edge follows the original's half-coverage contour, not its pixel steps: stretched 4x further, smoothed
+        # by half a source pixel, cut at 50 %, then brought back down (antialiased) - curves come out smooth
+        from PIL import ImageFilter
+        S = 4
+        big = im.split()[3].resize((w * k * S, h * k * S), Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.5 * k * S))
+        cut = np.clip((np.asarray(big, dtype=np.float32) - 127.5) * 6 + 127.5, 0, 255).astype(np.uint8)
+        alpha = np.asarray(Image.fromarray(cut).resize((w * k, h * k), Image.BOX), dtype=np.float32)
     out = np.dstack([rgb, alpha]).round().astype(np.uint8)
     return Image.fromarray(out)
 
@@ -172,6 +184,8 @@ def redraw(rel, im, k):
         q = min(w, h) // 3
         r = math.sqrt((1 - A[:q, :q]).sum() / (1 - math.pi / 4))
         return rrect(w, h, round(r), None, k)
+    if re.match(r"tick_v\d+\.png$", name):          # a line's end: a bar with fully round ends
+        return rrect(w, h, w / 2, None, k)
     if re.match(r"(disc|ring)_\d+(_\d+)?\.png$", name):
         xs = crossings(A[h // 2]); ys = crossings(A[:, w // 2])
         cx, cy = (xs[0] + xs[-1]) / 2, (ys[0] + ys[-1]) / 2
@@ -360,7 +374,7 @@ def focus_instant(texts):
 # size on screen, every corner at two texels per unit. Marked <!-- 4k:x2 --> so a run never doubles it twice.
 X2_MARK = "<!-- 4k:x2 -->"
 X2_TAGS = ("left", "top", "width", "height", "textoffsetx", "textoffsety", "itemgap")
-ROUNDED = lambda rel: rel in GEOM and not rel.startswith(("sd/tile_", "sd/card_", "sd/cwpill"))
+ROUNDED = lambda rel: (rel in GEOM and not rel.startswith(("sd/tile_", "sd/card_", "sd/cwpill"))) or rel in DISCS
 
 
 def _constants():
@@ -443,7 +457,8 @@ def x2_text_width(texts):
             # inside a block already done: nothing to do
             j, done = target, False
             while j is not None:
-                if X2_MARK in s[ctl[j][0]:s.index(">", ctl[j][0]) + 200]:
+                o = s.index(">", ctl[j][0]) + 1
+                if s.startswith(X2_MARK, o):
                     done = True
                     break
                 j = ctl[j][3]
@@ -492,6 +507,9 @@ def x2_text_width(texts):
 def _x2_fonts(names):
     p = XML / "Font.xml"
     s = p.read_text()
+    # a 2x font no block uses any more goes (its 1x font stays: the next 2x block may need it again)
+    for old in set(re.findall(r"<name>(\w+)_x2</name>", s)) - set(names):
+        s = re.sub(r"[ \t]*<font><name>%s_x2</name>.*?</font>\n" % old, "", s)
     for name in sorted(names):
         def add(m):
             line = m.group(0)
@@ -509,7 +527,10 @@ def _x2_texture(rel):
     out = MEDIA / (rel[:-4] + "_x2.png")
     im = original(rel)
     W, H = im.size
-    if rel in GEOM:
+    if rel in DISCS:
+        cx, cy, outer, inner = DISCS[rel]
+        circle((W, H), outer, inner, cx, cy, 2).save(out)
+    elif rel in GEOM:
         r, stroke = GEOM[rel]
         r = H if r == "pill" else r * 2
         rrect(W * 2, H * 2, r, stroke * 2 if isinstance(stroke, int) else stroke, 1).save(out)
@@ -536,6 +557,107 @@ def soft_report(texts):
     else:
         print("soft shapes left: none")
 
+
+# ---- 9. big rounded panels from a corner kit ------------------------------------------------------------------------
+# A per-size texture is exact but holds every pixel of the panel: a 1280 x 800 card is a 2560 x 1600 texture (16 MB of
+# graphics memory). An image control drawing a big one becomes a group of pieces instead: four exact corners (one tiny
+# texture per radius and kind, mirrored with flipx / flipy) and plain stretched rectangles for the rest - the same
+# shape at the same 4K sharpness, a few KB. Pieces never overlap, so a see-through colour blends as one panel.
+KIT_MARK = "<!-- 4k:kit -->"
+KIT_MIN_GPU = 1_000_000          # per-size textures heavier than this (bytes of graphics memory) are drawn as a kit
+WHITE = "common/white.png"
+
+
+def _kit_name(r, stroke):
+    rr = (f"{r:g}").replace(".", "p")
+    kind = "fill" if stroke is None else ("caps" if stroke == "caps" else f"s{stroke:g}".replace(".", "p"))
+    return f"sd/kit_r{rr}_{kind}_2x.png"
+
+
+def _kit_texture(r, stroke):
+    """the top-left corner piece: r x r skin units at 2x, the shape's curve centred on its bottom-right corner"""
+    side = math.ceil(2 * r) + 2
+    full = rrect(side, side, r, stroke, 2)
+    n = round(r * 2)
+    return full.crop((0, 0, n, n))
+
+
+def _kit_group(c, w, h, r, stroke):
+    """the image control c (w x h, a rounded rect of radius r) as a group of pieces"""
+    tex = re.search(r'<texture([^>]*)>[^<]*</texture>', c)
+    attrs = re.sub(r'\s(border|flipx|flipy)="[^"]*"', "", tex.group(1))
+    inner = c[c.index(">") + 1:c.rindex("</control>")]
+    keep = re.sub(r'<(left|top|width|height|aspectratio|fadetime)>[^<]*</\1>', "", inner)
+    keep = keep.replace(tex.group(0), "")
+    pos = "".join(re.findall(r'<(?:left|top)>[^<]*</(?:left|top)>', inner))
+    corner = _kit_name(r, stroke)
+    pieces = []
+
+    def img(x, y, pw, ph, t, fx=False, fy=False):
+        if pw <= 0 or ph <= 0:
+            return
+        flips = (' flipx="true"' if fx else "") + (' flipy="true"' if fy else "")
+        pieces.append(f'<control type="image"><left>{x:g}</left><top>{y:g}</top><width>{pw:g}</width><height>{ph:g}</height>'
+                      f'<texture{attrs}{flips}>{t}</texture></control>')
+    for x, y, fx, fy in ((0, 0, False, False), (w - r, 0, True, False), (0, h - r, False, True), (w - r, h - r, True, True)):
+        img(x, y, r, r, corner, fx, fy)
+    if stroke is None:
+        img(r, 0, w - 2 * r, h, WHITE)
+        img(0, r, r, h - 2 * r, WHITE)
+        img(w - r, r, r, h - 2 * r, WHITE)
+    elif stroke != "caps":
+        img(r, 0, w - 2 * r, stroke, WHITE)
+        img(r, h - stroke, w - 2 * r, stroke, WHITE)
+        img(0, r, stroke, h - 2 * r, WHITE)
+        img(w - stroke, r, stroke, h - 2 * r, WHITE)
+    return (f'<control type="group">{KIT_MARK}{pos}<width>{w:g}</width><height>{h:g}</height>{keep.strip()}'
+            + "".join(pieces) + "</control>")
+
+
+def corner_kits(files):
+    """9. see above"""
+    made, n = set(), 0
+    for f in files:
+        s = f.read_text()
+
+        def fix(m):
+            nonlocal n
+            c = m.group(0)
+            t = re.search(r'<texture[^>]*>(sd/([a-z_0-9]+)_(\d+)x(\d+)_2x\.png)</texture>', c)
+            if not t or re.search(r'\sdiffuse="', c) or re.search(r"<(right|bottom)>", c):
+                return c
+            base, w, h = f"sd/{t.group(2)}.png", int(t.group(3)), int(t.group(4))
+            if base not in GEOM or w * h * 16 <= KIT_MIN_GPU or num(c, "width") != w or num(c, "height") != h:
+                return c
+            r, stroke = GEOM[base]
+            if r == "pill":
+                r = min(w, h) / 2
+            made.add((r, stroke))
+            n += 1
+            return _kit_group(c, w, h, r, stroke)
+        new = IMAGE.sub(fix, s)
+        if new != s:
+            f.write_text(new)
+    # the corner pieces any kit uses (this run's and earlier runs')
+    for f in files:
+        for m in re.finditer(r'sd/kit_r(\d+(?:p5)?)_(fill|caps|s\d+)_2x\.png', f.read_text()):
+            r = float(m.group(1).replace("p", "."))
+            k = m.group(2)
+            made.add((r, None if k == "fill" else ("caps" if k == "caps" else int(k[1:]))))
+    for r, stroke in made:
+        _kit_texture(r, stroke).save(MEDIA / _kit_name(r, stroke))
+    print(f"big panels drawn from corner kits: {n} new; {len(made)} corner pieces")
+
+
+def prune_per_size(files):
+    """per-size and 2x textures nothing points at any more (a kit took over, a size changed) - generated, so gone"""
+    text = "".join(f.read_text() for f in files)
+    gone = 0
+    for p in (MEDIA / "sd").glob("*.png"):
+        if re.search(r"_\d+x\d+_2x\.png$|^kit_r", p.name) and f"sd/{p.name}" not in text:
+            p.unlink()
+            gone += 1
+    print(f"unused generated textures removed: {gone}")
 
 
 def main():
@@ -571,7 +693,8 @@ def main():
             continue   # fully transparent: only its size matters (a slider bar sets the nib's scale) - keep it
         need = max(max(w / W, h / H) for w, h in sizes)        # skin units per texture pixel, at most
         k = max(2, min(4, math.ceil(2 * need - 1e-6)))           # 2 screen pixels per skin unit
-        out = redraw(rel, im, k) or upscale(im, k, soft=any(x in rel for x in SOFT))
+        # drawn icons (curves, connectors, stars) at 4x: Kodi brings them down, smoother than drawing them up
+        out = redraw(rel, im, k) or upscale(im, k if any(x in rel for x in SOFT) else 4, soft=any(x in rel for x in SOFT))
         out.save(MEDIA / rel)
         done += 1
     print(f"redrawn in place: {done} textures")
@@ -597,6 +720,7 @@ def main():
         if new != s:
             f.write_text(new)
             print("pointed", f.name, "at per-size textures")
+    corner_kits(files)
     # every per-size texture the skin uses (this run's and earlier runs'), drawn exactly
     for s in (f.read_text() for f in files):
         for m in re.finditer(r'(sd/[a-z_0-9]+)_(\d+)x(\d+)_2x\.png', s):
@@ -610,6 +734,7 @@ def main():
             r = min(w, h) / 2
         rrect(w, h, r, stroke, 2).save(MEDIA / out)
     print(f"per-size textures: {len(made)}")
+    prune_per_size(files)
     soft_report({f: f.read_text() for f in files})
 
 

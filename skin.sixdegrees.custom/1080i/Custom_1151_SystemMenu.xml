@@ -229,13 +229,7 @@
 					<height>440</height>
 					<texture border="90" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture>
 				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>960</width>
-					<height>320</height>
-					<texture colordiffuse="$VAR[C_card]">sd/rr20_960x320_2x.png</texture>
-				</control>
+				<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>960</width><height>320</height><control type="image"><left>0</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>940</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>0</left><top>300</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>940</left><top>300</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>20</left><top>0</top><width>920</width><height>320</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>20</top><width>20</width><height>280</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>940</left><top>20</top><width>20</width><height>280</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 				<control type="label">
 					<left>40</left>
 					<top>0</top>
@@ -313,13 +307,7 @@
 					<height>440</height>
 					<texture border="90" colordiffuse="$VAR[C_shadow]">sd/shadow_card.png</texture>
 				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>1120</width>
-					<height>320</height>
-					<texture colordiffuse="$VAR[C_card]">sd/rr20_1120x320_2x.png</texture>
-				</control>
+				<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>1120</width><height>320</height><control type="image"><left>0</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>1100</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>0</left><top>300</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>1100</left><top>300</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_card]" flipx="true" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>20</left><top>0</top><width>1080</width><height>320</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>0</left><top>20</top><width>20</width><height>280</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control><control type="image"><left>1100</left><top>20</top><width>20</width><height>280</height><texture colordiffuse="$VAR[C_card]">common/white.png</texture></control></control>
 				<control type="label">
 					<left>40</left>
 					<top>0</top>

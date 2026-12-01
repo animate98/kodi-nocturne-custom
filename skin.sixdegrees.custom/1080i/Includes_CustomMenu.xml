@@ -9,9 +9,6 @@
 	An add-on item hides while its add-on is missing or disabled (System.AddonTitle of the stored id is empty).
 -->
 <includes>
-	<expression name="CustomMenu1On">!String.IsEmpty(Skin.String(CustomMenu.1.Path)) + [String.IsEmpty(Skin.String(CustomMenu.1.Addon)) | !String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.1.Addon)))]</expression>
-	<expression name="CustomMenu2On">!String.IsEmpty(Skin.String(CustomMenu.2.Path)) + [String.IsEmpty(Skin.String(CustomMenu.2.Addon)) | !String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.2.Addon)))]</expression>
-	<expression name="CustomMenu3On">!String.IsEmpty(Skin.String(CustomMenu.3.Path)) + [String.IsEmpty(Skin.String(CustomMenu.3.Addon)) | !String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.3.Addon)))]</expression>
 	<expression name="CustomMenuAnyOn">[!String.IsEmpty(Skin.String(CustomMenu.1.Path)) + [String.IsEmpty(Skin.String(CustomMenu.1.Addon)) | !String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.1.Addon)))]] | [!String.IsEmpty(Skin.String(CustomMenu.2.Path)) + [String.IsEmpty(Skin.String(CustomMenu.2.Addon)) | !String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.2.Addon)))]] | [!String.IsEmpty(Skin.String(CustomMenu.3.Path)) + [String.IsEmpty(Skin.String(CustomMenu.3.Addon)) | !String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.3.Addon)))]]</expression>
 
 	<!-- the item's name: what the picker stored (Rename changes it), else the add-on's name -->
@@ -33,21 +30,6 @@
 	<!-- the item's icon: the add-on's own icon, else what the picker stored, unless that is a Default*.png stand-in
 	     (the browser stores special://skin/media/DefaultAddon.png etc., which none of our skins ship). Empty when
 	     there is no real icon: test CustomMenu<n>HasIcon, never String.IsEmpty($VAR[...]). -->
-	<expression name="CustomMenu1HasIcon">!String.IsEmpty(System.AddonIcon(Skin.String(CustomMenu.1.Addon))) | [!String.IsEmpty(Skin.String(CustomMenu.1.Icon)) + !String.Contains(Skin.String(CustomMenu.1.Icon),/media/Default) + !String.StartsWith(Skin.String(CustomMenu.1.Icon),Default)]</expression>
-	<variable name="CustomMenu_Icon1">
-		<value condition="!String.IsEmpty(System.AddonIcon(Skin.String(CustomMenu.1.Addon)))">$INFO[System.AddonIcon(Skin.String(CustomMenu.1.Addon))]</value>
-		<value condition="!String.IsEmpty(Skin.String(CustomMenu.1.Icon)) + !String.Contains(Skin.String(CustomMenu.1.Icon),/media/Default) + !String.StartsWith(Skin.String(CustomMenu.1.Icon),Default)">$INFO[Skin.String(CustomMenu.1.Icon)]</value>
-	</variable>
-	<expression name="CustomMenu2HasIcon">!String.IsEmpty(System.AddonIcon(Skin.String(CustomMenu.2.Addon))) | [!String.IsEmpty(Skin.String(CustomMenu.2.Icon)) + !String.Contains(Skin.String(CustomMenu.2.Icon),/media/Default) + !String.StartsWith(Skin.String(CustomMenu.2.Icon),Default)]</expression>
-	<variable name="CustomMenu_Icon2">
-		<value condition="!String.IsEmpty(System.AddonIcon(Skin.String(CustomMenu.2.Addon)))">$INFO[System.AddonIcon(Skin.String(CustomMenu.2.Addon))]</value>
-		<value condition="!String.IsEmpty(Skin.String(CustomMenu.2.Icon)) + !String.Contains(Skin.String(CustomMenu.2.Icon),/media/Default) + !String.StartsWith(Skin.String(CustomMenu.2.Icon),Default)">$INFO[Skin.String(CustomMenu.2.Icon)]</value>
-	</variable>
-	<expression name="CustomMenu3HasIcon">!String.IsEmpty(System.AddonIcon(Skin.String(CustomMenu.3.Addon))) | [!String.IsEmpty(Skin.String(CustomMenu.3.Icon)) + !String.Contains(Skin.String(CustomMenu.3.Icon),/media/Default) + !String.StartsWith(Skin.String(CustomMenu.3.Icon),Default)]</expression>
-	<variable name="CustomMenu_Icon3">
-		<value condition="!String.IsEmpty(System.AddonIcon(Skin.String(CustomMenu.3.Addon)))">$INFO[System.AddonIcon(Skin.String(CustomMenu.3.Addon))]</value>
-		<value condition="!String.IsEmpty(Skin.String(CustomMenu.3.Icon)) + !String.Contains(Skin.String(CustomMenu.3.Icon),/media/Default) + !String.StartsWith(Skin.String(CustomMenu.3.Icon),Default)">$INFO[Skin.String(CustomMenu.3.Icon)]</value>
-	</variable>
 	<!-- preview caption: Opens <add-on name> (the real name, also after a rename), else Opens <label> -->
 	<variable name="CustomMenu_Opens1">
 		<value condition="!String.IsEmpty(System.AddonTitle(Skin.String(CustomMenu.1.Addon)))">$LOCALIZE[31986] $INFO[System.AddonTitle(Skin.String(CustomMenu.1.Addon))]</value>
