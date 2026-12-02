@@ -81,8 +81,9 @@ that fix turns off and says so in the log ("POV hook"); POV runs as it is.
 ## Deploy
 
 ```sh
-./deploy.sh                       # defaults to BOX_ADDRESS
-KODI_HOST=BOX_ADDRESS ./deploy.sh
+echo <your box's address> > local/kodi_host   # once; git ignores it
+./deploy.sh
+KODI_HOST=<another box> ./deploy.sh
 ```
 
 Requires SSH key login as `root` on the CoreELEC box.

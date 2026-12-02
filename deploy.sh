@@ -2,11 +2,12 @@
 # Sync the skin to the CoreELEC box and restart Kodi (for testing; releases go through GitHub -> the Kodi repo).
 # Restart, not ReloadSkin(): reloading the skin while an add-on's Python is running (e.g. POV still scraping)
 # crashes Kodi 22 RC.
-# Usage: ./deploy.sh [skin id]   (default skin.nocturne.custom; KODI_HOST or BOX_ADDRESS)
+# Usage: ./deploy.sh [skin id]   (default skin.nocturne.custom; the box: KODI_HOST, or its address in local/kodi_host, which git ignores)
 set -e
-HOST="${KODI_HOST:-BOX_ADDRESS}"
 SKIN="${1:-skin.nocturne.custom}"
 cd "$(dirname "$0")"
+HOST="${KODI_HOST:-$(cat local/kodi_host 2>/dev/null || true)}"
+[ -n "$HOST" ] || { echo "Which box? Set KODI_HOST, or put its address in local/kodi_host" >&2; exit 1; }
 
 # A test copy is labelled just above the published version (1.0.6 -> 1.0.6.1): Kodi's add-on updates would
 # otherwise replace a "1.0.0" test copy with the published one, and the next release still replaces this.
