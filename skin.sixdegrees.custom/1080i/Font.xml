@@ -14,7 +14,6 @@
 		<font><name>xb_30</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>30</size><linespacing>0.86</linespacing></font>
 		<font><name>xb_28</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>28</size></font>
 		<font><name>xb_26</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>26</size></font>
-		<font><name>xb_26_x2</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>52</size></font>
 		<font><name>xb_24</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>24</size></font>
 		<font><name>xb_22</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>22</size></font>
 		<font><name>xb_20</name><filename>SixDegreesText-ExtraBold.ttf</filename><size>20</size></font>
@@ -73,7 +72,6 @@
 		<font><name>xb_30</name><filename>arial.ttf</filename><size>30</size><linespacing>0.86</linespacing></font>
 		<font><name>xb_28</name><filename>arial.ttf</filename><size>28</size></font>
 		<font><name>xb_26</name><filename>arial.ttf</filename><size>26</size></font>
-		<font><name>xb_26_x2</name><filename>arial.ttf</filename><size>52</size></font>
 		<font><name>xb_24</name><filename>arial.ttf</filename><size>24</size></font>
 		<font><name>xb_22</name><filename>arial.ttf</filename><size>22</size></font>
 		<font><name>xb_20</name><filename>arial.ttf</filename><size>20</size></font>

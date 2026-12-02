@@ -4,8 +4,8 @@
 <settings>
 	<category label="Six Degrees Home">
 		<setting label="Xperience (your Nuvio collections)" type="lsep" />
-		<setting id="xperience_url" label="Xperience link (ends with /manifest.json)" type="text" option="hidden" default="" />
+		<setting id="xperience_url" label="Xperience link" type="text" option="hidden" default="" />
 		<setting label="Check the link and refresh Home" type="action" action="RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_xp_check)" />
-		<setting label="Paste the link from your phone with a remote app such as Kore (its keyboard can send text)." type="lsep" />
+		<setting label="The link ends with manifest.json. Paste it from your phone with a remote app such as Kore." type="lsep" />
 	</category>
 </settings>

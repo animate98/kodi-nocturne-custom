@@ -1,4 +1,542 @@
 {
+ "art": {
+  "known": {
+   "streaming_services.netflix": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.netflix.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.netflix.logo.webp?v=10"
+   ],
+   "streaming_services.prime_video": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.prime_video.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.prime_video.logo.webp?v=10"
+   ],
+   "streaming_services.disney_plus": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.disney_plus.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.disney_plus.logo.webp?v=10"
+   ],
+   "streaming_services.hbo_max": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.hbo_max.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.hbo_max.logo.webp?v=10"
+   ],
+   "streaming_services.apple_tv_plus": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.apple_tv_plus.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.apple_tv_plus.logo.webp?v=10"
+   ],
+   "streaming_services.paramount_plus": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.paramount_plus.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.paramount_plus.logo.webp?v=10"
+   ],
+   "streaming_services.hulu": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.hulu.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.hulu.logo.webp?v=10"
+   ],
+   "streaming_services.peacock": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.peacock.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.peacock.logo.webp?v=10"
+   ],
+   "streaming_services.shudder": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.shudder.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.shudder.logo.webp?v=10"
+   ],
+   "streaming_services.crunchyroll": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.crunchyroll.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.crunchyroll.logo.webp?v=10"
+   ],
+   "streaming_services.mgm_plus": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.mgm_plus.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.mgm_plus.logo.webp?v=10"
+   ],
+   "streaming_services.discovery_plus": [
+    "https://cdn.xperience-app.com/covers/dynamic_wall/streaming_services.discovery_plus.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/streaming_services.discovery_plus.logo.webp?v=10"
+   ],
+   "for_you_trending.for_you": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.for_you.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/for_you_trending.for_you.logo.webp?v=7"
+   ],
+   "for_you_trending.trending": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trending.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/for_you_trending.trending.logo.webp?v=7"
+   ],
+   "for_you_trending.popular": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.popular.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/for_you_trending.popular.logo.webp?v=7"
+   ],
+   "for_you_trending.trakt_trending": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_trending.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_trending.logo.webp?v=7"
+   ],
+   "for_you_trending.trakt_popular": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_popular.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_popular.logo.webp?v=7"
+   ],
+   "for_you_trending.trakt_anticipated": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/for_you_trending.trakt_anticipated.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/for_you_trending.trakt_anticipated.logo.webp?v=7"
+   ],
+   "trending_popular.imdb_top_100": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/trending_popular.imdb_top_100.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/trending_popular.imdb_top_100.logo.webp?v=8"
+   ],
+   "trending_popular.most_popular_top_20": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/trending_popular.most_popular_top_20.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/trending_popular.most_popular_top_20.logo.webp?v=7"
+   ],
+   "new_latest.in_theaters": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.in_theaters.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.in_theaters.logo.webp?v=7"
+   ],
+   "new_latest.upcoming_movies": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.upcoming_movies.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.upcoming_movies.logo.webp?v=7"
+   ],
+   "new_latest.on_the_air": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.on_the_air.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.on_the_air.logo.webp?v=7"
+   ],
+   "new_latest.airing_today": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.airing_today.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.airing_today.logo.webp?v=7"
+   ],
+   "new_latest.latest_digital_releases": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_digital_releases.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.latest_digital_releases.logo.webp?v=7"
+   ],
+   "new_latest.latest_releases": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_releases.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.latest_releases.logo.webp?v=7"
+   ],
+   "new_latest.bluray_4k": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.bluray_4k.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.bluray_4k.logo.webp?v=7"
+   ],
+   "new_latest.latest_airing_shows": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.latest_airing_shows.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.latest_airing_shows.logo.webp?v=7"
+   ],
+   "new_latest.nyt_best_2025": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/new_latest.nyt_best_2025.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/new_latest.nyt_best_2025.logo.webp?v=7"
+   ],
+   "studios.marvel": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.marvel.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.marvel.logo.webp?v=10"
+   ],
+   "studios.dc": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.dc.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.dc.logo.webp?v=10"
+   ],
+   "studios.a24": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.a24.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.a24.logo.webp?v=10"
+   ],
+   "studios.pixar": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.pixar.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.pixar.logo.webp?v=10"
+   ],
+   "studios.disney_animated": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.disney_animated.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.disney_animated.logo.webp?v=10"
+   ],
+   "studios.ghibli": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.ghibli.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.ghibli.logo.webp?v=10"
+   ],
+   "studios.lucasfilm": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.lucasfilm.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.lucasfilm.logo.webp?v=10"
+   ],
+   "studios.warner_bros": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.warner_bros.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.warner_bros.logo.webp?v=10"
+   ],
+   "studios.blumhouse": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.blumhouse.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.blumhouse.logo.webp?v=10"
+   ],
+   "studios.universal": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.universal.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.universal.logo.webp?v=10"
+   ],
+   "studios.sony": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.sony.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.sony.logo.webp?v=10"
+   ],
+   "studios.paramount": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/studios.paramount.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/logomark/studios.paramount.logo.webp?v=10"
+   ],
+   "by_decade.2020s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2020s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.2020s.logo.webp?v=7"
+   ],
+   "by_decade.2010s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2010s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.2010s.logo.webp?v=7"
+   ],
+   "by_decade.2000s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.2000s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.2000s.logo.webp?v=7"
+   ],
+   "by_decade.1990s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1990s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.1990s.logo.webp?v=7"
+   ],
+   "by_decade.1980s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1980s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.1980s.logo.webp?v=7"
+   ],
+   "by_decade.1970s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1970s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.1970s.logo.webp?v=7"
+   ],
+   "by_decade.1960s": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1960s.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.1960s.logo.webp?v=7"
+   ],
+   "by_decade.1950s_and_before": [
+    "https://cdn.xperience-app.com/covers/dynamic_billboard/by_decade.1950s_and_before.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/by_decade.1950s_and_before.logo.webp?v=7"
+   ],
+   "genres.action": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.action.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.action.logo.webp?v=7"
+   ],
+   "genres.comedy": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.comedy.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.comedy.logo.webp?v=7"
+   ],
+   "genres.drama": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.drama.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.drama.logo.webp?v=7"
+   ],
+   "genres.sci_fi": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.sci_fi.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.sci_fi.logo.webp?v=7"
+   ],
+   "genres.horror": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.horror.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.horror.logo.webp?v=7"
+   ],
+   "genres.crime": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.crime.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.crime.logo.webp?v=7"
+   ],
+   "genres.fantasy": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.fantasy.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.fantasy.logo.webp?v=7"
+   ],
+   "genres.mystery": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.mystery.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.mystery.logo.webp?v=7"
+   ],
+   "genres.romance": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.romance.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.romance.logo.webp?v=7"
+   ],
+   "genres.thrillers": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.thrillers.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.thrillers.logo.webp?v=7"
+   ],
+   "genres.documentaries": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.documentaries.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.documentaries.logo.webp?v=7"
+   ],
+   "genres.animated": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.animated.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.animated.logo.webp?v=7"
+   ],
+   "genres.bollywood": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.bollywood.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.bollywood.logo.webp?v=7"
+   ],
+   "genres.westerns": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.westerns.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.westerns.logo.webp?v=7"
+   ],
+   "genres.sports": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.sports.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.sports.logo.webp?v=7"
+   ],
+   "genres.musicals": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.musicals.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.musicals.logo.webp?v=7"
+   ],
+   "genres.k_drama": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.k_drama.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.k_drama.logo.webp?v=7"
+   ],
+   "genres.anime": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.anime.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.anime.logo.webp?v=7"
+   ],
+   "genres.spy": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.spy.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.spy.logo.webp?v=7"
+   ],
+   "genres.war": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.war.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.war.logo.webp?v=7"
+   ],
+   "genres.adventure": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.adventure.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.adventure.logo.webp?v=7"
+   ],
+   "genres.family": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.family.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.family.logo.webp?v=7"
+   ],
+   "genres.history": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.history.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.history.logo.webp?v=7"
+   ],
+   "genres.romantic_comedy": [
+    "https://cdn.xperience-app.com/covers/dynamic_duotone/genres.romantic_comedy.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/genres.romantic_comedy.logo.webp?v=7"
+   ],
+   "themed_curated.plot_twists": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.plot_twists.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.plot_twists.logo.webp?v=7"
+   ],
+   "themed_curated.heist_movies": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.heist_movies.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.heist_movies.logo.webp?v=7"
+   ],
+   "themed_curated.time_travel": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.time_travel.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.time_travel.logo.webp?v=7"
+   ],
+   "themed_curated.superhero": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.superhero.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.superhero.logo.webp?v=7"
+   ],
+   "themed_curated.zombies": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.zombies.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.zombies.logo.webp?v=7"
+   ],
+   "moods_themes.apocalypse": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/moods_themes.apocalypse.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/moods_themes.apocalypse.logo.webp?v=7"
+   ],
+   "themed_curated.serial_killer": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.serial_killer.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.serial_killer.logo.webp?v=7"
+   ],
+   "moods_themes.whodunnit": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/moods_themes.whodunnit.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/moods_themes.whodunnit.logo.webp?v=7"
+   ],
+   "themed_curated.outer_space": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.outer_space.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.outer_space.logo.webp?v=7"
+   ],
+   "themed_curated.time_loop": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.time_loop.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.time_loop.logo.webp?v=7"
+   ],
+   "themed_curated.mindfuck_movies": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.mindfuck_movies.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.mindfuck_movies.logo.webp?v=7"
+   ],
+   "themed_curated.modern_horror": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.modern_horror.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.modern_horror.logo.webp?v=7"
+   ],
+   "themed_curated.horror_classics": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.horror_classics.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.horror_classics.logo.webp?v=7"
+   ],
+   "themed_curated.true_crime": [
+    "https://cdn.xperience-app.com/covers/dynamic_showcase/themed_curated.true_crime.backdrop.webp?v=20261129",
+    "https://cdn.xperience-app.com/covers/default/themed_curated.true_crime.logo.webp?v=7"
+   ],
+   "directors.tarantino": [
+    "https://cdn.xperience-app.com/covers/default/directors.tarantino.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.tarantino.logo.webp?v=10"
+   ],
+   "directors.nolan": [
+    "https://cdn.xperience-app.com/covers/default/directors.nolan.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.nolan.logo.webp?v=10"
+   ],
+   "directors.spielberg": [
+    "https://cdn.xperience-app.com/covers/default/directors.spielberg.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.spielberg.logo.webp?v=10"
+   ],
+   "directors.scorsese": [
+    "https://cdn.xperience-app.com/covers/default/directors.scorsese.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.scorsese.logo.webp?v=10"
+   ],
+   "directors.fincher": [
+    "https://cdn.xperience-app.com/covers/default/directors.fincher.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.fincher.logo.webp?v=10"
+   ],
+   "directors.villeneuve": [
+    "https://cdn.xperience-app.com/covers/default/directors.villeneuve.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.villeneuve.logo.webp?v=10"
+   ],
+   "directors.kubrick": [
+    "https://cdn.xperience-app.com/covers/default/directors.kubrick.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.kubrick.logo.webp?v=10"
+   ],
+   "directors.hitchcock": [
+    "https://cdn.xperience-app.com/covers/default/directors.hitchcock.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.hitchcock.logo.webp?v=10"
+   ],
+   "directors.wes_anderson": [
+    "https://cdn.xperience-app.com/covers/default/directors.wes_anderson.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.wes_anderson.logo.webp?v=10"
+   ],
+   "directors.burton": [
+    "https://cdn.xperience-app.com/covers/default/directors.burton.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.burton.logo.webp?v=10"
+   ],
+   "directors.coen": [
+    "https://cdn.xperience-app.com/covers/default/directors.coen.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.coen.logo.webp?v=10"
+   ],
+   "directors.del_toro": [
+    "https://cdn.xperience-app.com/covers/default/directors.del_toro.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/gallery_mono/directors.del_toro.logo.webp?v=10"
+   ],
+   "film_collections.mcu": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.mcu.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.mcu.logo.webp?v=10"
+   ],
+   "film_collections.harry_potter": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.harry_potter.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.harry_potter.logo.webp?v=10"
+   ],
+   "film_collections.lord_of_the_rings": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.lord_of_the_rings.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.lord_of_the_rings.logo.webp?v=10"
+   ],
+   "film_collections.star_wars": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.star_wars.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.star_wars.logo.webp?v=10"
+   ],
+   "film_collections.hobbit": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.hobbit.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.hobbit.logo.webp?v=10"
+   ],
+   "film_collections.bond": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.bond.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.bond.logo.webp?v=10"
+   ],
+   "film_collections.mission_impossible": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.mission_impossible.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.mission_impossible.logo.webp?v=10"
+   ],
+   "film_collections.indiana_jones": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.indiana_jones.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.indiana_jones.logo.webp?v=10"
+   ],
+   "film_collections.jurassic_park": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.jurassic_park.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.jurassic_park.logo.webp?v=10"
+   ],
+   "film_collections.fast_furious": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.fast_furious.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.fast_furious.logo.webp?v=10"
+   ],
+   "film_collections.john_wick": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.john_wick.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.john_wick.logo.webp?v=10"
+   ],
+   "film_collections.matrix": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.matrix.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.matrix.logo.webp?v=10"
+   ],
+   "film_collections.spider_man": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.spider_man.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.spider_man.logo.webp?v=10"
+   ],
+   "film_collections.superman": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.superman.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.superman.logo.webp?v=10"
+   ],
+   "film_collections.batman": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.batman.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.batman.logo.webp?v=10"
+   ],
+   "film_collections.star_trek": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.star_trek.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.star_trek.logo.webp?v=10"
+   ],
+   "film_collections.alien": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.alien.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.alien.logo.webp?v=10"
+   ],
+   "film_collections.terminator": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.terminator.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.terminator.logo.webp?v=10"
+   ],
+   "film_collections.dune": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.dune.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.dune.logo.webp?v=10"
+   ],
+   "film_collections.avatar": [
+    "https://cdn.xperience-app.com/covers/default/film_collections.avatar.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/logomark/film_collections.avatar.logo.webp?v=10"
+   ],
+   "reality.top_shows": [
+    "https://cdn.xperience-app.com/covers/default/reality.top_shows.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/default/reality.top_shows.logo.webp?v=7"
+   ],
+   "reality.latest_shows": [
+    "https://cdn.xperience-app.com/covers/default/reality.latest_shows.backdrop.webp?v=7",
+    "https://cdn.xperience-app.com/covers/default/reality.latest_shows.logo.webp?v=7"
+   ]
+  },
+  "usual": {
+   "streaming_services": [
+    "dynamic_wall",
+    "logomark"
+   ],
+   "for_you_trending": [
+    "dynamic_duotone",
+    "default"
+   ],
+   "trending_popular": [
+    "dynamic_duotone",
+    "default"
+   ],
+   "new_latest": [
+    "dynamic_billboard",
+    "default"
+   ],
+   "studios": [
+    "dynamic_showcase",
+    "logomark"
+   ],
+   "by_decade": [
+    "dynamic_billboard",
+    "default"
+   ],
+   "genres": [
+    "dynamic_duotone",
+    "default"
+   ],
+   "themed_curated": [
+    "dynamic_showcase",
+    "default"
+   ],
+   "moods_themes": [
+    "dynamic_showcase",
+    "default"
+   ],
+   "directors": [
+    "default",
+    "gallery_mono"
+   ],
+   "film_collections": [
+    "default",
+    "logomark"
+   ],
+   "reality": [
+    "default",
+    "default"
+   ]
+  }
+ },
  "collections": [
   {
    "title": "Streaming",

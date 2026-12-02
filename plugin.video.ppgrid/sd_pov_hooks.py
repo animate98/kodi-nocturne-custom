@@ -16,6 +16,8 @@ that fix is skipped (and logged) and POV runs as it is. POV keeps its Python bet
 - Back out of the copies list sets Window(Home) sd.pov.back (cleared when the next play flow starts): the skin's
   hand-off cover ("Looking for copies...") steps aside at once instead of showing on the way back.
 - While POV's play flow runs, Window(Home) sd.pov.busy is set: the skin waits with Continue Watching's reload.
+- The player's Episodes and Sources panels (sd_player.py): the copies POV found are kept while it plays, and while a
+  copy is being switched POV's loop waits and the old one's stop isn't taken as the end.
 - Up Next: Back hides the card and calls the next episode off (this one plays to its end, then nothing follows -
   Continue Watching has the next one); the remote's Stop key there stops and goes Home, as the card's Stop does
   (Window(Home) sd.go.home, Timers.xml). Play now and an ignored countdown still go on to the next episode.
@@ -31,7 +33,10 @@ TAG = "Six Degrees Custom: POV hook"
 DONE = "_sd_hooked"
 # one playback's state (POV's player, its next-episode thread and the copies list share the interpreter)
 state = {"stopped": False, "ended": False, "nextep_play": False, "cancelled": False, "focus": None,
-         "quiet_cancel": False}
+         "quiet_cancel": False,
+         # the player panels (sd_player.py): the copies found, the one last resolved, a switch under way
+         "results": None, "resolved": None, "picked": None, "swap": False, "av": False, "swap_error": False,
+         "swap_stops": 0, "swap_user_stop": False}
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -84,13 +89,41 @@ def subclass(mod, cls_name, makers):
 def hook_player(mod):
     def stopped(orig):
         def f(self, *a, **k):
+            if state["swap"]:       # a copy being switched (sd_player.py): not a stop
+                return None
             state["stopped"] = True
             return orig(self, *a, **k)
         return f
 
     def ended(orig):
         def f(self, *a, **k):
+            if state["swap"]:
+                return None
             state["ended"] = True
+            return orig(self, *a, **k)
+        return f
+
+    def started(orig):
+        def f(self, *a, **k):
+            state["av"] = True
+            return orig(self, *a, **k)
+        return f
+
+    def error(orig):
+        def f(self, *a, **k):
+            if state["swap"]:
+                state["swap_error"] = True
+                return None
+            return orig(self, *a, **k)
+        return f
+
+    def playing(orig):
+        # POV's loop runs while this is true: hold it while a copy is being switched
+        def f(self, *a, **k):
+            for _ in range(800):
+                if not state["swap"]:
+                    break
+                xbmc.sleep(100)
             return orig(self, *a, **k)
         return f
 
@@ -104,8 +137,19 @@ def hook_player(mod):
 
     def run(orig):
         def f(self, *a, **k):
-            state.update(stopped=False, ended=False, nextep_play=False, cancelled=False)
-            r = orig(self, *a, **k)
+            state.update(stopped=False, ended=False, nextep_play=False, cancelled=False, picked=None, swap=False)
+            watch = None
+            try:
+                import sd_player
+                watch = sd_player.Watch(self, state, a[0] if a else k.get("url"), (a[1] if len(a) > 1 else k.get("filename")))
+                watch.start()
+            except Exception as e:
+                log(f"player panels off ({e})", xbmc.LOGWARNING)
+            try:
+                r = orig(self, *a, **k)
+            finally:
+                if watch is not None:
+                    watch.done = True
             if state["cancelled"]:
                 return "sd_cancel"
             # stopped by hand (not by Up Next's Play): no next episode. Kodi's stopped / ended callback can come a
@@ -138,7 +182,8 @@ def hook_player(mod):
             return orig(self, *a, **k)
         return f
     subclass(mod, "POVPlayer", {"onPlayBackStopped": stopped, "onPlayBackEnded": ended, "check_bookmarks": bookmarks,
-                                "run": run, "info_next_ep": info_next})
+                                "run": run, "info_next_ep": info_next, "onAVStarted": started,
+                                "onPlayBackError": error, "isPlayingVideo": playing})
 
 
 # --- modules.sources ------------------------------------------------------------------------------------------
@@ -186,6 +231,9 @@ def hook_sources(mod):
         orig_cb = raw.__func__
 
         def callback(cls, params):
+            # an episode was picked in the player's panel: not the one POV had in mind as well
+            if state["picked"] is not None and params is not state["picked"]:
+                return None
             # the next episode was found after playback was stopped by hand
             if state["stopped"] and not state["nextep_play"]:
                 log("playback already stopped, the next episode isn't queued")
@@ -195,8 +243,19 @@ def hook_sources(mod):
         setattr(callback, DONE, True)
         src.nextep_callback = classmethod(callback)
 
+    # the copy POV plays: the last one it resolved (the copies list can hold the same name twice)
+    base = getattr(mod, "Source", None)
+    if base is not None and not getattr(base, DONE, False):
+        def source(item, *a, **k):
+            state["resolved"] = item
+            return base(item, *a, **k)
+        setattr(source, DONE, True)
+        mod.Source = source
+
     def play_file(orig):
         def f(self, results, source=None, *a, **k):
+            if not getattr(self, "background", False):
+                state["results"] = results
             r = orig(self, results, source, *a, **k)
             if r == "sd_cancel":
                 state["cancelled"] = False

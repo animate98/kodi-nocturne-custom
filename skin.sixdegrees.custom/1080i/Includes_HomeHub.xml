@@ -278,50 +278,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),1)">Conditional</animation>
 			<onup condition="Integer.IsEqual(Container(9940).NumItems,0)">9008</onup><onup condition="!Integer.IsEqual(Container(9940).NumItems,0)">SetProperty(sd.hline.hub,0,home)</onup><onup condition="!Integer.IsEqual(Container(9940).NumItems,0)">SetFocus(9940)</onup><ondown>SetProperty(sd.hline.hub,2,home)</ondown><ondown>SetFocus(9942)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -977,50 +979,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),2)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,1,home)</onup><onup>SetFocus(9941)</onup><ondown>SetProperty(sd.hline.hub,3,home)</ondown><ondown>SetFocus(9943)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -1584,50 +1588,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),3)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,2,home)</onup><onup>SetFocus(9942)</onup><ondown>SetProperty(sd.hline.hub,4,home)</ondown><ondown>SetFocus(9944)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -2191,50 +2197,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),4)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,3,home)</onup><onup>SetFocus(9943)</onup><ondown>SetProperty(sd.hline.hub,5,home)</ondown><ondown>SetFocus(9945)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -2686,50 +2694,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),5)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,4,home)</onup><onup>SetFocus(9944)</onup><ondown>SetProperty(sd.hline.hub,6,home)</ondown><ondown>SetFocus(9946)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -3283,50 +3293,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),6)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,5,home)</onup><onup>SetFocus(9945)</onup><ondown>SetProperty(sd.hline.hub,7,home)</ondown><ondown>SetFocus(9947)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -3982,50 +3994,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),7)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,6,home)</onup><onup>SetFocus(9946)</onup><ondown>SetProperty(sd.hline.hub,8,home)</ondown><ondown>SetFocus(9948)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -4477,50 +4491,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),8)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,7,home)</onup><onup>SetFocus(9947)</onup><ondown>SetProperty(sd.hline.hub,9,home)</ondown><ondown>SetFocus(9949)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -5788,50 +5804,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),9)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,8,home)</onup><onup>SetFocus(9948)</onup><ondown>SetProperty(sd.hline.hub,10,home)</ondown><ondown>SetFocus(9950)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -6589,50 +6607,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),10)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,9,home)</onup><onup>SetFocus(9949)</onup><ondown>SetProperty(sd.hline.hub,11,home)</ondown><ondown>SetFocus(9951)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -7288,50 +7308,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),11)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,10,home)</onup><onup>SetFocus(9950)</onup><ondown>SetProperty(sd.hline.hub,12,home)</ondown><ondown>SetFocus(9952)</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>
@@ -8395,50 +8417,52 @@
 			<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(Home).Property(sd.hline.hub),12)">Conditional</animation>
 			<onup>SetProperty(sd.hline.hub,11,home)</onup><onup>SetFocus(9951)</onup><ondown>noop</ondown>
 			<onback>9008</onback>
-				<onclick>SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
-				<onclick>SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
-				<onclick>SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
-				<onclick>SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
-				<onclick>SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
-				<onclick>SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
-				<onclick>SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
-				<onclick>SetProperty(pp.grid.page,1,home)</onclick>
-				<onclick>ActivateWindow(1158)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">SetProperty(sixdegrees.flip,$VAR[Map_FlipNext],home)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Property(go))">RunPlugin(plugin://plugin.video.ppgrid/?mode=sd_go&amp;id=$INFO[ListItem.Property(go)])</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.folder,$INFO[ListItem.Property(key)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.base,$INFO[ListItem.Property(first)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.title,$INFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.colour,$INFO[ListItem.Property(colour)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.logo,$ESCINFO[ListItem.Property(svclogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.xplogo,$ESCINFO[ListItem.Property(xplogo)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t0,$ESCINFO[ListItem.Property(t0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp0,$ESCINFO[ListItem.Property(tp0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx0,$INFO[ListItem.Property(tx0)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t1,$ESCINFO[ListItem.Property(t1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp1,$ESCINFO[ListItem.Property(tp1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx1,$INFO[ListItem.Property(tx1)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t2,$ESCINFO[ListItem.Property(t2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp2,$ESCINFO[ListItem.Property(tp2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx2,$INFO[ListItem.Property(tx2)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t3,$ESCINFO[ListItem.Property(t3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp3,$ESCINFO[ListItem.Property(tp3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx3,$INFO[ListItem.Property(tx3)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t4,$ESCINFO[ListItem.Property(t4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp4,$ESCINFO[ListItem.Property(tp4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx4,$INFO[ListItem.Property(tx4)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t5,$ESCINFO[ListItem.Property(t5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp5,$ESCINFO[ListItem.Property(tp5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx5,$INFO[ListItem.Property(tx5)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t6,$ESCINFO[ListItem.Property(t6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp6,$ESCINFO[ListItem.Property(tp6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx6,$INFO[ListItem.Property(tx6)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t7,$ESCINFO[ListItem.Property(t7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp7,$ESCINFO[ListItem.Property(tp7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx7,$INFO[ListItem.Property(tx7)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t8,$ESCINFO[ListItem.Property(t8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp8,$ESCINFO[ListItem.Property(tp8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx8,$INFO[ListItem.Property(tx8)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t9,$ESCINFO[ListItem.Property(t9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp9,$ESCINFO[ListItem.Property(tp9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx9,$INFO[ListItem.Property(tx9)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t10,$ESCINFO[ListItem.Property(t10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp10,$ESCINFO[ListItem.Property(tp10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx10,$INFO[ListItem.Property(tx10)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.t11,$ESCINFO[ListItem.Property(t11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tp11,$ESCINFO[ListItem.Property(tp11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(sd.grid.tx11,$INFO[ListItem.Property(tx11)],home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">SetProperty(pp.grid.page,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Property(go))">ActivateWindow(1158)</onclick>
 			<itemlayout width="384" height="258">
 				<control type="group">
 					<control type="image"><left>4</left><top>16</top><width>376</width><height>238</height><texture border="40" colordiffuse="$VAR[C_shadow]">sd/shadow_poster.png</texture></control>

@@ -1,6 +1,6 @@
 """Six Degrees Custom's series page (skin.sixdegrees.custom, window 1161; tools/make_sd_series.py).
 
-Routes (default.py), loaded one after another by the page (each marks Window(Home).Property(sd.loaded.<tag>) = stamp):
+Routes (grid.py), loaded one after another by the page (each marks Window(Home).Property(sd.loaded.<tag>) = stamp):
     ?mode=sd_series&tmdb_id=N&tag=sr&stamp=S     the show, as POV's item, with:
             tint.n / tint.d          its colour: the backdrop's own hue, dark (night) and light (day), FFrrggbb
             tint.n.veil / .d.veil    the same at 86 % (the page past the hero)

@@ -1,11 +1,15 @@
 # Loads Six Degrees Custom's fixes to POV (sd_pov_hooks.py, next to this file) into POV: one import at the top of
 # POV's resources/lib/router.py, which doesn't depend on POV's version. The fixes wrap POV's functions by name while it
-# runs; one a POV update no longer has is skipped and logged. An update replaces router.py, so the grid helper
-# (default.py) checks for the line on every call - a quick read, before any play - and deploy.sh runs this too.
+# runs; one a POV update no longer has is skipped and logged. An update replaces router.py, so the grid
+# helper's service checks for the line every few seconds (service.py), the helper on every call (grid.py), and deploy.sh.
 # The first time, it also undoes the line edits the skin's old scripts/pov_patch.py made (OLD_EDITS), where present.
 import os
 
-POV = "/storage/.kodi/addons/plugin.video.pov/resources/lib/"
+try:
+    import xbmcvfs
+    POV = xbmcvfs.translatePath("special://home/addons/plugin.video.pov/resources/lib/")
+except ImportError:   # run by deploy.sh, outside Kodi
+    POV = "/storage/.kodi/addons/plugin.video.pov/resources/lib/"
 HOOK_MARK = "# sixdegrees: hooks"
 # the old edits' marks
 MARK = "# sixdegrees: back to the list"

@@ -7,6 +7,7 @@
 	<extension point="xbmc.python.pluginsource" library="default.py">
 		<provides>video</provides>
 	</extension>
+	<extension point="xbmc.service" library="service.py"/>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">POV lists with small posters, for Passe-partout Custom's View all grid.</summary>
 		<description lang="en_GB">Runs POV's own list code and adds a small TMDb poster (342 px wide) to every title as "gridposter", so a page of 20 small prints does not decode 20 full-size posters. POV's own poster stays for the info page. One page of 20 per call, no "Next page" item. Used by skin.passepartout.custom; not meant to be opened on its own.</description>

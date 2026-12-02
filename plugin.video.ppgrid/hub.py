@@ -8,7 +8,7 @@ recommendations) come from the user's Xperience catalog add-on, a Stremio-style 
 addon_data/plugin.video.ppgrid/xperience.url on the box only (it carries a token: never logged, never in the repo).
 Without that file, Xperience-only catalogs are left out.
 
-Routes (default.py):
+Routes (grid.py):
     ?mode=sd_cat&t=movie|series&c=<catalogId>[&new_page=N]   one page (20) of a catalog, as POV items
     ?mode=sd_hub                                               the personal folders' names, art and tab names,
                                                                the streaming folders' logos, and whether
@@ -33,6 +33,12 @@ HOME = xbmcgui.Window(10000)
 
 
 def hub():
+    """Home's collections: the user's own layout (hub_live.py), else what the skin ships with"""
+    try:
+        with open(os.path.join(DATA, "layout.json"), encoding="utf-8") as f:
+            return {"live": True, "collections": [ln for ln in json.load(f)["lines"] if ln.get("folders")]}
+    except Exception:
+        pass
     with open(HUB, encoding="utf-8") as f:
         return json.load(f)
 
@@ -98,12 +104,32 @@ def xp_names():
     return {f'{c["id"]}|{c["type"]}': c.get("name", "") for c in m.get("catalogs", [])}
 
 
+def xp_metas(typ, cat, page):
+    """one page's titles. Xperience sends whole blocks (50 as a rule) and mixes the order inside each block, so a block
+    has to be read whole and cut here: asking from the middle of one brings titles of the page before again"""
+    def block(skip):
+        return (xp_get(f"catalog/{typ}/{cat}" + (f"/skip={skip}" if skip else "") + ".json", 3 * 3600) or {}).get("metas", [])
+    first = block(0)
+    size, start = len(first), (page - 1) * PAGE
+    if not size:
+        return []
+    out, at = [], start
+    while len(out) < PAGE:
+        k = at // size
+        rows = first if k == 0 else block(k * size)
+        part = rows[at - k * size:][:PAGE - len(out)]
+        if not part:
+            break
+        out += part
+        at += len(part)
+        if len(rows) < size and at >= k * size + len(rows):
+            break
+    return out
+
+
 def xp_ids(typ, cat, page):
-    skip = (page - 1) * PAGE
-    path = f"catalog/{typ}/{cat}" + (f"/skip={skip}" if skip else "") + ".json"
-    data = xp_get(path, 3 * 3600) or {}
     out = []
-    for m in data.get("metas", [])[:PAGE]:
+    for m in xp_metas(typ, cat, page):
         i = str(m.get("imdb_id") or m.get("id") or "")
         if i.startswith("tt"):
             out.append(("imdb_id", i))
@@ -155,9 +181,13 @@ def native_ids(how, page):
 
 
 def ids_for(typ, cat, page):
-    """the page's ids: native first; Xperience for the rest, and when a native list comes back empty"""
+    """the page's ids: Xperience when it is set up, else TMDb / Trakt (native)"""
     how = native(typ, cat)
     ids = []
+    if xp_base():       # every list as Xperience has it; TMDb / Trakt only when it doesn't answer (or without a link)
+        ids = xp_ids(typ, cat, page)
+        if ids or page > 1:
+            return None, ids
     if how and how[0] != "pov":
         try:
             ids = native_ids(how, page)
@@ -276,11 +306,14 @@ def sd_hub():
     """the personal folders (recently watched #n): their title and a backdrop, as Window(Home) sd.hub.<key>.*"""
     from indexers import tmdb_api
     names = xp_names() if xp_base() else {}
-    for c in hub()["collections"]:
+    data = hub()
+    for c in data["collections"]:
         for fo in c["folders"]:
             if not fo.get("personal"):
                 svc = folder_service(fo["tabs"])
                 HOME.setProperty(f"sd.hub.{fo['key']}.logo", service_logo(svc) if svc else "")
+                continue
+            if data.get("live"):        # hub_live.show() has these
                 continue
             typ, cat = fo["tabs"][0][0], fo["tabs"][0][1]
             title = personal_title(names.get(f"{cat}|{typ}", ""))

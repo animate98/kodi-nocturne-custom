@@ -22,11 +22,12 @@ the grid with its catalogs as tabs. A streaming service's folder shows that serv
 fetches it from TMDb once and keeps a day and a night version on the box (`addon_data/plugin.video.ppgrid/logos`,
 never in the repo), with any part too dark or too pale for the theme recoloured; where that can't be made (Kodi without
 Pillow, e.g. on Android) or TMDb has none (Shudder), Xperience's white logo tinted to the theme; else the folder's
-name. A catalog that maps onto TMDb / Trakt is built from POV's own calls
-(`plugin.video.ppgrid/hub_rules.py`); the rest come from your Xperience add-on. Its link (it carries a token) stays on
-the box: Add-ons → My add-ons → Video add-ons → Passe-partout grid helper → Configure → "Xperience link", then
-"Check the link and refresh Home" (an older `addon_data/plugin.video.ppgrid/xperience.url` file still works). Without a
-link, Home shows the native catalogs only. Movies and Series thread every POV list
+name. With your own Xperience link
+(Skin settings → Xperience link), everything below Continue Watching follows your Xperience layout - rows, folders, tab
+order and covers - and is checked at startup and every 3 hours (`plugin.video.ppgrid/hub_live.py`); the link stays on
+the box. Without one, Home shows the collections it ships with, the TMDb / Trakt ones only
+(`plugin.video.ppgrid/hub_rules.py`). While something plays, the player's icons open the season's episodes or the other
+copies, and a new copy carries on from the same point (`tools/make_sd_player.py`, `plugin.video.ppgrid/sd_player.py`). Movies and Series thread every POV list
 on a vertical spine (`tools/make_sd_home.py`), each line its own list, loaded the first time you reach it and kept:
 Up / Down change lines (instantly once loaded; each line keeps its place), Left / Right browse, OK boards the map,
 Play/Pause or Info opens the station page, and resting 5 s on a title previews its four lines. Series board a
