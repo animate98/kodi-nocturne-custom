@@ -196,7 +196,7 @@ def facts(text, ep=None, rest_on_ep=True):
 def loading_view():
     """"Looking for copies..." and the line it travels along (the bar POV drives sits on top of the track)."""
     return f"""\t\t\t<control type="group">
-\t\t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for copies…</label></control>
+\t\t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for sources…</label></control>
 \t\t\t\t<control type="image"><left>{COL}</left><top>456</top><width>{COL_W}</width><height>8</height><texture border="4,0,4,0" colordiffuse="{C('hair')}">sd/line_h8.png</texture></control>
 \t\t\t</control>"""
 
@@ -233,7 +233,7 @@ def morph_includes():
 \t\t\t<visible>$EXP[PovMorph]</visible>
 \t\t\t<animation effect="fade" start="0" end="100" time="200" delay="120">Visible</animation>
 \t\t\t<animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-\t{caption('Station  ·  looking for copies')}
+\t{caption('Station  ·  looking for sources')}
 {loading_view()}
 \t\t</control>
 \t</include>"""
@@ -255,7 +255,7 @@ def cover_include():
 {ring(f"$INFO[{H}(sd.cw.poster)]", f"$INFO[{H}(sd.cw.title)]")}
 {title(f"$INFO[{H}(sd.cw.title)]", 9703)}
 \t\t<control type="group"><visible>!Window.IsVisible(progress_media.xml) + !Window.IsVisible(sources_results.xml)</visible>
-{caption("Station  ·  looking for copies")}
+{caption("Station  ·  looking for sources")}
 {facts(f"$INFO[{H}(sd.cw.facts)]")}
 {loading_view()}
 \t\t</control>
@@ -281,8 +281,8 @@ def main():
 \t\t<animation effect="slide" start="0,0" end="0,-{UP}" time="0" condition="true">Conditional</animation>
 \t\t<!-- opened over the station page: from its places up to these -->
 \t\t<animation type="WindowOpen" condition="Window.IsVisible(movieinformation) + !Skin.HasSetting(sixdegrees.reducemotion)"><effect type="slide" start="0,{UP}" end="0,0" time="320" tween="cubic" easing="out"/></animation>
-{page("Station  ·  choose a copy", f"$INFO[{W}(tikiskins.title)]",
-      f"$INFO[{W}(tikiskins.total_results),, copies]$INFO[{W}(tikiskins.scrape_time),  ·  found in , s]  ·  best first",
+{page("Station  ·  choose a source", f"$INFO[{W}(tikiskins.title)]",
+      f"$INFO[{W}(tikiskins.total_results),, sources]$INFO[{W}(tikiskins.scrape_time),  ·  found in , s]  ·  best first",
       "$VAR[PovPoster_results]", 9701, ep=f"{W}(tikiskins.sd")}
 \t\t<control type="group">
 \t\t\t<animation effect="fade" start="100" end="0" time="200" delay="300">WindowOpen</animation>
@@ -331,8 +331,8 @@ def main():
 \t\t<animation effect="slide" start="0,0" end="0,-{UP}" time="0" condition="!$EXP[PovMorph]">Conditional</animation>
 \t\t<control type="group">
 \t\t\t<visible>!$EXP[PovMorph]</visible>
-{page("Station  ·  looking for copies", f"$INFO[{P}.title)]", f"$INFO[{P}.year)]", "$VAR[PovPoster_progress]", 9702, ep=f"{P}.sd", rest_on_ep=False)}
-\t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for copies…</label><visible>!String.IsEqual({P}.buttons),true)</visible></control>
+{page("Station  ·  looking for sources", f"$INFO[{P}.title)]", f"$INFO[{P}.year)]", "$VAR[PovPoster_progress]", 9702, ep=f"{P}.sd", rest_on_ep=False)}
+\t\t\t<control type="label"><left>{COL}</left><top>392</top><width>{COL_W}</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>{C('ink2')}</textcolor><label>Looking for sources…</label><visible>!String.IsEqual({P}.buttons),true)</visible></control>
 \t\t\t<control type="image"><left>{COL}</left><top>456</top><width>{COL_W}</width><height>8</height><texture border="4,0,4,0" colordiffuse="{C('hair')}">sd/line_h8.png</texture><visible>!String.IsEqual({P}.buttons),true)</visible></control>
 \t\t</control>
 \t\t<control type="progress" id="5000">

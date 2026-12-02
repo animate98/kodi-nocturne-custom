@@ -9,4 +9,37 @@
 		<value condition="String.IsEqual(ListItem.Property(now),1)">Playing  ·  </value>
 		<value></value>
 	</variable>
+	<variable name="Player_PanelTitle">
+		<value condition="Window.IsActive(osdsubtitlesettings)">$LOCALIZE[31127]</value>
+		<value condition="Window.IsActive(osdaudiosettings)">$LOCALIZE[31128]</value>
+		<value>$LOCALIZE[31349]</value>
+	</variable>
+	<!-- hidden while the offset slider is up, so the picture stays clear -->
+	<include name="Dlg_SettingsPanel">
+		<control type="group">
+			<visible>!Window.IsVisible(sliderdialog)</visible>
+			<include>Anim_FadeVisible</include>
+			<control type="group">
+			<left>1200</left><top>64</top><width>656</width><height>952</height>
+			<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200"/><effect type="slide" start="48,0" end="0,0" time="240" tween="cubic" easing="out"/></animation><animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="140"/></animation>
+			<control type="group"><!-- 4k:kit --><left>0</left><top>0</top><width>656</width><height>952</height><animation effect="fade" start="90" end="90" time="0" condition="true">Conditional</animation><control type="image"><left>0</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_ground]">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>636</left><top>0</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_ground]" flipx="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>0</left><top>932</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_ground]" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>636</left><top>932</top><width>20</width><height>20</height><texture colordiffuse="$VAR[C_ground]" flipx="true" flipy="true">sd/kit_r20_fill_2x.png</texture></control><control type="image"><left>20</left><top>0</top><width>616</width><height>952</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>0</left><top>20</top><width>20</width><height>912</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control><control type="image"><left>636</left><top>20</top><width>20</width><height>912</height><texture colordiffuse="$VAR[C_ground]">common/white.png</texture></control></control>
+			<control type="grouplist"><left>38</left><top>30</top><width>580</width><height>52</height><orientation>horizontal</orientation><itemgap>16</itemgap><usecontrolcoords>true</usecontrolcoords><control type="label"><width>auto</width><height>52</height><aligny>center</aligny><font>xb_34</font><textcolor>$VAR[C_ink]</textcolor><label>$VAR[Player_PanelTitle]</label></control></control>
+			<control type="label" id="2"><description>Kodi's own heading, not shown</description><left>0</left><top>-200</top><width>10</width><height>10</height><font>semi_20</font></control>
+			<control type="grouplist" id="5">
+				<left>24</left><top>108</top><width>608</width><height>760</height><itemgap>0</itemgap><pagecontrol>60</pagecontrol>
+				<onleft>noop</onleft><onright>noop</onright><onup>5</onup><ondown>5</ondown>
+			</control>
+			<control type="button" id="7"><width>608</width><height>76</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><disabledcolor>$VAR[C_ink3]</disabledcolor><invalidcolor>$VAR[C_l_dir]</invalidcolor><selectedcolor>$VAR[C_ink]</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect><texturefocus colordiffuse="$VAR[C_ink]">sd/rr12_608x76_2x.png</texturefocus><include content="Dlg_Tex_RowRule"/></control>
+			<control type="radiobutton" id="8"><width>608</width><height>76</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><disabledcolor>$VAR[C_ink3]</disabledcolor><invalidcolor>$VAR[C_l_dir]</invalidcolor><selectedcolor>$VAR[C_ink]</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect><texturefocus colordiffuse="$VAR[C_ink]">sd/rr12_608x76_2x.png</texturefocus><include content="Dlg_Tex_RowRule"/><radiowidth>24</radiowidth><radioheight>24</radioheight></control>
+			<control type="spincontrolex" id="9"><width>608</width><height>76</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><disabledcolor>$VAR[C_ink3]</disabledcolor><invalidcolor>$VAR[C_l_dir]</invalidcolor><selectedcolor>$VAR[C_ink]</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texturefocus><include content="Dlg_Tex_RowRule"/></control>
+			<control type="edit" id="12"><width>608</width><height>76</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><disabledcolor>$VAR[C_ink3]</disabledcolor><invalidcolor>$VAR[C_l_dir]</invalidcolor><selectedcolor>$VAR[C_ink]</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texturefocus><include content="Dlg_Tex_RowRule"/></control>
+			<control type="sliderex" id="13"><width>608</width><height>76</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><disabledcolor>$VAR[C_ink3]</disabledcolor><invalidcolor>$VAR[C_l_dir]</invalidcolor><selectedcolor>$VAR[C_ink]</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texturefocus><include content="Dlg_Tex_RowRule"/><sliderwidth>140</sliderwidth><sliderheight>4</sliderheight></control>
+			<control type="colorbutton" id="15"><width>608</width><height>76</height><font>semi_24</font><textcolor>$VAR[C_ink2]</textcolor><focusedcolor>$VAR[C_on_ink]</focusedcolor><disabledcolor>$VAR[C_ink3]</disabledcolor><invalidcolor>$VAR[C_l_dir]</invalidcolor><selectedcolor>$VAR[C_ink]</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect><texturefocus border="12" colordiffuse="$VAR[C_ink]">sd/rr12.png</texturefocus><include content="Dlg_Tex_RowRule"/></control>
+			<control type="image" id="11"><width>608</width><height>2</height><texture colordiffuse="$VAR[C_hair_strong]">common/white.png</texture></control>
+			<control type="label" id="14"><width>608</width><height>56</height><textoffsetx>18</textoffsetx><font>caps_20</font><textcolor>$VAR[C_ink]</textcolor><aligny>center</aligny></control>
+			<control type="scrollbar" id="60"><left>640</left><top>108</top><width>2</width><height>760</height><orientation>vertical</orientation><texturesliderbackground colordiffuse="$VAR[C_wash]">common/white.png</texturesliderbackground><texturesliderbar colordiffuse="$VAR[C_hair_strong]">common/white.png</texturesliderbar><texturesliderbarfocus colordiffuse="$VAR[C_hair_strong]">common/white.png</texturesliderbarfocus></control>
+			<control type="textbox"><left>42</left><top>878</top><width>572</width><height>60</height><font>reg_20</font><textcolor>$VAR[C_ink2]</textcolor><label>$LOCALIZE[31266]</label><visible>Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)</visible></control>
+			</control>
+		</control>
+	</include>
 </includes>

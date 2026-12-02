@@ -4,7 +4,9 @@ Episodes and Sources panels (1080i/sd_episodes.xml, sd_sources.xml), opened by p
 
 The options are round icons like the transport ones at the left; the one in focus says its name and its choice in the
 line above the row. Episodes and Sources show only while POV plays and has them (Window(Home) sd.osd.*).
-Panels: a card at the right, the picture stays clear at the left; Up / Down, OK picks, Back closes.
+Panels (Episodes, Sources and Kodi's own Subtitles, Audio, Video - Dlg_SettingsPanel, DialogSettings.xml): one floating
+card at the right, the player stats page's 90% ground; the picture stays clear at the left. Up / Down, OK picks, Back
+returns to the controls, on the button it was opened from.
 
 Run from the repo root:  python3 tools/make_sd_player.py   (then tools/make_sd_4k.py)
 """
@@ -23,10 +25,10 @@ def C(n):
 
 
 # (id, icon, name, the choice, action, shown)
-OPEN = lambda cmd: [f"SetProperty(sd.osd.cmd,{cmd},home)", "Dialog.Close(videoosd)"]
+OPEN = lambda cmd: [f"SetProperty(sd.osd.cmd,{cmd},home)"]      # the controls stay open behind the panel: Back returns to them
 BUTTONS = [
     (70060, "episodes", "Episodes", "", OPEN("episodes"), f"!String.IsEmpty({H}(sd.osd.episodes))"),
-    (70061, "sources", "Copies", f"$INFO[{H}(sd.osd.sources)]", OPEN("sources"), f"!String.IsEmpty({H}(sd.osd.sources))"),
+    (70061, "sources", "Sources", f"$INFO[{H}(sd.osd.sources)]", OPEN("sources"), f"!String.IsEmpty({H}(sd.osd.sources))"),
     (70046, "subtitles", "$LOCALIZE[31127]", "$VAR[OSD_SubtitleValue]", ["ActivateWindow(osdsubtitlesettings)"], "Player.HasVideo"),
     (70049, "audio", "$LOCALIZE[31128]", "$VAR[OSD_AudioValue]", ["ActivateWindow(osdaudiosettings)"], "true"),
     (70048, "video", "$LOCALIZE[31349]", "$LOCALIZE[31350]", ["ActivateWindow(osdvideosettings)"], "Player.HasVideo"),
@@ -123,6 +125,70 @@ def source(on):
         + dot(on, IW - 44, 40))
 
 
+OPEN_ANIM = ('<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200"/>'
+             '<effect type="slide" start="48,0" end="0,0" time="240" tween="cubic" easing="out"/></animation>'
+             '<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="140"/></animation>')
+
+
+def card():
+    """the panels' card: the stats page's ground, 90%"""
+    return (f'<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height>'
+            f'<animation effect="fade" start="90" end="90" time="0" condition="true">Conditional</animation>'
+            f'<texture border="20" colordiffuse="{C("ground")}">sd/rr20.png</texture></control>')
+
+
+def head(title, count=""):
+    more = (f'<control type="label"><top>3</top><width>auto</width><height>52</height><aligny>center</aligny><font>semi_26</font>'
+            f'<textcolor>{C("ink2")}</textcolor><label>{count}</label></control>') if count else ""
+    return (f'<control type="grouplist"><left>38</left><top>30</top><width>580</width><height>52</height><orientation>horizontal</orientation>'
+            f'<itemgap>16</itemgap><usecontrolcoords>true</usecontrolcoords>'
+            f'<control type="label"><width>auto</width><height>52</height><aligny>center</aligny><font>xb_34</font><textcolor>{C("ink")}</textcolor><label>{title}</label></control>{more}</control>')
+
+
+RH = 76     # a row of Subtitles / Audio / Video
+
+
+def settings_panel():
+    """Kodi's Subtitles / Audio / Video dialogs in the same card (DialogSettings.xml; ids: heading 2, rows 5, their
+    templates 7-15, scrollbar 60; no Close button: Back, as in the other panels)"""
+    look = (f'<width>{IW}</width><height>{RH}</height><font>semi_24</font><textcolor>{C("ink2")}</textcolor>'
+            f'<focusedcolor>{C("on_ink")}</focusedcolor><disabledcolor>{C("ink3")}</disabledcolor><invalidcolor>{C("l_dir")}</invalidcolor>'
+            f'<selectedcolor>{C("ink")}</selectedcolor><textoffsetx>18</textoffsetx><aligny>center</aligny><pulseonselect>false</pulseonselect>'
+            f'<texturefocus border="12" colordiffuse="{C("ink")}">sd/rr12.png</texturefocus><include content="Dlg_Tex_RowRule"/>')
+    rows = "\n".join(f'\t\t\t<control type="{t}" id="{i}">{look}{x}</control>' for i, t, x in (
+        (7, "button", ""), (8, "radiobutton", "<radiowidth>24</radiowidth><radioheight>24</radioheight>"), (9, "spincontrolex", ""),
+        (12, "edit", ""), (13, "sliderex", "<sliderwidth>140</sliderwidth><sliderheight>4</sliderheight>"), (15, "colorbutton", "")))
+    return f'''	<variable name="Player_PanelTitle">
+		<value condition="Window.IsActive(osdsubtitlesettings)">$LOCALIZE[31127]</value>
+		<value condition="Window.IsActive(osdaudiosettings)">$LOCALIZE[31128]</value>
+		<value>$LOCALIZE[31349]</value>
+	</variable>
+	<!-- hidden while the offset slider is up, so the picture stays clear -->
+	<include name="Dlg_SettingsPanel">
+		<control type="group">
+			<visible>!Window.IsVisible(sliderdialog)</visible>
+			<include>Anim_FadeVisible</include>
+			<control type="group">
+			<left>{PX}</left><top>{PY}</top><width>{PW}</width><height>{PH}</height>
+			{OPEN_ANIM}
+			{card()}
+			{head("$VAR[Player_PanelTitle]")}
+			<control type="label" id="2"><description>Kodi's own heading, not shown</description><left>0</left><top>-200</top><width>10</width><height>10</height><font>semi_20</font></control>
+			<control type="grouplist" id="5">
+				<left>24</left><top>{LIST_Y}</top><width>{IW}</width><height>{RH * 10}</height><itemgap>0</itemgap><pagecontrol>60</pagecontrol>
+				<onleft>noop</onleft><onright>noop</onright><onup>5</onup><ondown>5</ondown>
+			</control>
+{rows}
+			<control type="image" id="11"><width>{IW}</width><height>2</height><texture colordiffuse="{C("hair_strong")}">common/white.png</texture></control>
+			<control type="label" id="14"><width>{IW}</width><height>56</height><textoffsetx>18</textoffsetx><font>caps_20</font><textcolor>{C("ink")}</textcolor><aligny>center</aligny></control>
+			<control type="scrollbar" id="60"><left>640</left><top>{LIST_Y}</top><width>2</width><height>{RH * 10}</height><orientation>vertical</orientation><texturesliderbackground colordiffuse="{C("wash")}">common/white.png</texturesliderbackground><texturesliderbar colordiffuse="{C("hair_strong")}">common/white.png</texturesliderbar><texturesliderbarfocus colordiffuse="{C("hair_strong")}">common/white.png</texturesliderbarfocus></control>
+			<control type="textbox"><left>42</left><top>878</top><width>572</width><height>60</height><font>reg_20</font><textcolor>{C("ink2")}</textcolor><label>$LOCALIZE[31266]</label><visible>Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)</visible></control>
+			</control>
+		</control>
+	</include>
+'''
+
+
 def panel(item, h, hint):
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/make_sd_player.py - edit that script, not this file. Opened by plugin.video.ppgrid/sd_player.py -->
@@ -131,14 +197,9 @@ def panel(item, h, hint):
 	<controls>
 		<control type="group">
 			<left>{PX}</left><top>{PY}</top><width>{PW}</width><height>{PH}</height>
-			<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200"/><effect type="slide" start="48,0" end="0,0" time="240" tween="cubic" easing="out"/></animation>
-			<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="140"/></animation>
-			<control type="image"><left>0</left><top>0</top><width>{PW}</width><height>{PH}</height><texture border="20" colordiffuse="{C("card")}">sd/rr20.png</texture></control>
-			<control type="grouplist">
-				<left>38</left><top>30</top><width>580</width><height>52</height><orientation>horizontal</orientation><itemgap>16</itemgap><usecontrolcoords>true</usecontrolcoords>
-				<control type="label"><width>auto</width><height>52</height><aligny>center</aligny><font>xb_34</font><textcolor>{C("ink")}</textcolor><label>$INFO[Window.Property(sd.title)]</label></control>
-				<control type="label"><top>3</top><width>auto</width><height>52</height><aligny>center</aligny><font>semi_26</font><textcolor>{C("ink2")}</textcolor><label>$INFO[Window.Property(sd.count)]</label></control>
-			</control>
+			{OPEN_ANIM}
+			{card()}
+			{head("$INFO[Window.Property(sd.title)]", "$INFO[Window.Property(sd.count)]")}
 			<control type="label"><left>240</left><top>30</top><width>378</width><height>52</height><align>right</align><aligny>center</aligny><font>semi_20</font><textcolor>{C("ink")}</textcolor><label>$INFO[Window.Property(sd.status)]</label></control>
 			<control type="list" id="2000">
 				<left>24</left><top>{LIST_Y}</top><width>{IW}</width><height>{LIST_H // h * h}</height>
@@ -153,7 +214,7 @@ def panel(item, h, hint):
 '''
 
 
-INCLUDES = '''<?xml version="1.0" encoding="UTF-8"?>
+INCLUDES = lambda: '''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/make_sd_player.py - edit that script, not this file. -->
 <includes>
 	<variable name="Player_Now">
@@ -164,8 +225,7 @@ INCLUDES = '''<?xml version="1.0" encoding="UTF-8"?>
 		<value condition="String.IsEqual(ListItem.Property(now),1)">Playing  ·  </value>
 		<value></value>
 	</variable>
-</includes>
-'''
+''' + settings_panel() + "</includes>\n"
 
 
 # ---- icons: 112 px for 28 units (2x what the 4K screen shows), drawn at 8x ---------------------------------------
@@ -250,7 +310,7 @@ if __name__ == "__main__":
     icons()
     (OUT / "sd_episodes.xml").write_text(panel(episode, EH, ""))
     (OUT / "sd_sources.xml").write_text(panel(source, SH, ""))
-    (OUT / "Includes_Player.xml").write_text(INCLUDES)
+    (OUT / "Includes_Player.xml").write_text(INCLUDES())
     p = OUT / "VideoOSD.xml"
     s = p.read_text()
     if BEGIN in s:

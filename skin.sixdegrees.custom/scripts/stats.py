@@ -212,6 +212,8 @@ def main():
             # video: the decoder's input over the last second (KB = 1024 bytes)
             dkb = kb - last[1]
             live = max(dkb, 0) * 8 * 1.024 / dt          # kb/s
+            if not kb:      # a decoder that doesn't count its data (H.264 on this box): the rate it reports itself
+                live, dkb = number(v.get("bit rate")), 0
             paused = xbmc.getCondVisibility("Player.Paused")
             if not paused and dkb >= 0:
                 hist.append(live)
@@ -245,9 +247,9 @@ def main():
         prop("dec.drops", f"{int(number(v.get('drop count'))):,}")
         prop("dec.errors", f"{int(number(v.get('fra err count')) + number(v.get('hw err count'))):,}")
         prop("dec.bad", "1" if number(v.get("drop count")) + number(v.get("fra err count")) + number(v.get("hw err count")) else "")
-        prop("dec.frame", f"{int(number(v.get('frame data')))} KB")
+        prop("dec.frame", f"{int(number(v.get('frame data')))} KB" if kb else "")
         prop("dec.rate", f"{int(number(v.get('bit rate'))) / 1000:.1f} Mb/s" if v.get("bit rate") else "")
-        prop("dec.received", f"{number(v.get('total data')) / 1024:,.0f} MB")
+        prop("dec.received", f"{kb / 1024:,.0f} MB" if kb else "")
         w, h = int(number(v.get("frame width"))), int(number(v.get("frame height")))
         if w and h:
             prop("size", f"{w} × {h}")

@@ -29,7 +29,7 @@
 	<!-- =========================================================== expressions -->
 	<!-- A playback dialog covers the OSD: hide the OSD chrome underneath (Tracks/AVSettings/
 	     SubDownload/Offset mockups all show a clean frame + their own panel). -->
-	<expression name="OSD_PanelOpen">$EXP[OSDPanelOpen] | Window.IsVisible(selectdialog) | Window.IsVisible(subtitlesearch) | Window.IsVisible(fullscreeninfo) | Window.IsVisible(movieinformation) | Window.IsVisible(contextmenu)</expression>
+	<expression name="OSD_PanelOpen">!String.IsEmpty(Window(Home).Property(sd.osd.panel)) | $EXP[OSDPanelOpen] | Window.IsVisible(selectdialog) | Window.IsVisible(subtitlesearch) | Window.IsVisible(fullscreeninfo) | Window.IsVisible(movieinformation) | Window.IsVisible(contextmenu)</expression>
 	<!-- The seek bar steps aside for the OSD / info (they draw their own progress) and for dialogs.
 	     Process info keeps the bar (it sits top-left, the bar bottom). -->
 	<expression name="OSD_SeekBarHidden">Window.IsVisible(videoosd) | Window.IsVisible(fullscreeninfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings) | Window.IsVisible(videobookmarks) | Window.IsVisible(selectdialog) | Window.IsVisible(subtitlesearch) | Window.IsVisible(movieinformation)</expression>

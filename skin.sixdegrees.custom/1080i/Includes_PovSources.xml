@@ -64,9 +64,9 @@
 			<visible>$EXP[PovMorph]</visible>
 			<animation effect="fade" start="0" end="100" time="200" delay="120">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="160">Hidden</animation>
-			<control type="label"><left>480</left><top>168</top><width>1376</width><height>30</height><font>caps_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>top</aligny><label>Station  ·  looking for copies</label></control>
+			<control type="label"><left>480</left><top>168</top><width>1376</width><height>30</height><font>caps_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>top</aligny><label>Station  ·  looking for sources</label></control>
 			<control type="group">
-				<control type="label"><left>480</left><top>392</top><width>1376</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>$VAR[C_ink2]</textcolor><label>Looking for copies…</label></control>
+				<control type="label"><left>480</left><top>392</top><width>1376</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>$VAR[C_ink2]</textcolor><label>Looking for sources…</label></control>
 				<control type="image"><left>480</left><top>456</top><width>1376</width><height>8</height><texture border="4,0,4,0" colordiffuse="$VAR[C_hair]">sd/line_h8.png</texture></control>
 			</control>
 		</control>
@@ -88,10 +88,10 @@
 		<control type="label"><left>476</left><top>196</top><width>1380</width><height>104</height><font>disp_84</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(sd.cw.title)]</label><visible>!Integer.IsGreater(Container(9703).NumPages,1)</visible></control>
 		<control type="label"><left>478</left><top>210</top><width>1380</width><height>80</height><font>disp_60</font><textcolor>$VAR[C_ink]</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(sd.cw.title)]</label><visible>Integer.IsGreater(Container(9703).NumPages,1)</visible></control>
 		<control type="group"><visible>!Window.IsVisible(progress_media.xml) + !Window.IsVisible(sources_results.xml)</visible>
-		<control type="label"><left>480</left><top>168</top><width>1376</width><height>30</height><font>caps_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>top</aligny><label>Station  ·  looking for copies</label></control>
+		<control type="label"><left>480</left><top>168</top><width>1376</width><height>30</height><font>caps_21</font><textcolor>$VAR[C_ink2]</textcolor><align>left</align><aligny>top</aligny><label>Station  ·  looking for sources</label></control>
 		<control type="label"><left>480</left><top>308</top><width>1376</width><height>40</height><font>semi_26</font><textcolor>$VAR[C_ink]</textcolor><label>$INFO[Window(Home).Property(sd.cw.facts)]</label></control>
 			<control type="group">
-				<control type="label"><left>480</left><top>392</top><width>1376</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>$VAR[C_ink2]</textcolor><label>Looking for copies…</label></control>
+				<control type="label"><left>480</left><top>392</top><width>1376</width><height>44</height><aligny>center</aligny><font>semi_30</font><textcolor>$VAR[C_ink2]</textcolor><label>Looking for sources…</label></control>
 				<control type="image"><left>480</left><top>456</top><width>1376</width><height>8</height><texture border="4,0,4,0" colordiffuse="$VAR[C_hair]">sd/line_h8.png</texture></control>
 			</control>
 		</control>

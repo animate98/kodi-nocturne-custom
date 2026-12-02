@@ -24,7 +24,7 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def clear():
-    for p in ("sd.osd.cmd", "sd.osd.episodes", "sd.osd.sources"):
+    for p in ("sd.osd.cmd", "sd.osd.panel", "sd.osd.episodes", "sd.osd.sources"):
         HOME.clearProperty(p)
 
 
@@ -55,6 +55,9 @@ class Watch(threading.Thread):
                     except Exception as e:
                         log(f"{cmd} failed ({e})", xbmc.LOGWARNING)
                         self.state["swap"] = False
+                    finally:
+                        HOME.clearProperty("sd.osd.cmd")        # pressed again while it opened
+                        HOME.clearProperty("sd.osd.panel")
                 monitor.waitForAbort(0.15)
         finally:
             clear()
@@ -86,7 +89,7 @@ class Watch(threading.Thread):
         if not items:
             return
         panel = open_panel("sd_episodes.xml", items, at, {"sd.title": f"Season {season}", "sd.count": str(len(items))})
-        panel.doModal()
+        show_panel(panel)
         pick = panel.picked
         del panel
         if pick is None or self.done:
@@ -98,6 +101,7 @@ class Watch(threading.Thread):
 
     def play_episode(self, meta, season, n, item):
         from modules.sources import Sources
+        xbmc.executebuiltin("Dialog.Close(videoosd,true)")
         params = {"mode": "play_media", "mediatype": "episode", "tmdb_id": meta["tmdb_id"], "season": str(season),
                   "episode": str(n)}
         # the picked one, and nothing POV had lined up after this one
@@ -138,7 +142,7 @@ class Watch(threading.Thread):
             item = copies[pick]
             if item is self.current:
                 return True
-            panel.say("Preparing this copy…")
+            panel.say("Preparing this source…")
             link = self.resolve(item)
             if link and not answers(link):
                 link = None
@@ -150,8 +154,8 @@ class Watch(threading.Thread):
                 return False
             panel.link, panel.item = link, item
             return True
-        panel = open_panel("sd_sources.xml", items, at, {"sd.title": "Copies", "sd.count": str(len(items))}, choose)
-        panel.doModal()
+        panel = open_panel("sd_sources.xml", items, at, {"sd.title": "Sources", "sd.count": str(len(items))}, choose)
+        show_panel(panel)
         link, item, closing = panel.link, panel.item, panel.closing
         del panel
         if link and not closing and not self.done:
@@ -174,6 +178,7 @@ class Watch(threading.Thread):
         except Exception:
             return
         old = self.link
+        xbmc.executebuiltin("Dialog.Close(videoosd,true)")
         st["swap"] = True
         try:
             if self.begin(link, at):
@@ -281,6 +286,15 @@ def open_panel(xml, items, at, props, choose=None):
     for k, v in props.items():
         panel.setProperty(k, v)
     return panel
+
+
+def show_panel(panel):
+    """the panel over the player's controls, which hide but stay open (sd.osd.panel): Back lands on its button again"""
+    HOME.setProperty("sd.osd.panel", "1")
+    try:
+        panel.doModal()
+    finally:
+        HOME.clearProperty("sd.osd.panel")
 
 
 class Panel(xbmcgui.WindowXMLDialog):
