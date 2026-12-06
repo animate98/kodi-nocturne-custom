@@ -37,36 +37,53 @@ BUTTONS = [
 ]
 
 
+# Built like the station page's Play button: a fixed-size button that only takes the focus, with its picture and words
+# placed on it as their own pieces. Unfocused, an option is a circle; in focus, a pill as wide as its name (measured
+# here: names don't change), with the focus ring around it. The pill reaches past the circle's slot to the right; a
+# spacer that shows only then makes the row that much wider, so nothing is covered (the row is aligned right: the
+# options before it move left).
+NAMES = {70060: "Episodes", 70061: "Sources", 70046: "Subtitles", 70049: "Audio", 70048: "Video", 70043: "Info",
+         70051: "Stats"}
+ICON_X, TEXT_X, PAD_R = 18, 56, 24     # the icon's left, the words' left, room after the words (all in the circle's units)
+
+
+def name_width(name):
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(SKIN / "fonts/SixDegreesText-ExtraBold.ttf"), 24)
+    return int(font.getlength(name) + 0.999) + 2
+
+
 def row():
     out = []
-    for n, (cid, icon, name, value, acts, vis) in enumerate(BUTTONS):
+    for n, (cid, icon, _name, _value, acts, vis) in enumerate(BUTTONS):
         left = BUTTONS[n - 1][0] if n else 70044
         right = BUTTONS[n + 1][0] if n + 1 < len(BUTTONS) else 602
         clicks = "".join(f"<onclick>{a}</onclick>" for a in acts)
-        pic = lambda ink, on: (f'<control type="image"><left>18</left><top>18</top><width>28</width><height>28</height>'
-                               f'<texture colordiffuse="{C(ink)}">icons/osd_{icon}.png</texture>'
-                               f'<visible>{"" if on else "!"}Control.HasFocus({cid})</visible></control>')
+        name = NAMES[cid]
+        tw = name_width(name)
+        pw = TEXT_X + tw + PAD_R          # the pill in focus
+        on, off = f"Control.HasFocus({cid})", f"!Control.HasFocus({cid})"
+        pic = lambda ink, cond: (f'<control type="image"><left>{ICON_X}</left><top>18</top><width>28</width><height>28</height>'
+                                 f'<texture colordiffuse="{C(ink)}">icons/osd_{icon}.png</texture><visible>{cond}</visible></control>')
         out.append(
             f'<control type="group"><left>9</left><top>9</top><width>64</width><height>64</height><visible>{vis}</visible>'
             f'<control type="button" id="{cid}"><left>0</left><top>0</top><width>64</width><height>64</height><label></label>'
-            f'<texturefocus border="32" colordiffuse="{C("ink")}">sd/pill_64.png</texturefocus>'
-            f'<texturenofocus border="32" colordiffuse="{C("hair_strong")}">sd/pill_64_o3.png</texturenofocus>{clicks}'
+            f'<texturefocus /><texturenofocus />{clicks}'
             f'<onleft>{left}</onleft><onright>{right}</onright><onup>87</onup><ondown>noop</ondown></control>'
-            f'{pic("card", True)}{pic("ink", False)}'
-            f'<control type="image"><left>-9</left><top>-9</top><width>82</width><height>82</height>'
-            f'<texture border="41" colordiffuse="{C("ink")}">sd/pill_82_ring.png</texture>'
-            f'<visible>Control.HasFocus({cid})</visible></control></control>')
-    labels = []
-    for cid, _i, name, value, _a, _v in BUTTONS:
-        labels.append(
-            f'<control type="grouplist"><left>560</left><top>936</top><width>700</width><height>64</height><align>right</align>'
-            f'<orientation>horizontal</orientation><itemgap>12</itemgap><usecontrolcoords>true</usecontrolcoords>'
-            f'<visible>Control.HasFocus({cid})</visible>'
-            f'<control type="label"><width>auto</width><height>64</height><aligny>center</aligny><font>xb_24</font><textcolor>{C("ink")}</textcolor><label>{name}</label></control>'
-            f'<control type="label"><width max="480">auto</width><height>64</height><aligny>center</aligny><font>semi_22</font><textcolor>{C("ink2")}</textcolor><label>{value}</label></control></control>')
-    return (f'{BEGIN}\n<!-- the options as icons; the one in focus says its name and choice beside the row -->\n'
-            + "\n".join(labels) +
-            '\n<control type="grouplist">\n<left>94</left><top>927</top><width>1746</width><height>82</height>\n'
+            f'<control type="image"><left>0</left><top>0</top><width>64</width><height>64</height>'
+            f'<texture border="32" colordiffuse="{C("hair_strong")}">sd/pill_64_o3.png</texture><visible>{off}</visible></control>'
+            f'<control type="image"><left>0</left><top>0</top><width>{pw}</width><height>64</height>'
+            f'<texture border="32" colordiffuse="{C("ink")}">sd/pill_64.png</texture><visible>{on}</visible></control>'
+            f'<control type="image"><left>-9</left><top>-9</top><width>{pw + 18}</width><height>82</height>'
+            f'<texture border="41" colordiffuse="{C("ink")}">sd/pill_82_ring.png</texture><visible>{on}</visible></control>'
+            f'{pic("card", on)}{pic("ink", off)}'
+            f'<control type="label"><left>{TEXT_X}</left><top>0</top><width>{tw}</width><height>64</height><aligny>center</aligny>'
+            f'<font>xb_24</font><textcolor>{C("on_ink")}</textcolor><label>{name}</label><visible>{on}</visible></control>'
+            f'</control>'
+            f'<control type="image"><description>room for the pill</description><left>-5</left><top>0</top><width>{pw - 64}</width><height>82</height>'
+            f'<texture /><visible>[{vis}] + {on}</visible></control>')
+    return (f'{BEGIN}\n<!-- the options: circles with an icon; the one in focus a pill with its name, built like the Play button -->\n'
+            '<control type="grouplist">\n<left>94</left><top>927</top><width>1746</width><height>82</height>\n'
             '<orientation>horizontal</orientation><align>right</align><itemgap>5</itemgap><usecontrolcoords>true</usecontrolcoords>\n'
             + "\n".join(out) +
             '\n<control type="image"><description>room for the last focus ring</description><width>9</width><height>82</height><texture /></control>\n'

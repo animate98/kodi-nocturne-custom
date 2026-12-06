@@ -31,7 +31,9 @@ import xbmcvfs
 POV = "plugin.video.pov"
 
 # POV's code asks Kodi "which add-on am I?" through xbmcaddon.Addon(); here that would be this helper
-_Addon = xbmcaddon.Addon
+# (Kodi keeps this add-on's Python between calls - reuselanguageinvoker - so every patch below is put on the original,
+# kept on its module the first time, never on the patch of a call before)
+_Addon = xbmcaddon._sd_real = getattr(xbmcaddon, "_sd_real", xbmcaddon.Addon)
 xbmcaddon.Addon = lambda id="", *a, **k: _Addon(id or POV)
 
 sys.path.insert(0, xbmcvfs.translatePath(f"special://home/addons/{POV}/resources/lib"))
@@ -52,7 +54,7 @@ def is_tv():
 def patch_tv():
     """note each series' creators as POV builds its meta, for Home's "dir" (the map's up line is the creator)"""
     import menus.tvshows as tv
-    meta = tv.tvshow_meta
+    meta = tv._sd_meta = getattr(tv, "_sd_meta", tv.tvshow_meta)
 
     def tvshow_meta(*a, **k):
         m = meta(*a, **k)
@@ -103,7 +105,7 @@ def add_dir(handle, url_params, *args, **kwargs):
     return _add_dir(handle, url_params, *args, **kwargs)
 
 
-_add_dir = kodi_utils.add_dir
+_add_dir = kodi_utils._sd_add_dir = getattr(kodi_utils, "_sd_add_dir", kodi_utils.add_dir)
 kodi_utils.add_items = add_items
 kodi_utils.add_dir = add_dir
 kodi_utils.set_view_mode = lambda *a, **k: None   # the skin's window, not a view to switch
@@ -111,14 +113,27 @@ kodi_utils.set_view_mode = lambda *a, **k: None   # the skin's window, not a vie
 LINE_MAX = 30
 
 
+def pov_list(ids, id_type="tmdb_id"):
+    """the "list" POV's Menu builds from: since POV 6.12.04 one record per title ({"id": tmdb} or {"movie" / "show":
+    {"ids": {"imdb": ...}}}), before that the bare ids (with id_type)"""
+    import inspect
+    from indexers import metadata
+    if next(iter(inspect.signature(metadata.movie_meta).parameters), "") != "media_obj":
+        return ids
+    if id_type == "tmdb_id":
+        return [{"id": i} for i in ids]
+    key = "show" if is_tv() else "movie"
+    return [{key: {"ids": {id_type.split("_")[0]: i}}} for i in ids]
+
+
 def build_ids(handle, ids, extra=None):
     """POV's own film (or series) items for these TMDb ids, in this order"""
     if is_tv():
         from menus.tvshows import Menu
-        items = Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": ids}).worker()
+        items = Menu({"mode": "build_tvshow_list", "action": "sd_map", "list": pov_list(ids)}).worker()
     else:
         from menus.movies import Menu
-        items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": ids}).build_movies_results()
+        items = Menu({"mode": "build_movie_list", "action": "sd_map", "list": pov_list(ids)}).build_movies_results()
     if extra:
         for _u, li, _f in items:
             extra(li)
@@ -236,7 +251,7 @@ def build_typed(handle, typed):
         sub = [i for t, i in typed if t == id_type]
         if not sub:
             continue
-        menu = Menu({"mode": mode, "action": "sd_map", "list": sub, "id_type": id_type})
+        menu = Menu({"mode": mode, "action": "sd_map", "list": pov_list(sub, id_type), "id_type": id_type})
         items = menu.worker() if is_tv() else menu.build_movies_results()
         uid = "tmdb" if id_type == "tmdb_id" else "imdb"
         for item in items:

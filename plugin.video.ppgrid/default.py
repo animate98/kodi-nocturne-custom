@@ -56,7 +56,7 @@ def add_libraries():
 
 
 def main():
-    addon, path = xbmcaddon.Addon, os.path.join(HERE, "grid.py")
+    addon, path = getattr(xbmcaddon, "_sd_real", xbmcaddon.Addon), os.path.join(HERE, "grid.py")   # (grid.py patches it)
     with open(path, encoding="utf-8") as f:
         code = compile(f.read(), path, "exec")
     for attempt in (1, 2, 3):
