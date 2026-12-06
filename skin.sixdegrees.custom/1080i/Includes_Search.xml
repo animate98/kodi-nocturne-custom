@@ -7,19 +7,33 @@
 		<control type="list" id="9095">
 			<left>0</left><top>0</top><width>1</width><height>1</height>
 			<itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/>
-			<content>plugin://script.skinvariables/?info=get_encoded_string&amp;unencoded_paths=true&amp;esc=%25&amp;window_prop=SixDegrees.Search.Encoded&amp;window_id=home&amp;&amp;$ESCINFO[Control.GetLabel(9001).index(1)]</content>
+			<content sortby="playlist">$VAR[Search_EncoderPath]</content>
 		</control>
 	</include>
+	<!-- a second after the typing stops, and not while a row is loading: a search per key starts too many Pythons -->
+	<variable name="Search_EncoderPath">
+		<value condition="!String.IsEmpty(Window(Home).Property(sd.q)) + System.IdleTime(1) + !Container(9101).IsUpdating + !Container(9102).IsUpdating">plugin://script.skinvariables/?info=get_encoded_string&amp;unencoded_paths=true&amp;esc=%25&amp;window_prop=SixDegrees.Search.Encoded&amp;window_id=home&amp;&amp;$ESCINFO[Window(Home).Property(sd.q)]</value>
+		<value>special://skin/extras/empty/</value>
+	</variable>
+	<variable name="Search_ToResults">
+		<value condition="Integer.IsGreater(Container(9101).NumItems,0)">SetFocus(9101)</value>
+		<value condition="Integer.IsGreater(Container(9102).NumItems,0)">SetFocus(9102)</value>
+		<value>SetFocus(9312)</value>
+	</variable>
+	<variable name="Search_KeyInk">
+		<value condition="Control.HasFocus(9300)">$VAR[C_on_ink]</value>
+		<value>$VAR[C_ink]</value>
+	</variable>
 	<variable name="Search_Art">
 		<value condition="!String.IsEmpty(ListItem.Art(gridposter))">$INFO[ListItem.Art(gridposter)]</value>
 		<value>$INFO[ListItem.Art(poster)]</value>
 	</variable>
 	<variable name="Search_Path_movies">
-		<value condition="!String.IsEmpty(Control.GetLabel(9001).index(1)) + !String.IsEmpty(Window(Home).Property(SixDegrees.Search.Encoded))">plugin://plugin.video.ppgrid/?mode=sd_search&amp;media=movies&amp;query=$INFO[Window(Home).Property(SixDegrees.Search.Encoded)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(sd.q)) + !String.IsEmpty(Window(Home).Property(SixDegrees.Search.Encoded))">plugin://plugin.video.ppgrid/?mode=sd_search&amp;media=movies&amp;query=$INFO[Window(Home).Property(SixDegrees.Search.Encoded)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Search_Path_tvshows">
-		<value condition="!String.IsEmpty(Control.GetLabel(9001).index(1)) + !String.IsEmpty(Window(Home).Property(SixDegrees.Search.Encoded))">plugin://plugin.video.ppgrid/?mode=sd_search&amp;media=tvshows&amp;query=$INFO[Window(Home).Property(SixDegrees.Search.Encoded)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(sd.q)) + !String.IsEmpty(Window(Home).Property(SixDegrees.Search.Encoded))">plugin://plugin.video.ppgrid/?mode=sd_search&amp;media=tvshows&amp;query=$INFO[Window(Home).Property(SixDegrees.Search.Encoded)]</value>
 		<value>special://skin/extras/empty/</value>
 	</variable>
 	<variable name="Search_SortBy">
